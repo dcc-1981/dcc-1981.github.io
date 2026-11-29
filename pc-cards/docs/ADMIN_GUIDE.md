@@ -2,6 +2,104 @@
 
 For P&C committee members who run the cards. No technical knowledge needed. Everything happens on the **admin dashboard** (its address is in the Sheet under *Settings › Admin dashboard address*; bookmark it). Sign in with your wembleypc.org.au account. If the dashboard says you aren't an administrator, ask the Secretary to add you on the Settings tab.
 
+## Ask Claude
+
+The quickest way to do each job. Paste the prompt into **Cowork** in the Claude desktop app (with **Claude in Chrome** on, signed in to your wembleypc.org.au account) and fill in the `[brackets]` first. Claude drafts and clicks; you decide and send. It shows you what it will do and waits for your OK before creating, finalising, archiving or changing any message, and it never sends anything. The printed [Administrator Guide](https://drive.google.com/file/d/1LRAPQigATiLJw7umDPoZnRb73L7qmYEe/view) has the same prompts.
+
+| Runs by itself | Yours to do |
+|---|---|
+| Cards stop taking messages at the end of their deadline day | Choose the design and deadline |
+| Messages with links, phone numbers or watch words wait for an admin | Forward family links to class reps, and teacher links to teachers |
+| Double taps never add a message twice | Decide on each held message |
+| Old messages are deleted on schedule | Click the Google permission screens after an update |
+
+**Set up this year's classes** — Term 4, before making cards.
+
+```text
+Open the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Classes tab, school year [2027].
+If [2027] has no classes yet, use "Start a new school year" to copy them from [2026]. Then make these changes: [e.g. Room 4 teacher is now Ms Jane Doe; Room 9 is new, Year 2, Mr Sam Lee; Room 12 is no longer used].
+Show me the final list of classes, year levels and teachers for [2027]. Don't create any cards.
+```
+
+**Make the end-of-year cards** — Once the class list is right. Claude checks with you before creating anything.
+
+```text
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Create cards tab, "A card for every class": school year [2027], occasion "End of year teacher thank you", design [P&C Bright], deadline [Friday 4 December], [add / don't add] additional recipients, open for messages straight away.
+Before clicking Create cards, tell me how many cards it will make and list any class that is greyed out or has no teacher. Wait for my OK.
+```
+
+**Get the family links ready to send** — Straight after making the cards.
+
+```text
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Cards tab: filter to [2027] and "End of year teacher thank you", select all, then Family links › Ready-to-send messages.
+Give me the messages here, one per class, so I can forward each to its class rep. Don't send anything yourself.
+```
+
+**Chase quiet classes** — Once a week while cards are open.
+
+```text
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), list the open [2027] cards with fewer than 5 messages: class, teacher, number of messages and deadline.
+For each, write a short, friendly reminder I can send to that class rep, including the class's family link. Don't send anything.
+```
+
+**Check held messages** — Whenever a card shows "to review". You decide; Claude only clicks what you choose.
+
+```text
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), open each card with messages to review. For each held message show me the class, who it's from, the words and why it was held, and suggest Approve, Edit (with your suggested wording) or Hide.
+Wait for my decision on each message before clicking anything.
+```
+
+**Finalise and get the teacher links** — After the deadline, once nothing is waiting for review.
+
+```text
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), select the [2027] "End of year teacher thank you" cards and click Finalise. Tell me which cards were skipped and why.
+Then select the finalised cards, Teacher links › Ready-to-send messages, and give me the messages here, one per teacher. Don't send anything.
+```
+
+**A one-off card** — A farewell, the principal, a volunteer.
+
+```text
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Create cards › One card: occasion [Staff farewell], for [Mrs Jane Doe], from [the Wembley PS community, or a class], deadline [date], design [Classic], open straight away.
+Then give me a ready-to-send message with the family link. Don't send anything.
+```
+
+**Archive last year** — Early in the new school year.
+
+```text
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), filter to school year [2026], status "All except archived". Tell me how many cards there are and their statuses, and wait for my OK. Then select them all and Archive.
+```
+
+**Health check** — Once a term, or whenever something seems off. Secretary's job.
+
+```text
+Check the P&C group cards are healthy, using Chrome signed in as secretary@wembleypc.org.au. Don't change anything.
+1. Open the Sheet "WPS-PC Group Cards", run P&C Cards › Check setup, and tell me what it says.
+2. In Extensions › Apps Script › Triggers, confirm there is exactly one dailyCardsJob, run by secretary@.
+3. In Executions, list any failed runs from the last 7 days with their error.
+4. On the Activity log tab, list any rows with Level "Error" from the last 30 days.
+5. Open one open card's family link in a private window and confirm it opens without a sign-in.
+Report back as a short list.
+```
+
+**Install an update** — When you're told the code has changed. Secretary's job.
+
+```text
+Update the P&C Group Cards app (Sheet "WPS-PC Group Cards", Apps Script project "P&C Group Cards") to the latest code, using Chrome.
+1. Open each file at https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/ and paste it over the file of the same name in Apps Script, then save: Config.gs, Data.gs, Cards.gs, Web.gs, Setup.gs, Contribute.html, Card.html, Admin.html, Designs.html, Common.html, appsscript.json. Copy exactly; never retype.
+2. Deploy › Manage deployments: for BOTH the Public and the Admin deployment, pencil › Version: New version › Deploy. Keep the same addresses.
+3. Reload the Sheet, run P&C Cards › Setup / repair, and tell me exactly what its message says.
+4. Open one family link in a private window and check it opens without a sign-in.
+Stop and let me click any Google permission screen. Don't send emails or change sharing.
+```
+
+**Numbers for the annual report** — Before the AGM. This one also works in an ordinary Claude chat with Google Drive connected.
+
+```text
+From the Cards and Messages tabs of the Sheet "WPS-PC Group Cards", tell me how many cards we made in [2026], how many messages families wrote, and the three classes with the most messages, as a short paragraph for the P&C annual report. Don't include any family names or message text.
+```
+
+If Claude reports a problem it can't fix, or you'd rather do it yourself, the rest of this guide covers each job by hand.
+
 ## How a card works
 
 Every card moves through five stages. The dashboard only offers the buttons that make sense for each stage, and the app enforces the rules itself.

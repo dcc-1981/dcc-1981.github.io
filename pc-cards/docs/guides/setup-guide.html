@@ -3,9 +3,35 @@
 <body>
 
 <h1>Setting up the group cards</h1>
-<p class="sub">A one-off job, about 30 minutes. No coding knowledge needed.</p>
-<p class="lead">Group cards are digital thank-you cards, one per class. Families add a message from a link, the P&amp;C checks and finishes the card, and each teacher gets their own link to keep, print or save as a PDF. It all lives in one Google Sheet. To switch it on, you copy eleven small files into the Sheet and publish two pages. These steps walk you through it, one click at a time.</p>
+<p class="sub">A one-off job. About 10 minutes with Claude, or 30 by hand.</p>
+<p class="lead">Group cards are digital thank-you cards, one per class. Families add a message from a link, the P&amp;C checks and finishes the card, and each teacher gets their own link to keep, print or save as a PDF. It all lives in one Google Sheet. Switching it on means copying eleven small files into the Sheet and publishing two pages. The quickest way is to ask Claude to do it for you.</p>
 
+<h2 style="margin-top:6px">The quick way: ask Claude</h2>
+<p class="how">Paste this into <b>Cowork</b> in the Claude desktop app, with <b>Claude in Chrome</b> on and Chrome signed in as <b>secretary@wembleypc.org.au</b>. Fill in anything highlighted first. Claude does the copying and clicking; you click the Google permission screens when it asks.</p>
+
+<div class="job"><h3>Set up the group cards <span class="badge-claude">Claude</span></h3>
+<p class="when">Once. Takes Claude about ten minutes.</p>
+<div class="prompt">Set up the P&amp;C Group Cards app using Chrome, signed in as secretary@wembleypc.org.au. The code and full instructions are at RAW/ (start with README.md).
+1. Create a Google Sheet called "WPS-PC Group Cards". Set File › Settings › Time zone to (GMT+08:00) Perth. Leave sharing as Restricted.
+2. Open Extensions › Apps Script and name the project "P&amp;C Group Cards". Rename Code.gs to Config and paste in Config.gs. Add script files Data, Cards, Web and Setup, and HTML files Contribute, Card, Admin, Designs and Common, pasting in each file of the same name. In Project Settings tick Show "appsscript.json", then paste over it. Save.
+3. Reload the Sheet and run P&amp;C Cards › Setup / repair. Stop and let me click the Google permission screens.
+4. Deploy › New deployment › Web app: description "Public", Execute as Me, Who has access Anyone. Paste its URL into the Settings tab next to "Family &amp; teacher page address".
+5. New deployment again: description "Admin", Execute as Me, Who has access Anyone within wembleypc.org.au. Paste its URL next to "Admin dashboard address".
+6. Add these administrators to Settings › Administrators: <span class="fill">[committee emails, separated by commas]</span>
+7. Run P&amp;C Cards › Check setup and tell me exactly what it says, and give me both web app addresses.
+Copy and paste the code exactly; never retype or change it. Don't share the Sheet with anyone or send any emails.</div></div>
+
+<div class="job"><h3>Try it with demo cards <span class="badge-claude">Claude</span></h3>
+<p class="when">Straight after setup. Then have a look around the dashboard yourself.</p>
+<div class="prompt">In the Sheet "WPS-PC Group Cards", run P&amp;C Cards › Load demonstration data. Open the admin dashboard (Settings › Admin dashboard address), tick "Show demo cards", open the Room 12 card and copy its family link. Open that link in a private (incognito) window, check it opens without a sign-in, and add a message from "Test family". Check the card now shows one more message on the dashboard. Tell me what you saw at each step. Leave the demo data in place for me.</div></div>
+
+<div class="box" style="margin-bottom:12px"><span class="tag mint">You do</span><ul>
+    <li>Click the Google permission screens when Claude asks (<b>Advanced › Go to P&amp;C Group Cards › Allow</b>). Only the account owner can.</li>
+    <li>If <b>Anyone</b> isn't offered when publishing, ask the Workspace admin to allow it (the roster needed the same).</li>
+    <li>When you've finished trying it: <b>P&amp;C Cards › Remove demonstration data</b>.</li></ul></div>
+
+<h2 class="manual">Doing it by hand</h2>
+<p class="how">The same steps, if Claude reports a problem it can't fix or you'd rather do it yourself.</p>
 <div class="need">
   <div><b>A computer</b>Laptop or desktop with Chrome, not a phone.</div>
   <div><b>The right account</b>Signed in as secretary@. The cards belong to the role, not a person.</div>

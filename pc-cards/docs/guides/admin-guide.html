@@ -3,9 +3,53 @@
 <body>
 
 <h1>Running the group cards</h1>
-<p class="sub">For committee members. Everything happens on the admin dashboard.</p>
-<p class="lead">The group cards are built and mostly run themselves. This guide covers the end-of-year routine, checking messages, the other jobs that come up, and what to do if something goes wrong. No technical knowledge needed.</p>
+<p class="sub">It mostly runs itself. Here's what's yours, and what to ask Claude.</p>
+<div class="split">
+  <div class="box"><span class="tag mint">Runs by itself</span><ul>
+    <li>Cards stop taking messages at the end of their deadline day</li>
+    <li>Messages with links, phone numbers or watch words wait for an admin</li>
+    <li>Double taps never add a message twice</li>
+    <li>Old messages are deleted on schedule</li></ul></div>
+  <div class="box"><span class="tag yellow">Yours to do</span><ul>
+    <li>Choose the design and deadline</li>
+    <li>Forward family links to class reps, and teacher links to teachers</li>
+    <li>Decide on each held message</li>
+    <li>Click the Google permission screens after an update</li></ul></div>
+</div>
+<p class="how">Paste these into <b>Cowork</b> in the Claude desktop app (with <b>Claude in Chrome</b> on, signed in to your wembleypc.org.au account). Fill in anything highlighted first. Claude drafts and clicks; you decide and send.</p>
+<div class="job"><h3>Set up this year's classes</h3><p class="when">Term 4, before making cards.</p><div class="prompt">Open the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Classes tab, school year <span class="fill">[2027]</span>.
+If <span class="fill">[2027]</span> has no classes yet, use "Start a new school year" to copy them from <span class="fill">[2026]</span>. Then make these changes: <span class="fill">[e.g. Room 4 teacher is now Ms Jane Doe; Room 9 is new, Year 2, Mr Sam Lee; Room 12 is no longer used]</span>.
+Show me the final list of classes, year levels and teachers for <span class="fill">[2027]</span>. Don't create any cards.</div></div>
+<div class="job"><h3>Make the end-of-year cards</h3><p class="when">Once the class list is right. Claude checks with you before creating anything.</p><div class="prompt">On the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Create cards tab, "A card for every class": school year <span class="fill">[2027]</span>, occasion "End of year teacher thank you", design <span class="fill">[P&C Bright]</span>, deadline <span class="fill">[Friday 4 December]</span>, <span class="fill">[add / don't add]</span> additional recipients, open for messages straight away.
+Before clicking Create cards, tell me how many cards it will make and list any class that is greyed out or has no teacher. Wait for my OK.</div></div>
+<div class="job"><h3>Get the family links ready to send</h3><p class="when">Straight after making the cards.</p><div class="prompt">On the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Cards tab: filter to <span class="fill">[2027]</span> and "End of year teacher thank you", select all, then Family links › Ready-to-send messages.
+Give me the messages here, one per class, so I can forward each to its class rep. Don't send anything yourself.</div></div>
+<div class="job"><h3>Chase quiet classes</h3><p class="when">Once a week while cards are open.</p><div class="prompt">On the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), list the open <span class="fill">[2027]</span> cards with fewer than 5 messages: class, teacher, number of messages and deadline.
+For each, write a short, friendly reminder I can send to that class rep, including the class's family link. Don't send anything.</div></div>
+<div class="job"><h3>Check held messages</h3><p class="when">Whenever a card shows "to review". You decide; Claude only clicks what you choose.</p><div class="prompt">On the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), open each card with messages to review. For each held message show me the class, who it's from, the words and why it was held, and suggest Approve, Edit (with your suggested wording) or Hide.
+Wait for my decision on each message before clicking anything.</div></div>
+<div class="job"><h3>Finalise and get the teacher links</h3><p class="when">After the deadline, once nothing is waiting for review.</p><div class="prompt">On the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), select the <span class="fill">[2027]</span> "End of year teacher thank you" cards and click Finalise. Tell me which cards were skipped and why.
+Then select the finalised cards, Teacher links › Ready-to-send messages, and give me the messages here, one per teacher. Don't send anything.</div></div>
+<div class="job"><h3>A one-off card</h3><p class="when">A farewell, the principal, a volunteer.</p><div class="prompt">On the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), Create cards › One card: occasion <span class="fill">[Staff farewell]</span>, for <span class="fill">[Mrs Jane Doe]</span>, from <span class="fill">[the Wembley PS community, or a class]</span>, deadline <span class="fill">[date]</span>, design <span class="fill">[Classic]</span>, open straight away.
+Then give me a ready-to-send message with the family link. Don't send anything.</div></div>
+<div class="job"><h3>Archive last year</h3><p class="when">Early in the new school year.</p><div class="prompt">On the P&amp;C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), filter to school year <span class="fill">[2026]</span>, status "All except archived". Tell me how many cards there are and their statuses, and wait for my OK. Then select them all and Archive.</div></div>
+<div class="job"><h3>Health check</h3><p class="when">Once a term, or whenever something seems off. Secretary's job.</p><div class="prompt">Check the P&amp;C group cards are healthy, using Chrome signed in as secretary@wembleypc.org.au. Don't change anything.
+1. Open the Sheet "WPS-PC Group Cards", run P&amp;C Cards › Check setup, and tell me what it says.
+2. In Extensions › Apps Script › Triggers, confirm there is exactly one dailyCardsJob, run by secretary@.
+3. In Executions, list any failed runs from the last 7 days with their error.
+4. On the Activity log tab, list any rows with Level "Error" from the last 30 days.
+5. Open one open card's family link in a private window and confirm it opens without a sign-in.
+Report back as a short list.</div></div>
+<div class="job"><h3>Install an update</h3><p class="when">When you're told the code has changed. Secretary's job.</p><div class="prompt">Update the P&amp;C Group Cards app (Sheet "WPS-PC Group Cards", Apps Script project "P&amp;C Group Cards") to the latest code, using Chrome.
+1. Open each file at RAW/ and paste it over the file of the same name in Apps Script, then save: Config.gs, Data.gs, Cards.gs, Web.gs, Setup.gs, Contribute.html, Card.html, Admin.html, Designs.html, Common.html, appsscript.json. Copy exactly; never retype.
+2. Deploy › Manage deployments: for BOTH the Public and the Admin deployment, pencil › Version: New version › Deploy. Keep the same addresses.
+3. Reload the Sheet, run P&amp;C Cards › Setup / repair, and tell me exactly what its message says.
+4. Open one family link in a private window and check it opens without a sign-in.
+Stop and let me click any Google permission screen. Don't send emails or change sharing.</div></div>
+<div class="job"><h3>Numbers for the annual report</h3><p class="when">Before the AGM. This one also works in an ordinary Claude chat with Google Drive connected.</p><div class="prompt">From the Cards and Messages tabs of the Sheet "WPS-PC Group Cards", tell me how many cards we made in <span class="fill">[2026]</span>, how many messages families wrote, and the three classes with the most messages, as a short paragraph for the P&amp;C annual report. Don't include any family names or message text.</div></div>
+<div class="manual-note"><b>If Claude reports a problem it can't fix</b>, or you'd rather do it yourself, everything is on the dashboard. The rest of this guide covers each job by hand.</div>
 
+<h2 class="manual page-break">Doing it yourself</h2>
 <table>
   <tr><th style="width:26%">What</th><th>Where</th></tr>
   <tr><td><b>Admin dashboard</b></td><td>Its address is in the Sheet under <b>Settings › Admin dashboard address</b>. Bookmark it. Sign in with your wembleypc.org.au account. If it says you aren't an administrator, ask the Secretary to add you under <b>Settings › Administrators</b>.</td></tr>
@@ -27,7 +71,7 @@
 </table>
 <div class="callout">Need to change a finalised card? Use <b>Reopen for changes</b>. It goes back to Closed (the teacher link pauses) until you finalise it again.</div>
 
-<h2 class="page-break">The end-of-year routine</h2>
+<div class="avoid"><h2 style="margin-top:14px">The end-of-year routine</h2>
 <p class="muted">About two hours, spread over four weeks of Term 4.</p>
 
 <div class="step"><span class="n">1</span><h3>Update the class list <span class="tag">Classes tab</span></h3>
@@ -35,19 +79,18 @@
   <li><b>Or paste the school's list</b> into <b>Paste a class list</b>, one class per line: <i>Class, Year level, Teacher, Additional recipients</i>. Rows copied from a spreadsheet work too, heading row and all. Running it again updates classes rather than duplicating them.</li>
   <li><b>Additional recipients</b> is for an education assistant or co-teacher who should share the card.</li></ul>
 </div>
+</div>
 
 <div class="step"><span class="n">2</span><h3>Make the cards <span class="tag purple">Create cards tab</span></h3>
   <ol><li>Under <b>A card for every class</b>, choose the year, <b>End of year teacher thank you</b>, a deadline (a week before the last day of term works well) and a design. <b>P&amp;C Bright</b> matches our flyers; Botanical, Celebration, Contemporary and Classic are alternatives.</li>
   <li>Tick <b>Add each class's additional recipients</b> if they should be on the class card.</li>
   <li>Check the class list (classes that already have a card are greyed out), then <b>Create cards</b>. Safe to click twice: it never makes duplicates.</li></ol>
-  <figure><div class="shot"><img src="../screenshots/24-admin-create.png" style="height:165px"></div></figure>
 </div>
 
 <div class="step"><span class="n">3</span><h3>Share the family links <span class="tag pink">Cards tab</span></h3>
   <ol><li>Tick the cards (or the box at the top to select them all), then <b>Family links</b> in the bar at the bottom.</li>
   <li>Choose <b>Ready-to-send messages</b> and <b>Copy all</b>.</li>
   <li>Paste each class's message to its class rep for the class WhatsApp group. Each link only works for that class's card.</li></ol>
-  <figure><div class="shot"><img src="../screenshots/26-admin-links.png" style="height:150px"></div></figure>
 </div>
 
 <div class="step"><span class="n">4</span><h3>While cards are open</h3>

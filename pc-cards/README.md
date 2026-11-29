@@ -16,7 +16,7 @@ It's a standalone app: its own Sheet and its own Apps Script project, separate f
 
 **Guides:** [Administrator guide](docs/ADMIN_GUIDE.md) · [Technical notes and handover](docs/TECHNICAL.md) · [Testing report](docs/TESTING.md)
 
-**Printable guides** (P&C Drive, next to the volunteer roster's guides; sources in [`docs/guides`](docs/guides), rebuilt with `node docs/guides/build-guides.js`): [Setup Guide](https://drive.google.com/file/d/14lg8n-nnFKhiJ3x00lIf10KqJilPBSOw/view) · [Administrator Guide](https://drive.google.com/file/d/1APCuD4OH91HQzpzwCPRa2oYA6I4hcALI/view)
+**Printable guides** (P&C Drive, next to the volunteer roster's guides; sources in [`docs/guides`](docs/guides), rebuilt with `node docs/guides/build-guides.js`): [Setup Guide](https://drive.google.com/file/d/1e_Fpk76B0i8aJ5ofO9cUoL_HYKVnp6nl/view) · [Administrator Guide](https://drive.google.com/file/d/1LRAPQigATiLJw7umDPoZnRb73L7qmYEe/view)
 
 ---
 
@@ -42,7 +42,35 @@ Eleven files go into the Apps Script project. Each link opens plain text, ready 
 
 ---
 
-## One-time setup (about 30 minutes)
+## One-time setup: the quick way (ask Claude, about 10 minutes)
+
+Paste this into **Cowork** in the Claude desktop app, with **Claude in Chrome** on and Chrome signed in as secretary@wembleypc.org.au. Fill in the `[brackets]` first. Claude does the copying and clicking; you click the Google permission screens when it asks (only the account owner can). The printed [Setup Guide](https://drive.google.com/file/d/1e_Fpk76B0i8aJ5ofO9cUoL_HYKVnp6nl/view) has the same prompts.
+
+**Set up the group cards** — Once. Takes Claude about ten minutes.
+
+```text
+Set up the P&C Group Cards app using Chrome, signed in as secretary@wembleypc.org.au. The code and full instructions are at https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/ (start with README.md).
+1. Create a Google Sheet called "WPS-PC Group Cards". Set File › Settings › Time zone to (GMT+08:00) Perth. Leave sharing as Restricted.
+2. Open Extensions › Apps Script and name the project "P&C Group Cards". Rename Code.gs to Config and paste in Config.gs. Add script files Data, Cards, Web and Setup, and HTML files Contribute, Card, Admin, Designs and Common, pasting in each file of the same name. In Project Settings tick Show "appsscript.json", then paste over it. Save.
+3. Reload the Sheet and run P&C Cards › Setup / repair. Stop and let me click the Google permission screens.
+4. Deploy › New deployment › Web app: description "Public", Execute as Me, Who has access Anyone. Paste its URL into the Settings tab next to "Family & teacher page address".
+5. New deployment again: description "Admin", Execute as Me, Who has access Anyone within wembleypc.org.au. Paste its URL next to "Admin dashboard address".
+6. Add these administrators to Settings › Administrators: [committee emails, separated by commas]
+7. Run P&C Cards › Check setup and tell me exactly what it says, and give me both web app addresses.
+Copy and paste the code exactly; never retype or change it. Don't share the Sheet with anyone or send any emails.
+```
+
+**Try it with demo cards** — Straight after setup. Then have a look around the dashboard yourself.
+
+```text
+In the Sheet "WPS-PC Group Cards", run P&C Cards › Load demonstration data. Open the admin dashboard (Settings › Admin dashboard address), tick "Show demo cards", open the Room 12 card and copy its family link. Open that link in a private (incognito) window, check it opens without a sign-in, and add a message from "Test family". Check the card now shows one more message on the dashboard. Tell me what you saw at each step. Leave the demo data in place for me.
+```
+
+When you've finished trying it: **P&C Cards › Remove demonstration data**. Everyday jobs (classes, cards, links, checking messages, updates, health checks) have their own prompts in the [Administrator guide](docs/ADMIN_GUIDE.md#ask-claude).
+
+## One-time setup by hand (about 30 minutes)
+
+If Claude reports a problem it can't fix, or you'd rather do it yourself.
 
 Use a computer with Chrome, signed in as **secretary@wembleypc.org.au** (the app and its data should belong to the role account, not a person).
 
@@ -77,6 +105,8 @@ You're ready. The [Administrator guide](docs/ADMIN_GUIDE.md) covers the yearly r
 ---
 
 ## Installing an update
+
+Quickest: use the **Install an update** prompt in the [Administrator guide](docs/ADMIN_GUIDE.md#ask-claude). By hand:
 
 Updates never touch cards or messages.
 
