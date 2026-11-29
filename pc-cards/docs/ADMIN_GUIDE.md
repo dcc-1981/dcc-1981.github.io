@@ -4,7 +4,7 @@ For P&C committee members who run the cards. No technical knowledge needed. Ever
 
 ## Ask Claude
 
-The quickest way to do each job. Paste the prompt into **Cowork** in the Claude desktop app (with **Claude in Chrome** on, signed in to your wembleypc.org.au account) and fill in the `[brackets]` first. Claude drafts and clicks; you decide and send. It shows you what it will do and waits for your OK before creating, finalising, archiving or changing any message, and it never sends anything. The printed [Administrator Guide](https://drive.google.com/file/d/1LRAPQigATiLJw7umDPoZnRb73L7qmYEe/view) has the same prompts.
+The quickest way to do each job. Paste the prompt into **Cowork** in the Claude desktop app (with **Claude in Chrome** on, signed in to your wembleypc.org.au account) and fill in the `[brackets]` first. Claude drafts and clicks; you decide and send. Before making cards in bulk, finalising, archiving or changing any message, it shows you what it will do and waits for your OK. It never sends anything. The printed [Administrator Guide](https://drive.google.com/file/d/1h4ml5WaSJH2jCaK531xM9oOUJ77hP7kL/view) has the same prompts.
 
 | Runs by itself | Yours to do |
 |---|---|
@@ -52,7 +52,7 @@ Wait for my decision on each message before clicking anything.
 **Finalise and get the teacher links** — After the deadline, once nothing is waiting for review.
 
 ```text
-On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), select the [2027] "End of year teacher thank you" cards and click Finalise. Tell me which cards were skipped and why.
+On the P&C group cards admin dashboard (its address is in the Sheet "WPS-PC Group Cards", Settings › Admin dashboard address), select the [2027] "End of year teacher thank you" cards. Tell me how many will be finalised and which still have messages to review or no messages, and wait for my OK. Then click Finalise and tell me which cards were skipped and why.
 Then select the finalised cards, Teacher links › Ready-to-send messages, and give me the messages here, one per teacher. Don't send anything.
 ```
 

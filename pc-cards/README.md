@@ -16,7 +16,7 @@ It's a standalone app: its own Sheet and its own Apps Script project, separate f
 
 **Guides:** [Administrator guide](docs/ADMIN_GUIDE.md) · [Technical notes and handover](docs/TECHNICAL.md) · [Testing report](docs/TESTING.md)
 
-**Printable guides** (P&C Drive, next to the volunteer roster's guides; sources in [`docs/guides`](docs/guides), rebuilt with `node docs/guides/build-guides.js`): [Setup Guide](https://drive.google.com/file/d/1e_Fpk76B0i8aJ5ofO9cUoL_HYKVnp6nl/view) · [Administrator Guide](https://drive.google.com/file/d/1LRAPQigATiLJw7umDPoZnRb73L7qmYEe/view)
+**Printable guides** (P&C Drive, next to the volunteer roster's guides; sources in [`docs/guides`](docs/guides), rebuilt with `node docs/guides/build-guides.js`): [Setup Guide](https://drive.google.com/file/d/1e_Fpk76B0i8aJ5ofO9cUoL_HYKVnp6nl/view) · [Administrator Guide](https://drive.google.com/file/d/1h4ml5WaSJH2jCaK531xM9oOUJ77hP7kL/view)
 
 ---
 
