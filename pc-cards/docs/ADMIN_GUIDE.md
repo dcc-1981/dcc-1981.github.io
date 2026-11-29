@@ -26,7 +26,7 @@ Allow about two hours across four weeks.
 - *Additional recipients* is for an education assistant or co-teacher who should share the card.
 
 **2. Make the cards** (Create cards tab)
-- Under **A card for every class**: choose the year, **End of year teacher thank you**, a design and a deadline (a week before the last day of term works well). Tick *Add each class's additional recipients* if you want them on the class card.
+- Under **A card for every class**: choose the year, **End of year teacher thank you**, a design (**P&C Bright** matches our flyers; Botanical, Celebration, Contemporary and Classic are alternatives) and a deadline (a week before the last day of term works well). Tick *Add each class's additional recipients* if you want them on the class card.
 - Check the class list (classes that already have a card are greyed out), then **Create cards**. Safe to click twice: it never makes duplicates.
 
 **3. Share the family links** (Cards tab)

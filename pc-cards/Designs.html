@@ -64,6 +64,36 @@
   .gc-s-lilac { --p:#ECE7F8; --e:#6A4FB3; }
   .gc-s-paper { --p:#FFFFFF; --e:#1E3D7A; }
 
+  /* ---------- Design 0: P&C Bright (pandc) – matches the P&C information flyers ---------- */
+  .gc-pandc { --bg:#FFFFFF; --ink:#1E3D7A; --soft:#4A5F8C; --accent:#1E3D7A; --title-font:'Nunito', sans-serif; --msg-font:'Lato', sans-serif; --name-font:'Nunito', sans-serif; --cover-ink:#1E3D7A; }
+  .gc-pandc .gc-cover { background: #FFFFFF; }
+  .gc-pandc .gc-kicker { display: inline-block; background: #F7955A; color: #1E3D7A; letter-spacing: .2px; text-transform: none; font-size: 15px; border-radius: 999px; padding: 6px 18px; opacity: 1; }
+  .gc-pandc .gc-kicker .yr { font-weight: 800; }
+  .gc-pandc .gc-title { font-weight: 900; letter-spacing: -.5px; }
+  .gc-pandc .gc-to { font-family: 'Lato', sans-serif; font-weight: 400; color: #3CADD4; font-size: clamp(24px, 5.4vw, 38px); }
+  .gc-pandc .gc-class { color: #1E3D7A; font-weight: 800; opacity: 1; }
+  .gc-pandc .gc-cover-foot { display: none; }
+  .gc-pandc .gc-inside { background: #FFFFFF; }
+  .gc-pandc .gc-intro { font-weight: 700; color: #1E3D7A; }
+  .gc-pandc .gc-messages { padding-top: 6px; }
+  .gc-pandc .gc-msg { background: var(--p); border-radius: 22px; box-shadow: none; margin-top: 16px; padding: 28px 20px 18px; }
+  .gc-pandc .gc-msg-text { color: #1E3D7A; font-size: 16px; }
+  .gc-pandc .gc-msg.len-s .gc-msg-text { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 21px; }
+  .gc-pandc .gc-msg-from { position: absolute; top: -15px; left: 18px; right: auto; max-width: calc(100% - 36px); margin: 0; background: var(--e); color: #1E3D7A;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.3; border-radius: 999px; padding: 6px 16px; text-align: left;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gc-pandc .gc-s-sun   { --p:#FFF6D9; --e:#F9CD49; }
+  .gc-pandc .gc-s-sky   { --p:#E7F3FB; --e:#60BAE8; }
+  .gc-pandc .gc-s-rose  { --p:#FDECEE; --e:#F07A84; }
+  .gc-pandc .gc-s-mint  { --p:#E7F6EE; --e:#7CCBA2; }
+  .gc-pandc .gc-s-lilac { --p:#F1EAF6; --e:#A77FBB; }
+  .gc-pandc .gc-s-paper { --p:#EAF0FA; --e:#F7955A; }
+  .gc-pandc .gc-closing { background: #F9CD49; border-radius: 22px; }
+  .gc-pandc .gc-closing p { color: #1E3D7A; font-weight: 700; }
+  .gc-pandc .gc-signed { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; color: #1E3D7A; }
+  .gc-pandc .gc-count { color: #1E3D7A; }
+  .gc-pandc .gc-footer { color: #1E3D7A; }
+
   /* ---------- Design 1: Botanical (grow) ---------- */
   .gc-grow { --bg:#F6F1E6; --ink:#2F3B2F; --soft:#6B7A63; --accent:#3F6B4A; --accent2:#8DB07F; --title-font:'Fraunces', Georgia, serif; --cover-ink:#2F4A35; }
   .gc-grow .gc-cover { background: radial-gradient(ellipse at 50% 38%, #FBF8F0 0%, #F3EBDB 70%, #EEE3CE 100%); }
@@ -145,6 +175,8 @@
     /* Decorations that stick out above a note would be left behind at the foot of the previous page. */
     .gc-celebrate .gc-msg::before { top: 5px; }
     .gc-grow .gc-msg:nth-child(3n+2)::after { top: 4px; right: 6px; width: 26px; height: 26px; }
+    .gc-pandc .gc-msg { margin-top: 0; padding-top: 50px; border: 0; }
+    .gc-pandc .gc-msg-from { top: 12px; }
     .gc-closing { break-inside: avoid; page-break-inside: avoid; margin-top: 6mm; }
     .gc-footer { break-inside: avoid; }
     .gc-card + .gc-card { break-before: page; page-break-before: always; }
@@ -185,7 +217,7 @@ const GC = (() => {
 
   function bunting(seed) {
     const r = rng(seed + 'b');
-    const colours = ['#3CADD4', '#F26B5B', '#FFC83D', '#5CC9A7', '#2E5AAC', '#B48AE6'];
+    const colours = ['#60BAE8', '#F07A84', '#F9CD49', '#7CCBA2', '#2E5AAC', '#A77FBB', '#F7955A'];
     let flags = '';
     const n = 13;
     for (let i = 0; i < n; i++) {
@@ -200,7 +232,7 @@ const GC = (() => {
 
   function confetti(seed) {
     const r = rng(seed);
-    const colours = ['#3CADD4', '#F26B5B', '#FFC83D', '#5CC9A7', '#2E5AAC', '#B48AE6'];
+    const colours = ['#60BAE8', '#F07A84', '#F9CD49', '#7CCBA2', '#2E5AAC', '#A77FBB', '#F7955A'];
     let s = '';
     for (let i = 0; i < 46; i++) {
       const x = r() * 400, y = 60 + r() * 440, c = colours[i % colours.length], rot = Math.round(r() * 180), k = r();
@@ -237,7 +269,18 @@ const GC = (() => {
       .map(p => `<path transform="translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(.42)" d="M0 0 C9 -11 27 -12 38 0 C27 12 9 11 0 0Z" fill="#C9A866"/>`).join('') +
     `<path d="M60 44 C52 32 38 36 42 48 C46 58 60 66 60 66 C60 66 74 58 78 48 C82 36 68 32 60 44Z" fill="#E9CF97"/></svg>`;
 
+  // P&C Bright: the flyer's corner circles, and three overlapping message bubbles with a heart.
+  const flyerCircles = `<svg viewBox="0 0 200 200" style="right:-96px;top:-96px;width:230px;height:230px" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F8DF47" stroke-width="34"/></svg>` +
+    `<svg viewBox="0 0 100 100" style="right:-62px;top:56%;width:128px;height:128px" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#60BAE8"/></svg>` +
+    `<svg viewBox="0 0 100 100" style="left:-120px;bottom:-120px;width:240px;height:240px" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#F8DF47"/></svg>`;
+  const bubbles = `<svg viewBox="0 0 120 120" aria-hidden="true">` +
+    `<path d="M14 22 h46 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-30 l-12 10 v-10 h-4 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10z" fill="#F7955A"/>` +
+    `<path d="M58 34 h46 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-4 v10 l-12 -10 h-30 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10z" fill="#A77FBB"/>` +
+    `<path d="M32 66 h50 a10 10 0 0 1 10 10 v20 a10 10 0 0 1 -10 10 h-28 l-12 10 v-10 h-10 a10 10 0 0 1 -10 -10 v-20 a10 10 0 0 1 10 -10z" fill="#F07A84"/>` +
+    `<path d="M57 101 C47 93 43 88 43 83 C43 79 46 76 50 76 C53 76 55 78 57 80 C59 78 61 76 64 76 C68 76 71 79 71 83 C71 88 67 93 57 101Z" fill="#fff"/></svg>`;
+
   const DESIGN_ART = {
+    pandc: c => ({ art: flyerCircles, emblem: bubbles }),
     grow: c => ({ art: vine(false) + vine(true), emblem: seedling }),
     celebrate: c => ({ art: confetti(c.recipient + c.className) + bunting(c.recipient), emblem: balloon }),
     difference: c => ({ art: rings, emblem: spark }),
@@ -256,7 +299,7 @@ const GC = (() => {
   /** The cover. opts.compact = shorter, for the family page. */
   function coverHtml(c, opts) {
     opts = opts || {};
-    const d = (DESIGN_ART[c.design] || DESIGN_ART.grow)(c);
+    const d = (DESIGN_ART[c.design] || DESIGN_ART.pandc)(c);
     const yr = c.year && c.year !== 'DEMO' ? c.year : '';
     const cls = [c.className, c.yearLevel].filter(Boolean).join(' · ');
     return `<section class="gc-cover${opts.compact ? ' compact' : ''}"><div class="gc-art">${d.art}</div>` +

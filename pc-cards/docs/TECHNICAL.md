@@ -73,6 +73,7 @@ A card stops taking messages at the end of its deadline day (Perth time), whatev
 ## Extending
 
 - **New occasion:** a row on the Occasions tab. No code.
+- **Visual style:** the pages follow the P&C information flyer (*PC Flyer 2027 K-6*, Brand Assets): colours `--fl-*` and the `.fl-head`, `.fl-panel`/`.fl-tab`, `.fl-yellow` and `.fl-deco` components in `Common.html`, and the flyer accents in `BRAND` (Config.gs). Change them there to restyle every page at once.
 - **New design:** add an entry to `DESIGNS` (Config.gs) and a `.gc-<key>` block plus a `DESIGN_ART.<key>` function in `Designs.html`.
 - **New message colour:** add to `MESSAGE_STYLES` and `.gc-s-<key>` rules.
 - **Photos / drawings:** add an `Attachment` column to Messages and a Drive folder; the moderation flow and `publicMessages_` are where they would plug in.

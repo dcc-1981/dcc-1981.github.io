@@ -7,7 +7,7 @@ Version 1.0.0 · tested 29 November 2026.
 | | Result |
 |---|---|
 | Server workflow tests (real `.gs` code on an in-memory Apps Script mock) | **35 / 35 passed, 1,014 checks** |
-| Browser tests (real pages in Chromium: iPhone 13 and 1366×900 desktop) | **24 / 24 passed** |
+| Browser tests (real pages in Chromium: iPhone 13 and 1366×900 desktop) | **27 / 27 passed** |
 | Live Google Workspace deployment | **Not done here.** No access to the P&C's Apps Script from this environment. See *Still to validate on the live system* below. |
 
 **How it was tested.** The application code was run unmodified in Node against `tests/gas-mock.js`, which imitates Sheets (values by row and column, plain-text apostrophes, and a record of any cell Sheets would turn into a formula), LockService, CacheService, PropertiesService, Utilities, Session (signed-in user), ScriptApp triggers and HtmlService templates. `tests/ui-tests.js` serves the pages exactly as `doGet` renders them and replaces `google.script.run` with a shim that calls the same server functions over HTTP. It can also fake a dropped connection, so retries are exercised for real.
@@ -18,7 +18,7 @@ What the mock **can't** prove: Google's own behaviour (deployment access setting
 
 - **A full school:** 32 classes (Kindy to Year 6, 2–5 rooms per year level) imported from a pasted register with a heading row; 32 cards bulk-created.
 - **Demonstration data** (`Load demonstration data`): 6 classes and 6 cards in school year **DEMO**, one per lifecycle stage, including a 32-message card and a card with two held messages. Marked `Demo = Yes`, hidden on the dashboard unless *Show demo cards* is ticked, removed completely by *Remove demonstration data*. Demo names are fictional.
-- **Showcase cards** (browser tests only): one finalised 32-message card per design.
+- **Showcase cards** (browser tests only): one finalised 32-message card for each of the five designs.
 
 ## Server workflow tests
 
@@ -88,16 +88,16 @@ What the mock **can't** prove: Google's own behaviour (deployment access setting
 | Unknown family link shows "Link not found" | | Pass |
 | The bare public address shows no directory of cards | | Pass |
 | Calling an admin function from the family page is refused | "You need to be signed in as a P&C administrator to do this." | Pass |
-| Teacher card shows every visible message (each of 4 designs) | 32 notes | Pass ×4 |
-| No sideways scrolling on phone: teacher card (each design) | 390 px | Pass ×4 |
-| PDF: A4, cover on its own page (each design) | 5 pages for 32 messages | Pass ×4 |
-| Dashboard lists the cards, archived ones hidden by default | 9 rows | Pass |
+| Teacher card shows every visible message (each of 5 designs) | 32 notes | Pass ×5 |
+| No sideways scrolling on phone: teacher card (each design) | 390 px | Pass ×5 |
+| PDF: A4, cover on its own page (each design) | 5 pages for 32 messages | Pass ×5 |
+| Dashboard lists the cards, archived ones hidden by default | 10 rows | Pass |
 | Admin reviews held messages and finalises from the dashboard | Finalised | Pass |
 | Copy all family links gives a distribution-ready list | | Pass |
 
-**Print and PDF.** Sample PDFs for all four designs with 32 messages are in [`docs/samples`](samples/). Each is 5 A4 pages: the cover alone on page 1, then two columns of notes. On visual inspection of every page, no note is split across a page or column break and nothing is cut off; short and 500-character notes sit together cleanly; the closing message stays in one piece.
+**Print and PDF.** Sample PDFs for all five designs with 32 messages are in [`docs/samples`](samples/). Each is 5 A4 pages: the cover alone on page 1, then two columns of notes. On visual inspection of every page, no note is split across a page or column break and nothing is cut off; short and 500-character notes sit together cleanly; the closing message stays in one piece.
 
-**Screenshots** of every screen are in [`docs/screenshots`](screenshots/) (family page, all four designs on phone and desktop, PDF pages, dashboard, moderation, create, classes, links).
+**Screenshots** of every screen are in [`docs/screenshots`](screenshots/) (family page, all five designs on phone and desktop, PDF pages, dashboard, moderation, create, classes, links).
 
 ## Defects found and fixed during testing
 
@@ -109,6 +109,8 @@ What the mock **can't** prove: Google's own behaviour (deployment access setting
 | "Select all" box unticked itself after re-drawing the list | Now reflects the selection |
 | Contemporary design's rings crowded the emblem on phones; Classic flourish overlapped the class line on the family page; Botanical footer collided with the vine; year on the cover wrapped on its own; Botanical title inherited navy | Design CSS adjusted; re-checked by screenshot |
 | Print button covered card text at the top on phones | Moved to the bottom corner on small screens |
+| The 98 KB P&C logo was too big for one cache entry, so it was read from Drive on every page view | Logo cached in pieces for six hours |
+| *Restyle to the P&C information flyer:* "Link not found" page was missing its own mobile viewport; school line clipped a corner circle; grey "Draft" label invisible on pale-blue panels | Fixed and re-checked by screenshot |
 
 ## Still to validate on the live system
 

@@ -316,7 +316,7 @@ function loadDemo_() {
   const byName = n => classes.filter(c => c.name === n)[0];
   const today = toDate_(todayKey_());
   const plan = [
-    ['Room 12', 'grow', STATUS.OPEN, 7, 32],
+    ['Room 12', 'pandc', STATUS.OPEN, 7, 32],
     ['Room 4', 'celebrate', STATUS.OPEN, 10, 3],
     ['Room 7', 'difference', STATUS.CLOSED, -1, 9],
     ['Room 15', 'classic', STATUS.FINAL, -5, 14],

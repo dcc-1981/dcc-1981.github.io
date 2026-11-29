@@ -8,48 +8,46 @@
 <?!= include_('Common') ?>
 <?!= include_('Designs') ?>
 <style>
-  body { background: var(--page-bg, #F7F9FC); }
-  .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: #fff; border-bottom: 3px solid var(--cyan); }
-  .top img { height: 38px; width: auto; display: block; }
-  .top .pc { font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--navy); font-size: 16px; }
-  .shell { max-width: 640px; margin: 0 auto; }
-  .coverwrap { border-radius: 0 0 22px 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(26,39,68,.10); }
-  .wrap { padding: 20px 16px 120px; }
-  .invite { background: #fff; border: 1px solid var(--pale-blue); border-radius: 18px; padding: 18px 18px 16px; margin-top: -8px; }
-  .invite p { margin: 0 0 10px; font-size: 16.5px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; color: var(--deep-navy); }
-  .facts span { display: inline-flex; align-items: center; gap: 6px; }
-  .facts svg { width: 18px; height: 18px; }
-  h2 { font-size: 21px; margin: 28px 0 4px; }
-  .count { font-variant-numeric: tabular-nums; }
+  body { position: relative; min-height: 100vh; overflow-x: hidden; }
+  .shell { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 0 18px 130px; }
+  .coverwrap { border-radius: 22px; overflow: hidden; margin-top: 12px; background: #fff; box-shadow: 0 0 0 1px #E3EAF6; }
+  .fl-panel p { margin: 0 0 10px; font-size: 16.5px; }
+  .facts { display: flex; flex-direction: column; gap: 6px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; color: var(--deep-navy); margin-top: 4px; }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; }
+  .facts svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .fl-panel label:first-of-type { margin-top: 2px; }
+  .fl-panel input, .fl-panel textarea { border-color: #D3DDF0; }
   .counter { text-align: right; font-size: 13px; color: var(--mid-grey); margin-top: 4px; font-variant-numeric: tabular-nums; }
   .counter.over { color: var(--coral); font-weight: 700; }
   .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-  .swatch { position: relative; }
+  .swatch { position: relative; margin: 0 !important; }
   .swatch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .swatch span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-family: 'Nunito', sans-serif; font-weight: 700; color: var(--mid-grey); }
-  .swatch i { display: block; width: 46px; height: 46px; border-radius: 12px; background: var(--p); border: 2px solid rgba(26,39,68,.12); }
-  .swatch input:checked + span i { border-color: var(--navy); box-shadow: 0 0 0 3px var(--cyan); }
+  .swatch span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--mid-grey); }
+  .swatch i { display: block; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(var(--e) 0 36%, var(--p) 36%); border: 2px solid #fff; box-shadow: 0 0 0 1px #D3DDF0; }
+  .swatch input:checked + span i { box-shadow: 0 0 0 3px var(--deep-navy); }
   .swatch input:checked + span { color: var(--deep-navy); }
-  .swatch input:focus-visible + span i { outline: 3px solid var(--cyan); outline-offset: 2px; }
-  .preview { margin-top: 10px; padding: 18px 14px 4px; border-radius: 16px; background: var(--bg); }
-  .preview .gc-msg { margin-bottom: 14px; }
-  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(247,249,252,.97); border-top: 1px solid var(--pale-blue); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); z-index: 20; }
-  .sticky .inner { max-width: 608px; margin: 0 auto; }
-  .done { text-align: center; padding: 8px 0 0; }
-  .done .tick { width: 68px; height: 68px; margin: 6px auto 10px; }
-  .done h2 { margin-top: 6px; font-size: 26px; }
-  .state { background: #fff; border: 1px solid var(--pale-blue); border-radius: 18px; padding: 22px 18px; text-align: center; margin-top: -8px; }
-  .state h2 { margin-top: 0; }
+  .swatch input:focus-visible + span i { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  .preview { padding: 22px 0 0; background: transparent; }
+  .preview .gc-msg { margin-bottom: 8px; }
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid #E3EAF6; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); z-index: 20; }
+  .sticky .inner { max-width: 604px; margin: 0 auto; }
+  .sticky button { border-radius: 999px; }
+  .done { text-align: center; }
+  .done .tick { width: 68px; height: 68px; margin: 0 auto 6px; display: block; }
+  .done .fl-yt { font-size: 28px; }
+  .state p { margin: 0 0 8px; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .privacy { font-size: 13px; color: var(--mid-grey); margin-top: 18px; }
+  .privacy { font-size: 13.5px; color: var(--mid-grey); margin: 14px 0 0 !important; }
+  .fl-yellow { margin-top: 26px; }
 </style>
 </head>
 <body>
-<div class="top"><span id="logo"><span class="pc">Wembley PS P&amp;C</span></span><span class="kicker">Group card</span></div>
+<div class="fl-deco" aria-hidden="true"><i class="ring"></i><i class="sky"></i><i class="sun"></i></div>
 <div class="shell">
+  <div id="head"></div>
   <div class="coverwrap" id="cover"></div>
-  <div class="wrap" id="app"></div>
+  <div id="app"></div>
+  <div class="fl-yellow"><div class="fl-yt">Questions?</div><a class="fl-mail" id="mail" href="#"></a></div>
 </div>
 <div class="sticky" id="bar" hidden><div class="inner"><button class="big" id="send" type="button">Add my message</button></div></div>
 <div id="busy" hidden><div class="spin"></div><div id="busyText">Saving…</div></div>
@@ -64,9 +62,9 @@ const device = store.get('gc-device') || (() => { const d = uid(); store.set('gc
 let draft = store.get(KEY) || { name: '', text: '', style: BOOT.styles[0].key, sid: uid(), startedAt: 0 };
 let sending = false;
 
-if (BOOT.logo) $('logo').innerHTML = `<img src="${esc(BOOT.logo)}" alt="${esc(C.pcName)}">`;
+$('head').innerHTML = flyerHead(BOOT.logo, C.school ? C.school + ' P&C' : C.pcName, 'A card for ' + C.recipient);
 $('cover').innerHTML = `<div class="gc gc-${esc(C.design)}">${GC.coverHtml(C, { compact: true })}</div>`;
-document.body.style.setProperty('--page-bg', '#F7F9FC');
+$('mail').innerHTML = ICON_MAIL + esc(BOOT.contact); $('mail').href = 'mailto:' + BOOT.contact;
 
 const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const ICON_MSG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>';
@@ -82,14 +80,14 @@ function render() {
   if (BOOT.state !== 'open') return renderState();
   const sent = store.get(SENT) || 0;
   $('app').innerHTML = `
-    <div class="invite">
+    <section class="fl-panel"><span class="fl-tab">About this card</span>
       <p>${esc(C.invitation)}</p>
       ${facts()}
-      ${sent ? `<div class="callout" style="margin-bottom:0">You've already added ${sent === 1 ? 'a message' : sent + ' messages'} from this device. You're welcome to add another.</div>` : ''}
-    </div>
-    <h2>Your message</h2>
-    <p class="muted small" style="margin:0">Only the P&amp;C and ${esc(C.recipient)} will see it. Other families can't.</p>
+      ${sent ? `<div class="callout" style="margin:12px 0 0">You've already added ${sent === 1 ? 'a message' : sent + ' messages'} from this device. You're welcome to add another.</div>` : ''}
+    </section>
     <form id="f" autocomplete="off" novalidate>
+    <section class="fl-panel"><span class="fl-tab purple">Your message</span>
+      <p class="muted small" style="margin:0 0 4px">Only the P&amp;C and ${esc(C.recipient)} will see it. Other families can't.</p>
       <label for="name">From</label>
       <input id="name" maxlength="${BOOT.maxName}" placeholder="e.g. Olivia, or The Nguyen family" value="${esc(draft.name)}" enterkeyhint="next" aria-describedby="nameHint">
       <div class="hint" id="nameHint">Your child's first name or your family name is perfect. No surnames or emails needed.</div>
@@ -98,13 +96,15 @@ function render() {
       <div class="counter" id="count"></div>
       <label id="styleLabel">Note colour</label>
       <div class="swatches gc gc-${esc(C.design)}" role="radiogroup" aria-labelledby="styleLabel">
-        ${BOOT.styles.map(s => `<label class="swatch gc-s-${esc(s.key)}" style="margin:0"><input type="radio" name="style" value="${esc(s.key)}" ${s.key === draft.style ? 'checked' : ''} aria-label="${esc(s.name)}"><span><i></i>${esc(s.name)}</span></label>`).join('')}
+        ${BOOT.styles.map(s => `<label class="swatch gc-s-${esc(s.key)}"><input type="radio" name="style" value="${esc(s.key)}" ${s.key === draft.style ? 'checked' : ''} aria-label="${esc(s.name)}"><span><i></i>${esc(s.name)}</span></label>`).join('')}
       </div>
-      <label>Preview</label>
-      <div class="preview gc gc-${esc(C.design)}" id="preview" aria-live="off"></div>
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+    </section>
+    <section class="fl-panel"><span class="fl-tab pink">Preview</span>
+      <div class="preview gc gc-${esc(C.design)}" id="preview" aria-live="off"></div>
       <div id="err" role="alert"></div>
       <p class="privacy">We only keep the name and message you type here, to make the card. ${BOOT.held ? 'The P&amp;C reads every message before the card is shared.' : 'The P&amp;C checks messages before the card is shared.'}</p>
+    </section>
     </form>`;
   $('bar').hidden = false;
   $('send').disabled = false;
@@ -140,7 +140,7 @@ function renderState() {
   const body = s === 'notyet' ? 'This card isn\'t open for messages yet. Please try the link again later.'
     : s === 'full' ? 'So many families have written that this card is full. Thank you for thinking of it!'
     : `Thank you to everyone who wrote to ${C.recipient}. The card is being finished and will be shared soon.`;
-  $('app').innerHTML = `<div class="state"><h2>${esc(head)}</h2><p>${esc(body)}</p><p class="muted small">Questions? ${esc(BOOT.contact)}</p></div>`;
+  $('app').innerHTML = `<section class="fl-panel state"><span class="fl-tab ${s === 'notyet' ? 'sky' : 'pink'}">${esc(head)}</span><p>${esc(body)}</p></section>`;
 }
 
 async function send() {
@@ -183,15 +183,15 @@ function success(res) {
   $('bar').hidden = true;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   $('app').innerHTML = `
-    <div class="state done">
-      <svg class="tick" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#DFF4E7"/><path d="M20 35 L30 45 L49 24" stroke="#23664A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2>Thank you!</h2>
+    <section class="fl-panel done"><span class="fl-tab mint">Message saved</span>
+      <svg class="tick" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#fff"/><path d="M20 35 L30 45 L49 24" stroke="#1E3D7A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="fl-yt" style="font-family:'Nunito',sans-serif;font-weight:900;color:var(--deep-navy)">Thank you!</div>
       <p>${res.duplicate ? 'Your message was already saved, so it hasn\'t been added twice.' : `Your message has been added to ${esc(C.recipient)}'s card.`}
          ${res.held ? ' The P&amp;C will read it before the card is shared.' : ''}</p>
       <div class="preview gc gc-${esc(C.design)}" style="text-align:left">${GC.messageHtml(mine)}</div>
-      <p style="margin-top:16px"><button class="ghost big" id="again" type="button">Add another message</button></p>
-      <p class="muted small">For example, from a brother or sister in the same class. You can close this page now.</p>
-    </div>`;
+      <p style="margin-top:16px"><button class="ghost big" id="again" type="button" style="border-radius:999px">Add another message</button></p>
+      <p class="muted small" style="margin:0">For example, from a brother or sister in the same class. You can close this page now.</p>
+    </section>`;
   $('again').addEventListener('click', () => { render(); $('text').focus(); });
 }
 

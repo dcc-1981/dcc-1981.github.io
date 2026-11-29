@@ -8,13 +8,13 @@
 <?!= include_('Common') ?>
 <?!= include_('Designs') ?>
 <style>
-  body { background: #E9EDF4; }
+  body { background: var(--fl-panel); }
   .sheet { max-width: 1100px; margin: 0 auto; background: #fff; box-shadow: 0 20px 60px rgba(26,39,68,.16); }
-  @media (min-width: 900px) { .sheet { margin: 28px auto 48px; border-radius: 22px; overflow: hidden; } }
+  @media (min-width: 900px) { .sheet { margin: 28px auto 48px; border-radius: 28px; overflow: hidden; } }
   .tools { position: fixed; top: 12px; right: 12px; z-index: 30; display: flex; gap: 8px; }
-  .tools button { box-shadow: 0 4px 14px rgba(26,39,68,.18); padding: 9px 14px; font-size: 14px; }
+  .tools button { box-shadow: 0 4px 14px rgba(26,39,68,.18); padding: 9px 16px; font-size: 14px; border-radius: 999px; }
   @media (max-width: 700px) { .tools { top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); right: 14px; } }
-  .open { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); background: rgba(255,255,255,.92); color: var(--deep-navy); border-color: transparent;
+  .open { border-radius: 999px; position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); background: rgba(255,255,255,.92); color: var(--deep-navy); border-color: transparent;
           box-shadow: 0 6px 20px rgba(26,39,68,.15); animation: bob 2.4s ease-in-out infinite; z-index: 2; }
   @keyframes bob { 50% { transform: translate(-50%, -5px); } }
   @media (prefers-reduced-motion: reduce) { .open { animation: none; } }

@@ -90,30 +90,57 @@ function notFoundPage_() {
 
 function messagePage_(title, text) {
   const B = BRAND;
+  const st = settings_();
+  const logo = logoDataUri_();
+  const contact = String(st['Contact email'] || '');
+  const head = logo
+    ? `<img src="${logo}" alt="Wembley PS P&amp;C Association" style="height:72px;width:auto;display:block;">`
+    : `<span style="width:64px;height:64px;border-radius:50%;background:${B.deepNavy};color:#fff;display:flex;align-items:center;justify-content:center;font-family:${B.headingStack};font-weight:900;font-size:20px;">P&amp;C</span>`;
   return HtmlService.createHtmlOutput(
-    `<!DOCTYPE html><html><head><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Lato:wght@400&display=swap" rel="stylesheet"></head>` +
-    `<body style="margin:0;background:${B.offWhite};"><div style="font-family:${B.bodyStack};color:${B.nearBlack};max-width:480px;margin:56px auto;padding:0 20px;">` +
-    `<div style="height:6px;width:56px;border-radius:3px;background:${B.cyan};margin-bottom:18px;"></div>` +
-    `<div style="font-family:${B.headingStack};font-weight:800;font-size:24px;color:${B.deepNavy};margin-bottom:10px;">${esc_(title)}</div>` +
-    `<div style="font-size:16px;line-height:1.6;">${esc_(text)}</div>` +
-    `<div style="margin-top:28px;font-size:13px;color:${B.midGrey};">${esc_(settings_()['P&C name'])}</div></div></body></html>`)
+    `<!DOCTYPE html><html><head><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Lato:wght@400&display=swap" rel="stylesheet"></head>` +
+    `<body style="margin:0;background:#fff;position:relative;min-height:100vh;overflow:hidden;font-family:${B.bodyStack};color:${B.nearBlack};">` +
+    `<div style="position:absolute;width:150px;height:150px;top:-80px;right:-60px;border:26px solid ${B.sun};border-radius:50%;"></div>` +
+    `<div style="position:absolute;width:180px;height:180px;left:-100px;bottom:-100px;background:${B.sun};border-radius:50%;"></div>` +
+    `<div style="position:relative;max-width:520px;margin:0 auto;padding:20px 20px 60px;">` +
+    `<div style="display:flex;align-items:center;gap:14px;margin-bottom:34px;">${head}<div>` +
+    `<div style="font-family:${B.headingStack};font-weight:900;font-size:24px;line-height:1.1;color:${B.deepNavy};">${esc_(st['School name'] || '')} P&amp;C</div>` +
+    `<div style="color:${B.cyan};font-size:17px;margin-top:3px;">Supporting our children, school and community</div></div></div>` +
+    `<div style="position:relative;background:${B.flyerPanel};border-radius:22px;padding:32px 22px 20px;">` +
+    `<span style="position:absolute;top:-17px;left:22px;background:${B.pink};color:${B.deepNavy};font-family:${B.headingStack};font-weight:800;font-size:16px;border-radius:999px;padding:6px 18px;">${esc_(title)}</span>` +
+    `<div style="font-size:16.5px;line-height:1.6;color:${B.deepNavy};">${esc_(text)}</div></div>` +
+    (contact ? `<div style="margin-top:22px;background:${B.yellow};border-radius:22px;padding:16px 22px;color:${B.deepNavy};">` +
+      `<div style="font-family:${B.headingStack};font-weight:900;font-size:21px;">Questions?</div>` +
+      `<a href="mailto:${esc_(contact)}" style="color:${B.deepNavy};font-family:${B.headingStack};font-weight:800;">${esc_(contact)}</a></div>` : '') +
+    `</div></body></html>`)
     .setTitle(title).addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
-/** The P&C logo as a data URI (cached for six hours), or '' if there isn't one. */
+/**
+ * The P&C logo as a data URI, or '' if there isn't one. Cached for six hours; a cache entry holds
+ * at most 100 KB, so the image is stored in pieces.
+ */
 function logoDataUri_() {
   const id = driveId_(settings_()['Logo file']);
   if (!id) return '';
   const cache = CacheService.getScriptCache();
-  const key = 'logo:' + id;
-  const hit = cache.get(key);
-  if (hit !== null) return hit;
+  const key = 'logo2:' + id;
+  const n = cache.get(key + ':n');
+  if (n !== null) {
+    if (n === '0') return '';
+    const parts = [];
+    for (let i = 0; i < Number(n); i++) parts.push(cache.get(key + ':' + i));
+    if (parts.every(p => p !== null)) return parts.join('');
+  }
   let uri = '';
   try {
     const blob = DriveApp.getFileById(id).getBlob();
     if (blob.getBytes().length < 700000) uri = 'data:' + blob.getContentType() + ';base64,' + Utilities.base64Encode(blob.getBytes());
   } catch (e) { console.log('Logo not found: ' + e); }
-  try { if (uri.length < 95000) cache.put(key, uri, 21600); } catch (e) { /* too big to cache */ }
+  try {
+    const size = 90000, count = Math.ceil(uri.length / size);
+    for (let i = 0; i < count; i++) cache.put(key + ':' + i, uri.slice(i * size, (i + 1) * size), 21600);
+    cache.put(key + ':n', String(count), 21600);
+  } catch (e) { /* caching is only a speed-up */ }
   return uri;
 }
 

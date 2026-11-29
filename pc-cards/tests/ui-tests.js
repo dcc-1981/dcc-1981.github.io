@@ -29,9 +29,10 @@ const demo = g.fn('allCards_')().filter(c => c.demo);
 // One finalised showcase card per design, ~30 messages each, for the recipient view and PDFs.
 const words = g.val('DEMO_MESSAGES');
 const showcase = {};
-['grow', 'celebrate', 'difference', 'classic'].forEach((design, i) => {
-  const id = g.fn('createCard_')({ recipient: ['Mrs Helen Marsh', 'Mr Tom Brennan', 'Ms Grace Liu', 'Mr Sam Okafor'][i], className: ['Room 12', 'Room 4', 'Room 7', 'Room 15'][i],
-    yearLevel: ['Year 3', 'Year 1', 'Year 2', 'Year 5'][i], occasion: 'End of year teacher thank you', year: '2026', design, deadline: '2026-12-31' }, ADMIN);
+const DESIGN_KEYS = ['pandc', 'grow', 'celebrate', 'difference', 'classic'];
+DESIGN_KEYS.forEach((design, i) => {
+  const id = g.fn('createCard_')({ recipient: ['Ms Bella Russo', 'Mrs Helen Marsh', 'Mr Tom Brennan', 'Ms Grace Liu', 'Mr Sam Okafor'][i], className: ['Room 21', 'Room 12', 'Room 4', 'Room 7', 'Room 15'][i],
+    yearLevel: ['Year 6', 'Year 3', 'Year 1', 'Year 2', 'Year 5'][i], occasion: 'End of year teacher thank you', year: '2026', design, deadline: '2026-12-31' }, ADMIN);
   g.fn('changeStatus_')([id], 'open', {}, ADMIN);
   const c = g.fn('findCard_')(id);
   g.as('');
@@ -40,7 +41,7 @@ const showcase = {};
   g.fn('changeStatus_')([id], 'finalise', {}, ADMIN);
   showcase[design] = g.fn('findCard_')(id);
 });
-const openCard = demo.filter(c => c.status === 'Open' && c.design === 'grow')[0];
+const openCard = demo.filter(c => c.status === 'Open' && c.design === 'pandc')[0];
 const closedCard = demo.filter(c => c.status === 'Closed')[0];
 
 /* ---------- server ---------- */
@@ -156,7 +157,7 @@ async function main() {
     log(/administrator/.test(err), 'Calling an admin function from the family page is refused', err);
     await page.close();
   }
-  for (const d of ['grow', 'celebrate', 'difference', 'classic']) {
+  for (const d of DESIGN_KEYS) {
     const page = await phone.newPage();
     const c = showcase[d];
     g.as(ADMIN); g.fn('changeStatus_')([c.id], 'revise', {}, ADMIN); g.fn('changeStatus_')([c.id], 'open', {}, ADMIN);
@@ -167,7 +168,7 @@ async function main() {
   }
 
   /* ---- Recipient card: phone, desktop and PDF for each design ---- */
-  for (const d of ['grow', 'celebrate', 'difference', 'classic']) {
+  for (const d of DESIGN_KEYS) {
     const c = showcase[d];
     const page = await phone.newPage();
     await page.goto(`${base}/public/exec?r=${c.rtoken}`); await page.waitForSelector('.gc-cover'); await page.waitForTimeout(900);
@@ -200,7 +201,7 @@ async function main() {
     await page.waitForTimeout(300);
     await shot(page, '20-admin-cards', true);
     const rows = await page.$$eval('tr.row', x => x.length);
-    log(rows === 9, 'Dashboard lists the cards, archived ones hidden by default', `${rows} rows (5 demo + 4 showcase; 1 archived demo hidden)`);
+    log(rows === 10, 'Dashboard lists the cards, archived ones hidden by default', `${rows} rows (5 demo + 5 showcase; 1 archived demo hidden)`);
     await page.click(`[data-open="${closedCard.id}"]`); await page.waitForSelector('#mlist');
     await shot(page, '21-admin-card-review', true);
     // Approve both held messages, then finalise.

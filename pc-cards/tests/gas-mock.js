@@ -179,7 +179,15 @@ function loadProject(opts) {
     },
     DriveApp: {
       Access: { PRIVATE: 'PRIVATE', ANYONE_WITH_LINK: 'ANYONE_WITH_LINK' },
-      getFileById: () => ({ getSharingAccess: () => state.sharing, getBlob: () => { throw new Error('no logo in tests'); } }),
+      getFileById: () => ({
+        getSharingAccess: () => state.sharing,
+        getBlob: () => {
+          const f = path.join(__dirname, 'fixtures', 'pc-logo.png'); // the P&C logo, as in the Logo file setting
+          if (!fs.existsSync(f)) throw new Error('no logo in tests');
+          const bytes = Array.from(fs.readFileSync(f)).map(b => (b > 127 ? b - 256 : b));
+          return { getBytes: () => bytes, getContentType: () => 'image/png' };
+        },
+      }),
     },
     HtmlService: {
       createHtmlOutputFromFile: name => output(html(name)),

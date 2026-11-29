@@ -1,7 +1,7 @@
 {
-  "when": "2026-11-29T06:10:31.485Z",
-  "passed": 24,
-  "total": 24,
+  "when": "2026-11-29T06:18:04.387Z",
+  "passed": 27,
+  "total": 27,
   "results": [
     {
       "ok": true,
@@ -47,6 +47,21 @@
       "ok": true,
       "name": "Calling an admin function from the family page is refused",
       "detail": "You need to be signed in as a P&C administrator to do this."
+    },
+    {
+      "ok": true,
+      "name": "No sideways scrolling on phone: card pandc",
+      "detail": "390px content in 390px screen"
+    },
+    {
+      "ok": true,
+      "name": "Teacher card (pandc) shows every visible message",
+      "detail": "32 notes"
+    },
+    {
+      "ok": true,
+      "name": "PDF (pandc): A4, cover on its own page",
+      "detail": "5 pages for 32 messages"
     },
     {
       "ok": true,
@@ -111,7 +126,7 @@
     {
       "ok": true,
       "name": "Dashboard lists the cards, archived ones hidden by default",
-      "detail": "9 rows (5 demo + 4 showcase; 1 archived demo hidden)"
+      "detail": "10 rows (5 demo + 5 showcase; 1 archived demo hidden)"
     },
     {
       "ok": true,

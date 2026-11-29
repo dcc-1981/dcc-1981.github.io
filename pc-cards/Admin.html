@@ -8,25 +8,31 @@
 <?!= include_('Common') ?>
 <?!= include_('Designs') ?>
 <style>
-  body { background: var(--off-white); }
-  .bar { background: var(--deep-navy); color: #fff; padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .bar img { height: 34px; background: #fff; border-radius: 8px; padding: 3px 6px; }
-  .bar .name { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px; }
-  .bar .who { margin-left: auto; font-size: 13px; color: var(--light-cyan); }
-  .bar a { color: var(--light-cyan); font-size: 13px; }
-  .tabs { background: #fff; border-bottom: 1px solid var(--pale-blue); padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; position: sticky; top: 0; z-index: 15; }
+  body { position: relative; overflow-x: hidden; }
+  .bar { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 4px 20px 6px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .bar .fl-head { padding: 14px 0 6px; }
+  .bar .fl-head img { height: 64px; }
+  .bar .who { margin-left: auto; font-size: 13px; color: var(--mid-grey); text-align: right; line-height: 1.6; }
+  .bar a { font-size: 13px; }
+  .tabs { background: rgba(255,255,255,.94); border-bottom: 1px solid #E3EAF6; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; position: sticky; top: 0; z-index: 15; }
   .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--mid-grey); padding: 14px 14px 11px; white-space: nowrap; }
-  .tabs button.on { color: var(--deep-navy); border-bottom-color: var(--cyan); }
+  .tabs button.on { color: var(--deep-navy); border-bottom-color: var(--fl-orange); }
   .tabs button:hover { background: var(--panel); }
-  main { max-width: 1280px; margin: 0 auto; padding: 20px 20px 120px; }
-  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 10px; } h3 { font-size: 16px; margin: 0 0 6px; }
-  .panel { background: #fff; border: 1px solid var(--pale-blue); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 18px; }
-  .tile { background: #fff; border: 1px solid var(--pale-blue); border-radius: 16px; padding: 14px 16px; text-align: left; color: var(--near-black); display: block; font-weight: 400; }
-  .tile:hover { background: #fff; border-color: var(--cyan); }
-  .tile .n { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 30px; color: var(--deep-navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .tile .l { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px; color: var(--mid-grey); }
+  main { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 20px 20px 120px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 10px; } h3 { font-size: 16px; margin: 0 0 6px; }
+  .panel { background: var(--fl-panel); border-radius: 22px; padding: 18px 20px; margin-bottom: 18px; }
+  .panel input, .panel select, .panel textarea { border-color: #D3DDF0; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px 14px; margin: 34px 0 22px; }
+  .tile { position: relative; background: var(--fl-panel); border: 0; border-radius: 22px; padding: 28px 18px 14px; text-align: left; color: var(--near-black); display: block; font-weight: 400; }
+  .tile:hover { background: #DFE8F7; }
+  .tile .n { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 34px; color: var(--deep-navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tile .l { position: absolute; top: -15px; left: 16px; max-width: calc(100% - 24px); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; color: var(--deep-navy);
+             background: var(--fl-orange); border-radius: 999px; padding: 5px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile:nth-child(2) .l { background: var(--fl-purple); } .tile:nth-child(3) .l { background: var(--fl-pink); }
+  .tile:nth-child(4) .l { background: var(--fl-sky); } .tile:nth-child(5) .l { background: var(--fl-yellow); }
+  .tile .sub { font-size: 13px; color: var(--mid-grey); font-family: 'Nunito', sans-serif; font-weight: 700; }
   .tile.alert .n { color: #8A4B00; } .tile.low .n { color: var(--coral); }
+  .panel h2:first-child, .panel h3:first-child { margin-top: 0; }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
   .filters > div { min-width: 150px; flex: 0 1 auto; }
   .filters label { margin-top: 0; }
@@ -35,8 +41,9 @@
   .checks label { display: flex; gap: 6px; align-items: center; margin: 0; font-weight: 700; font-size: 14px; }
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; font-family: 'Nunito', sans-serif; font-size: 12.5px; color: var(--mid-grey); font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 8px 10px; border-bottom: 2px solid var(--pale-blue); }
-  td { padding: 10px; border-bottom: 1px solid var(--pale-blue); vertical-align: middle; }
-  tr.row:hover td { background: var(--panel); }
+  th { border-bottom-color: #D3DDF0; }
+  td { padding: 10px; border-bottom: 1px solid #fff; vertical-align: middle; }
+  tr.row:hover td { background: rgba(255,255,255,.7); }
   tr.row td.clickable { cursor: pointer; }
   .cnt { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums; }
   .cnt.low { color: var(--coral); }
@@ -45,7 +52,7 @@
   .rowact button { padding: 6px 10px; font-size: 13px; }
   .selbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--deep-navy); color: #fff; padding: 10px 20px; z-index: 30; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; box-shadow: 0 -6px 20px rgba(26,39,68,.2); }
   .selbar b { font-family: 'Nunito', sans-serif; margin-right: 6px; }
-  .selbar button { padding: 8px 12px; font-size: 13.5px; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+  .selbar button { border-radius: 999px; padding: 8px 14px; font-size: 13.5px; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
   .selbar button:hover { background: rgba(255,255,255,.2); }
   .grid2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px; align-items: start; }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
@@ -54,7 +61,7 @@
   .linkbox { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
   .linkbox input { font-size: 13px; padding: 8px 10px; color: var(--mid-grey); background: var(--panel); }
   .linkbox button { padding: 8px 12px; font-size: 13px; flex: 0 0 auto; }
-  .msg { border: 1px solid var(--pale-blue); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: #fff; border-left: 6px solid var(--p, #fff); }
+  .msg { border: 0; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; background: #fff; border-left: 6px solid var(--p, #fff); }
   .msg.st-review { background: #FFFBF2; border-color: #F3D9A8; border-left-color: #E0A21B; }
   .msg.st-hidden, .msg.st-removed { opacity: .72; }
   .msg .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13.5px; }
@@ -74,16 +81,16 @@
   .design .thumb .gc-cover { min-height: 380px; padding: 40px 20px; }
   .design .cap { padding: 7px 10px 9px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; color: var(--deep-navy); }
   .design .cap small { display: block; font-family: 'Lato', sans-serif; font-weight: 400; color: var(--mid-grey); font-size: 12px; line-height: 1.35; margin-top: 2px; }
-  .classlist { max-height: 420px; overflow: auto; border: 1px solid var(--pale-blue); border-radius: 12px; }
+  .classlist { max-height: 420px; overflow: auto; background: #fff; border-radius: 14px; }
   .classlist label { display: flex; gap: 10px; align-items: center; margin: 0; padding: 9px 12px; border-bottom: 1px solid var(--pale-blue); font-family: 'Lato', sans-serif; font-weight: 400; color: var(--near-black); font-size: 15px; }
   .classlist label.has { color: var(--mid-grey); background: var(--panel); }
   .back { margin-bottom: 10px; }
   .modal { position: fixed; inset: 0; background: rgba(26,39,68,.5); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
-  .modal .box { background: #fff; border-radius: 18px; width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; padding: 20px 22px; }
+  .modal .box { background: #fff; border-radius: 22px; width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; padding: 20px 22px; }
   .modal .box.wide { max-width: 860px; }
   .modal textarea.out { min-height: 260px; font-size: 13.5px; font-family: ui-monospace, Menlo, Consolas, monospace; }
   .modal ul { padding-left: 20px; } .modal li { margin-bottom: 4px; }
-  #previewWrap { position: fixed; inset: 0; z-index: 70; background: #E9EDF4; overflow: auto; }
+  #previewWrap { position: fixed; inset: 0; z-index: 70; background: var(--fl-panel); overflow: auto; }
   #previewWrap .ptools { position: sticky; top: 0; z-index: 5; background: var(--deep-navy); color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   #previewWrap .ptools span { font-family: 'Nunito', sans-serif; font-weight: 800; margin-right: auto; }
   #previewWrap .sheet { max-width: 1100px; margin: 20px auto 40px; background: #fff; box-shadow: 0 20px 60px rgba(26,39,68,.16); }
@@ -109,8 +116,9 @@
 </style>
 </head>
 <body>
-<div class="bar"><span id="logo"></span><span class="name">Group cards</span><span class="tag" style="color:#BFD3EE" id="ver"></span>
-  <span class="who" id="who"></span><a id="sheetLink" href="#" target="_blank" rel="noopener">Open the Sheet</a></div>
+<div class="fl-deco" aria-hidden="true"><i class="ring"></i><i class="sun" style="top:640px;bottom:auto"></i></div>
+<div class="bar"><div id="head"></div>
+  <div class="who"><span id="who"></span> · <span id="ver"></span><br><a id="sheetLink" href="#" target="_blank" rel="noopener">Open the Sheet</a></div></div>
 <nav class="tabs" id="tabs"></nav>
 <main id="app"><p class="muted">Loading…</p></main>
 <div id="selbar" class="selbar" hidden></div>
@@ -203,10 +211,9 @@ async function init() {
   }
   busy(false);
   $('who').textContent = S.b.user;
-  $('ver').textContent = 'v' + S.b.version;
+  $('ver').textContent = 'version ' + S.b.version;
   $('sheetLink').href = S.b.sheetUrl;
-  if (S.b.logo) $('logo').innerHTML = `<img src="${esc(S.b.logo)}" alt="${esc(S.b.pcName)}">`;
-  else $('logo').innerHTML = `<span class="name">${esc(S.b.pcName)}</span>`;
+  $('head').innerHTML = flyerHead(S.b.logo, 'Group cards', 'Wembley Primary School P&C · admin dashboard');
   go('cards');
 }
 
@@ -256,11 +263,11 @@ function renderCards() {
   const occs = Array.from(new Set(S.cards.map(c => c.occasion).concat(occasionNames()))).sort(natural);
   $('app').innerHTML = `${warningsHtml()}
     <div class="tiles">
-      <button class="tile" type="button" data-tile="Open"><div class="n">${m.open}</div><div class="l">Open for messages</div></button>
-      <button class="tile" type="button" data-tile="all"><div class="n">${m.msgs}</div><div class="l">Messages${S.f.year ? ' in ' + esc(S.f.year) : ''}</div></button>
-      <button class="tile ${m.review ? 'alert' : ''}" type="button" data-tile="review"><div class="n">${m.review}</div><div class="l">Cards awaiting review${m.reviewMsgs ? ` (${m.reviewMsgs} message${m.reviewMsgs === 1 ? '' : 's'})` : ''}</div></button>
-      <button class="tile" type="button" data-tile="Finalised"><div class="n">${m.fin}</div><div class="l">Finalised</div></button>
-      <button class="tile ${m.low ? 'low' : ''}" type="button" data-tile="low"><div class="n">${m.low}</div><div class="l">Fewer than ${S.b.lowThreshold} messages</div></button>
+      <button class="tile" type="button" data-tile="Open"><div class="n">${m.open}</div><div class="l">Open for messages</div><div class="sub">cards</div></button>
+      <button class="tile" type="button" data-tile="all"><div class="n">${m.msgs}</div><div class="l">Messages</div><div class="sub">${S.f.year ? 'in ' + esc(S.f.year) : 'all years'}</div></button>
+      <button class="tile ${m.review ? 'alert' : ''}" type="button" data-tile="review"><div class="n">${m.review}</div><div class="l">Awaiting review</div><div class="sub">card${m.review === 1 ? '' : 's'}${m.reviewMsgs ? ` · ${m.reviewMsgs} message${m.reviewMsgs === 1 ? '' : 's'}` : ''}</div></button>
+      <button class="tile" type="button" data-tile="Finalised"><div class="n">${m.fin}</div><div class="l">Finalised</div><div class="sub">ready for teachers</div></button>
+      <button class="tile ${m.low ? 'low' : ''}" type="button" data-tile="low"><div class="n">${m.low}</div><div class="l">Need more messages</div><div class="sub">fewer than ${S.b.lowThreshold} so far</div></button>
     </div>
     <div class="panel">
       <div class="filters">

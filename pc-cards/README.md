@@ -10,7 +10,9 @@ The first use is the end-of-year teacher thank-you: one card per class. The same
 | **Teacher / recipient** | Their *teacher link*: the finished card, with Print / Save PDF | No |
 | **P&C administrators** | The *admin dashboard*: create cards, share links, moderate, finalise, archive | Yes: a wembleypc.org.au Google account on the Administrators list |
 
-It's a standalone app: its own Sheet and its own Apps Script project, separate from the volunteer roster but built the same way (same branding, same Setup / repair pattern, same "paste the files, deploy, done" updates). It uses nothing beyond the P&C's Google Workspace: no subscriptions and no per-card cost.
+Every page uses the look of the P&C information flyers (*PC Flyer 2027 K-6*): the logo header, pale-blue rounded panels with coloured pill labels, the yellow "Questions?" box and the corner circles. The default card design, **P&C Bright**, is that flyer style as a greeting card; four themed designs (Botanical, Celebration, Contemporary, Classic) are there too.
+
+It's a standalone app: its own Sheet and its own Apps Script project, separate from the volunteer roster but built the same way (same brand colours and fonts, same Setup / repair pattern, same "paste the files, deploy, done" updates). It uses nothing beyond the P&C's Google Workspace: no subscriptions and no per-card cost.
 
 **Guides:** [Administrator guide](docs/ADMIN_GUIDE.md) · [Technical notes and handover](docs/TECHNICAL.md) · [Testing report](docs/TESTING.md)
 
@@ -30,8 +32,8 @@ Eleven files go into the Apps Script project. Each link opens plain text, ready 
 | [`Contribute.html`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/Contribute.html) | Family page |
 | [`Card.html`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/Card.html) | Finished card (teacher page) |
 | [`Admin.html`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/Admin.html) | Admin dashboard |
-| [`Designs.html`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/Designs.html) | The four card designs |
-| [`Common.html`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/Common.html) | Shared P&C styles |
+| [`Designs.html`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/Designs.html) | The five card designs |
+| [`Common.html`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/Common.html) | Shared P&C styles (the information-flyer look) |
 | [`appsscript.json`](https://raw.githubusercontent.com/dcc-1981/dcc-1981.github.io/claude/wembley-group-cards-otrs01/pc-cards/appsscript.json) | Perth time zone |
 
 > These links point at the development branch `claude/wembley-group-cards-otrs01`. Once it's merged, swap that part of each link for `main`.
