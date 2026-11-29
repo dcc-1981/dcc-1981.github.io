@@ -1,0 +1,253 @@
+{
+  "when": "2026-11-29T06:09:49.129Z",
+  "passed": 35,
+  "total": 35,
+  "checks": 1014,
+  "results": [
+    {
+      "group": "Setup & updates",
+      "name": "Setup / repair creates every tab, heading, setting and occasion",
+      "checks": 11,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Setup & updates",
+      "name": "Running Setup again changes nothing and never duplicates",
+      "checks": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Setup & updates",
+      "name": "Code update with a new column and setting keeps existing data and values (non-destructive upgrade)",
+      "checks": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Setup & updates",
+      "name": "Configuration checks spot missing addresses, outside admins, public sharing and wrong time zone",
+      "checks": 6,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Bulk creation",
+      "name": "Importing a 32-class register (with heading row) and importing it again updates, never duplicates",
+      "checks": 7,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Bulk creation",
+      "name": "Bulk-creating a card for every class (32) is idempotent and tokens are strong and distinct",
+      "checks": 9,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Bulk creation",
+      "name": "Classes without a teacher name are reported, not given a blank card; additional recipients can be included",
+      "checks": 3,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Contributions",
+      "name": "A single card takes 35 messages, short and long (600 characters), in order",
+      "checks": 39,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Contributions",
+      "name": "Over-long, empty and nameless messages are refused on the server",
+      "checks": 7,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Duplicates",
+      "name": "Repeated taps, refreshes and retries with the same submission ID save exactly one message",
+      "checks": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Duplicates",
+      "name": "When the server is busy the page is told to retry, and the retry still saves only one",
+      "checks": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Concurrency",
+      "name": "Many cards taking messages at once: 640 messages across 32 cards land on the right cards",
+      "checks": 705,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Security",
+      "name": "Script, HTML and formula injection are stored as plain text and flagged; nothing becomes a formula",
+      "checks": 9,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Security",
+      "name": "Invisible and control characters are removed; line breaks are kept",
+      "checks": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Security",
+      "name": "Links, emails, phone numbers and watch words are held for review; \"Hold for review\" holds everything",
+      "checks": 13,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Security",
+      "name": "Bots: the hidden field silently discards, too-fast typing is asked again, rate limits stop floods",
+      "checks": 6,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Security",
+      "name": "A card is full at \"Max messages per card\"",
+      "checks": 1,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Links",
+      "name": "Invalid, malformed and swapped tokens are not found, and say nothing about any card",
+      "checks": 11,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Links",
+      "name": "Draft, closed, past-deadline and finalised cards refuse messages (server-side)",
+      "checks": 6,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Lifecycle",
+      "name": "Only allowed transitions happen; finalise needs reviewed messages; finalised content is locked until reopened",
+      "checks": 16,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Lifecycle",
+      "name": "Bulk finalise reports which cards were skipped and why",
+      "checks": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Lifecycle",
+      "name": "Daily job closes past-deadline cards; it cannot be started from a web page",
+      "checks": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Admin access",
+      "name": "Every admin function refuses anonymous, outside and unlisted users; listed admins get in",
+      "checks": 58,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Admin access",
+      "name": "Every function a page could call is guarded (inventory of public entry points)",
+      "checks": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Admin access",
+      "name": "Admin pages: dashboard and previews need a signed-in administrator",
+      "checks": 5,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Admin access",
+      "name": "Two admins editing the same card: the second save is refused, not silently overwritten",
+      "checks": 2,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Privacy",
+      "name": "The family page shows no messages; the recipient page shows only its own visible messages",
+      "checks": 16,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Privacy",
+      "name": "Recipient links can be replaced (old one dies), survive archiving if allowed, and end at retention",
+      "checks": 10,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Privacy",
+      "name": "Contribution links can be replaced; the old link stops accepting messages immediately",
+      "checks": 3,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Moderation",
+      "name": "Approve, hide, edit (original kept), remove, restore and delete permanently",
+      "checks": 8,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Moderation",
+      "name": "Removed messages are deleted for good after the retention period",
+      "checks": 3,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Distribution",
+      "name": "Distribution-ready family and teacher link registers",
+      "checks": 8,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Rollover",
+      "name": "Next year: copy classes, change a teacher, bulk-create, archive last year — no code changes, old cards untouched",
+      "checks": 8,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Demo data",
+      "name": "Demonstration data is marked, kept apart and removed completely",
+      "checks": 9,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "group": "Dashboard",
+      "name": "Card list gives counts, review badges, low-contribution flags and links",
+      "checks": 7,
+      "ok": true,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<?!= include_('Common') ?>
+<?!= include_('Designs') ?>
+<style>
+  body { background: var(--page-bg, #F7F9FC); }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: #fff; border-bottom: 3px solid var(--cyan); }
+  .top img { height: 38px; width: auto; display: block; }
+  .top .pc { font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--navy); font-size: 16px; }
+  .shell { max-width: 640px; margin: 0 auto; }
+  .coverwrap { border-radius: 0 0 22px 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(26,39,68,.10); }
+  .wrap { padding: 20px 16px 120px; }
+  .invite { background: #fff; border: 1px solid var(--pale-blue); border-radius: 18px; padding: 18px 18px 16px; margin-top: -8px; }
+  .invite p { margin: 0 0 10px; font-size: 16.5px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; color: var(--deep-navy); }
+  .facts span { display: inline-flex; align-items: center; gap: 6px; }
+  .facts svg { width: 18px; height: 18px; }
+  h2 { font-size: 21px; margin: 28px 0 4px; }
+  .count { font-variant-numeric: tabular-nums; }
+  .counter { text-align: right; font-size: 13px; color: var(--mid-grey); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .counter.over { color: var(--coral); font-weight: 700; }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .swatch { position: relative; }
+  .swatch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .swatch span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-family: 'Nunito', sans-serif; font-weight: 700; color: var(--mid-grey); }
+  .swatch i { display: block; width: 46px; height: 46px; border-radius: 12px; background: var(--p); border: 2px solid rgba(26,39,68,.12); }
+  .swatch input:checked + span i { border-color: var(--navy); box-shadow: 0 0 0 3px var(--cyan); }
+  .swatch input:checked + span { color: var(--deep-navy); }
+  .swatch input:focus-visible + span i { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .preview { margin-top: 10px; padding: 18px 14px 4px; border-radius: 16px; background: var(--bg); }
+  .preview .gc-msg { margin-bottom: 14px; }
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(247,249,252,.97); border-top: 1px solid var(--pale-blue); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); z-index: 20; }
+  .sticky .inner { max-width: 608px; margin: 0 auto; }
+  .done { text-align: center; padding: 8px 0 0; }
+  .done .tick { width: 68px; height: 68px; margin: 6px auto 10px; }
+  .done h2 { margin-top: 6px; font-size: 26px; }
+  .state { background: #fff; border: 1px solid var(--pale-blue); border-radius: 18px; padding: 22px 18px; text-align: center; margin-top: -8px; }
+  .state h2 { margin-top: 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .privacy { font-size: 13px; color: var(--mid-grey); margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="top"><span id="logo"><span class="pc">Wembley PS P&amp;C</span></span><span class="kicker">Group card</span></div>
+<div class="shell">
+  <div class="coverwrap" id="cover"></div>
+  <div class="wrap" id="app"></div>
+</div>
+<div class="sticky" id="bar" hidden><div class="inner"><button class="big" id="send" type="button">Add my message</button></div></div>
+<div id="busy" hidden><div class="spin"></div><div id="busyText">Saving…</div></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+const BOOT = <?!= boot ?>;
+const C = BOOT.card;
+const KEY = 'gc-draft-' + BOOT.token.slice(0, 16);
+const SENT = 'gc-sent-' + BOOT.token.slice(0, 16);
+const device = store.get('gc-device') || (() => { const d = uid(); store.set('gc-device', d); return d; })();
+let draft = store.get(KEY) || { name: '', text: '', style: BOOT.styles[0].key, sid: uid(), startedAt: 0 };
+let sending = false;
+
+if (BOOT.logo) $('logo').innerHTML = `<img src="${esc(BOOT.logo)}" alt="${esc(C.pcName)}">`;
+$('cover').innerHTML = `<div class="gc gc-${esc(C.design)}">${GC.coverHtml(C, { compact: true })}</div>`;
+document.body.style.setProperty('--page-bg', '#F7F9FC');
+
+const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+const ICON_MSG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+
+function facts() {
+  const f = [];
+  if (C.deadlineText) f.push(`<span>${ICON_CAL}Please add yours by ${esc(C.deadlineText)}</span>`);
+  if (BOOT.count != null && BOOT.count >= 1) f.push(`<span class="count">${ICON_MSG}${BOOT.count} message${BOOT.count === 1 ? '' : 's'} so far</span>`);
+  return f.length ? `<div class="facts">${f.join('')}</div>` : '';
+}
+
+function render() {
+  if (BOOT.state !== 'open') return renderState();
+  const sent = store.get(SENT) || 0;
+  $('app').innerHTML = `
+    <div class="invite">
+      <p>${esc(C.invitation)}</p>
+      ${facts()}
+      ${sent ? `<div class="callout" style="margin-bottom:0">You've already added ${sent === 1 ? 'a message' : sent + ' messages'} from this device. You're welcome to add another.</div>` : ''}
+    </div>
+    <h2>Your message</h2>
+    <p class="muted small" style="margin:0">Only the P&amp;C and ${esc(C.recipient)} will see it. Other families can't.</p>
+    <form id="f" autocomplete="off" novalidate>
+      <label for="name">From</label>
+      <input id="name" maxlength="${BOOT.maxName}" placeholder="e.g. Olivia, or The Nguyen family" value="${esc(draft.name)}" enterkeyhint="next" aria-describedby="nameHint">
+      <div class="hint" id="nameHint">Your child's first name or your family name is perfect. No surnames or emails needed.</div>
+      <label for="text">Message</label>
+      <textarea id="text" maxlength="${BOOT.maxText + 50}" placeholder="Thank you for…" aria-describedby="count">${esc(draft.text)}</textarea>
+      <div class="counter" id="count"></div>
+      <label id="styleLabel">Note colour</label>
+      <div class="swatches gc gc-${esc(C.design)}" role="radiogroup" aria-labelledby="styleLabel">
+        ${BOOT.styles.map(s => `<label class="swatch gc-s-${esc(s.key)}" style="margin:0"><input type="radio" name="style" value="${esc(s.key)}" ${s.key === draft.style ? 'checked' : ''} aria-label="${esc(s.name)}"><span><i></i>${esc(s.name)}</span></label>`).join('')}
+      </div>
+      <label>Preview</label>
+      <div class="preview gc gc-${esc(C.design)}" id="preview" aria-live="off"></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <div id="err" role="alert"></div>
+      <p class="privacy">We only keep the name and message you type here, to make the card. ${BOOT.held ? 'The P&amp;C reads every message before the card is shared.' : 'The P&amp;C checks messages before the card is shared.'}</p>
+    </form>`;
+  $('bar').hidden = false;
+  $('send').disabled = false;
+  $('send').textContent = 'Add my message';
+  const save = () => {
+    draft.name = $('name').value; draft.text = $('text').value;
+    draft.style = (document.querySelector('input[name=style]:checked') || {}).value || draft.style;
+    if (!draft.startedAt && (draft.name || draft.text)) draft.startedAt = Date.now();
+    store.set(KEY, draft); updatePreview();
+  };
+  ['name', 'text'].forEach(id => $(id).addEventListener('input', save));
+  document.querySelectorAll('input[name=style]').forEach(r => r.addEventListener('change', save));
+  $('f').addEventListener('submit', e => { e.preventDefault(); send(); });
+  updatePreview();
+}
+
+function updatePreview() {
+  const n = Array.from($('text').value.trim()).length;
+  const c = $('count');
+  c.textContent = n > BOOT.maxText ? `${n - BOOT.maxText} characters too long` : `${BOOT.maxText - n} characters left`;
+  c.className = 'counter' + (n > BOOT.maxText ? ' over' : '');
+  const text = $('text').value.trim() || 'Your words will appear here…';
+  const name = $('name').value.trim() || 'Your name';
+  $('preview').innerHTML = GC.messageHtml({ name, text, style: draft.style });
+}
+
+function showErr(msg) { $('err').innerHTML = msg ? `<div class="callout err">${esc(msg)}</div>` : ''; }
+
+function renderState() {
+  $('bar').hidden = true;
+  const s = BOOT.state;
+  const head = s === 'notyet' ? 'Not open yet' : s === 'full' ? 'This card is full' : 'Messages have closed';
+  const body = s === 'notyet' ? 'This card isn\'t open for messages yet. Please try the link again later.'
+    : s === 'full' ? 'So many families have written that this card is full. Thank you for thinking of it!'
+    : `Thank you to everyone who wrote to ${C.recipient}. The card is being finished and will be shared soon.`;
+  $('app').innerHTML = `<div class="state"><h2>${esc(head)}</h2><p>${esc(body)}</p><p class="muted small">Questions? ${esc(BOOT.contact)}</p></div>`;
+}
+
+async function send() {
+  if (sending) return;
+  showErr('');
+  const name = $('name').value.trim(), text = $('text').value.trim();
+  if (!name) { showErr('Please add your name or your child\'s first name.'); $('name').focus(); return; }
+  if (Array.from(text).length < 2) { showErr('Please write a message.'); $('text').focus(); return; }
+  if (Array.from(text).length > BOOT.maxText) { showErr(`Please keep your message under ${BOOT.maxText} characters.`); $('text').focus(); return; }
+  sending = true; $('send').disabled = true; $('send').textContent = 'Saving…';
+  draft.name = name; draft.text = text; store.set(KEY, draft);
+  const payload = { submissionId: draft.sid, name, text, style: draft.style, device, website: $('website').value,
+                    composeMs: draft.startedAt ? Date.now() - draft.startedAt : null };
+  busy('Saving your message…');
+  let res = null, lastErr = null;
+  // The same submission ID is sent on every retry, so the server keeps only one copy.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      res = await gs('submitMessage', BOOT.token, payload);
+      if (res && (res.ok || !res.retry)) break;
+    } catch (e) { lastErr = e; res = null; }
+    await new Promise(r => setTimeout(r, [1200, 3000, 6000, 0][attempt]));
+  }
+  busy(false); sending = false;
+  if (res && res.ok) return success(res);
+  $('send').disabled = false; $('send').textContent = 'Add my message';
+  if (res && (res.code === 'CLOSED' || res.code === 'NOT_OPEN' || res.code === 'FULL')) {
+    BOOT.state = res.code === 'CLOSED' ? 'closed' : res.code === 'FULL' ? 'full' : 'notyet';
+    return renderState();
+  }
+  if (res && res.code === 'TOO_FAST') draft.startedAt = Date.now() - 3000;
+  showErr(res ? res.message : 'We couldn\'t reach the P&C just now, so we can\'t confirm your message was saved. Please check your connection and tap the button again. It won\'t be added twice.');
+}
+
+function success(res) {
+  const mine = { name: draft.name, text: draft.text, style: draft.style };
+  if (!res.duplicate) store.set(SENT, (store.get(SENT) || 0) + 1);
+  draft = { name: draft.name, text: '', style: draft.style, sid: uid(), startedAt: 0 };
+  store.set(KEY, draft);
+  $('bar').hidden = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('app').innerHTML = `
+    <div class="state done">
+      <svg class="tick" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#DFF4E7"/><path d="M20 35 L30 45 L49 24" stroke="#23664A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Thank you!</h2>
+      <p>${res.duplicate ? 'Your message was already saved, so it hasn\'t been added twice.' : `Your message has been added to ${esc(C.recipient)}'s card.`}
+         ${res.held ? ' The P&amp;C will read it before the card is shared.' : ''}</p>
+      <div class="preview gc gc-${esc(C.design)}" style="text-align:left">${GC.messageHtml(mine)}</div>
+      <p style="margin-top:16px"><button class="ghost big" id="again" type="button">Add another message</button></p>
+      <p class="muted small">For example, from a brother or sister in the same class. You can close this page now.</p>
+    </div>`;
+  $('again').addEventListener('click', () => { render(); $('text').focus(); });
+}
+
+$('send').addEventListener('click', send);
+render();
+</script>
+</body>
+</html>

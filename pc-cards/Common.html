@@ -1,0 +1,88 @@
+<!-- Shared brand styles and small page helpers (Wembley PS P&C Brand Identity Guide v1.1). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;700;800;900&family=Lato:wght@400;700&family=Fraunces:ital,wght@0,600;1,600&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --deep-navy:#1E3D7A; --navy:#2E5AAC; --cyan:#3CADD4; --light-cyan:#7FCDE6; --near-black:#1A2744; --mid-grey:#5A6A8A;
+          --pale-blue:#DDE6F5; --off-white:#F7F9FC; --panel:#F1F6FC; --cyan-tint:#EAF6FB; --coral:#C2412E; --sage:#3F7A5A; --amber:#9A6700; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--off-white); color: var(--near-black); font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; font-size: 16px; line-height: 1.5; }
+  h1, h2, h3, .head { font-family: 'Nunito', sans-serif; color: var(--deep-navy); }
+  a { color: var(--navy); font-weight: 700; }
+  .muted { color: var(--mid-grey); } .small { font-size: 14px; }
+  .kicker { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); }
+  button, .btn { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; border-radius: 10px; padding: 11px 16px; border: 2px solid var(--navy);
+                 background: var(--navy); color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1.2; }
+  button:hover, .btn:hover { background: var(--deep-navy); border-color: var(--deep-navy); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:focus-visible, .btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .ghost { background: #fff; color: var(--navy); border-color: var(--pale-blue); }
+  .ghost:hover { background: var(--panel); border-color: var(--pale-blue); }
+  .link { background: none; border: 0; color: var(--navy); padding: 4px 2px; font-size: 15px; }
+  .link:hover { background: none; text-decoration: underline; }
+  .danger { color: var(--coral) !important; }
+  .btn-danger { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .btn-danger:hover { background: #9E3424; border-color: #9E3424; }
+  .big { width: 100%; padding: 15px; font-size: 17px; }
+  label { display: block; font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--deep-navy); font-size: 14px; margin: 14px 0 5px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--near-black); border: 1px solid #C9D6EC; border-radius: 10px; padding: 11px 12px; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--cyan); border-color: var(--cyan); }
+  input[type=checkbox], input[type=radio] { width: auto; }
+  textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+  .hint { font-size: 13.5px; color: var(--mid-grey); margin-top: 4px; }
+  .callout { background: var(--cyan-tint); border-left: 4px solid var(--navy); border-radius: 10px; padding: 11px 14px; margin: 12px 0; font-size: 15px; }
+  .callout.warn { background: #FFF6E0; border-color: #E0A21B; }
+  .callout.err { background: #FBE9E6; border-color: var(--coral); color: #7A2518; }
+  .pill { display: inline-block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .st-Draft { background: #EEF1F6; color: var(--mid-grey); }
+  .st-Open { background: #DFF4E7; color: #23664A; }
+  .st-Closed { background: #FFF1D6; color: var(--amber); }
+  .st-Finalised { background: var(--navy); color: #fff; }
+  .st-Archived { background: var(--pale-blue); color: var(--deep-navy); }
+  .ms-Visible { background: #DFF4E7; color: #23664A; } .ms-Needs { background: #FFE6C7; color: #8A4B00; }
+  .ms-Hidden { background: #EEF1F6; color: var(--mid-grey); } .ms-Removed { background: #FBE9E6; color: var(--coral); }
+  #busy { position: fixed; inset: 0; background: rgba(247,249,252,.78); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 90;
+          font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--deep-navy); }
+  .spin { width: 34px; height: 34px; border: 4px solid var(--pale-blue); border-top-color: var(--navy); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; max-width: 92%; background: var(--deep-navy); color: #fff; padding: 12px 18px; border-radius: 12px;
+           z-index: 95; font-size: 15px; box-shadow: 0 6px 18px rgba(26,39,68,.25); }
+  #toast.err { background: #fff; color: var(--coral); border: 2px solid var(--coral); }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function gs(fn, ...args) {
+    return new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args));
+  }
+  let toastTimer;
+  function toast(msg, err) {
+    const t = $('toast'); if (!t) return;
+    t.textContent = msg; t.className = err ? 'err' : ''; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, err ? 7000 : 2800);
+  }
+  function busy(text) { const b = $('busy'); if (!b) return; if (text) { $('busyText').textContent = text; b.hidden = false; } else b.hidden = true; }
+  function copyText(text, what) {
+    const ok = () => toast((what || 'Text') + ' copied. Paste it wherever you like.');
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy') ? ok() : window.prompt('Copy this:', text); } catch (e) { window.prompt('Copy this:', text); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  }
+  function uid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; });
+    return Array.from(a, b => b.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
+  }
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
+  };
+</script>

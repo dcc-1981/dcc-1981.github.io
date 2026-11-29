@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<?!= include_('Common') ?>
+<?!= include_('Designs') ?>
+<style>
+  body { background: var(--off-white); }
+  .bar { background: var(--deep-navy); color: #fff; padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .bar img { height: 34px; background: #fff; border-radius: 8px; padding: 3px 6px; }
+  .bar .name { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px; }
+  .bar .who { margin-left: auto; font-size: 13px; color: var(--light-cyan); }
+  .bar a { color: var(--light-cyan); font-size: 13px; }
+  .tabs { background: #fff; border-bottom: 1px solid var(--pale-blue); padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; position: sticky; top: 0; z-index: 15; }
+  .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--mid-grey); padding: 14px 14px 11px; white-space: nowrap; }
+  .tabs button.on { color: var(--deep-navy); border-bottom-color: var(--cyan); }
+  .tabs button:hover { background: var(--panel); }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 20px 120px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 26px 0 10px; } h3 { font-size: 16px; margin: 0 0 6px; }
+  .panel { background: #fff; border: 1px solid var(--pale-blue); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+  .tile { background: #fff; border: 1px solid var(--pale-blue); border-radius: 16px; padding: 14px 16px; text-align: left; color: var(--near-black); display: block; font-weight: 400; }
+  .tile:hover { background: #fff; border-color: var(--cyan); }
+  .tile .n { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 30px; color: var(--deep-navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tile .l { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 13px; color: var(--mid-grey); }
+  .tile.alert .n { color: #8A4B00; } .tile.low .n { color: var(--coral); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  .filters > div { min-width: 150px; flex: 0 1 auto; }
+  .filters label { margin-top: 0; }
+  .filters .grow { flex: 1 1 200px; }
+  .checks { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding-bottom: 10px; }
+  .checks label { display: flex; gap: 6px; align-items: center; margin: 0; font-weight: 700; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-family: 'Nunito', sans-serif; font-size: 12.5px; color: var(--mid-grey); font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 8px 10px; border-bottom: 2px solid var(--pale-blue); }
+  td { padding: 10px; border-bottom: 1px solid var(--pale-blue); vertical-align: middle; }
+  tr.row:hover td { background: var(--panel); }
+  tr.row td.clickable { cursor: pointer; }
+  .cnt { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .cnt.low { color: var(--coral); }
+  .badge { display: inline-block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11.5px; background: #FFE6C7; color: #8A4B00; border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+  .rowact { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+  .rowact button { padding: 6px 10px; font-size: 13px; }
+  .selbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--deep-navy); color: #fff; padding: 10px 20px; z-index: 30; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; box-shadow: 0 -6px 20px rgba(26,39,68,.2); }
+  .selbar b { font-family: 'Nunito', sans-serif; margin-right: 6px; }
+  .selbar button { padding: 8px 12px; font-size: 13.5px; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+  .selbar button:hover { background: rgba(255,255,255,.2); }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px; align-items: start; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .linkbox { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .linkbox input { font-size: 13px; padding: 8px 10px; color: var(--mid-grey); background: var(--panel); }
+  .linkbox button { padding: 8px 12px; font-size: 13px; flex: 0 0 auto; }
+  .msg { border: 1px solid var(--pale-blue); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: #fff; border-left: 6px solid var(--p, #fff); }
+  .msg.st-review { background: #FFFBF2; border-color: #F3D9A8; border-left-color: #E0A21B; }
+  .msg.st-hidden, .msg.st-removed { opacity: .72; }
+  .msg .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13.5px; }
+  .msg .head b { font-family: 'Nunito', sans-serif; font-size: 15px; color: var(--deep-navy); }
+  .msg .text { white-space: pre-line; overflow-wrap: anywhere; margin: 6px 0 4px; }
+  .msg .flags { font-size: 12.5px; color: #8A4B00; font-weight: 700; }
+  .msg .mact { display: flex; gap: 2px 12px; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--pale-blue); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
+  .seg button { border: 0; border-radius: 0; background: #fff; color: var(--mid-grey); padding: 7px 12px; font-size: 13px; }
+  .seg button.on { background: var(--navy); color: #fff; }
+  .designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .design { position: relative; border: 2px solid var(--pale-blue); border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; display: block; margin: 0; }
+  .design input { position: absolute; opacity: 0; }
+  .design.on { border-color: var(--navy); box-shadow: 0 0 0 3px var(--cyan-tint); }
+  .design .thumb { height: 118px; overflow: hidden; position: relative; }
+  .design .thumb .gc { position: absolute; top: 0; left: 0; width: 322.6%; transform: scale(.31); transform-origin: 0 0; }
+  .design .thumb .gc-cover { min-height: 380px; padding: 40px 20px; }
+  .design .cap { padding: 7px 10px 9px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; color: var(--deep-navy); }
+  .design .cap small { display: block; font-family: 'Lato', sans-serif; font-weight: 400; color: var(--mid-grey); font-size: 12px; line-height: 1.35; margin-top: 2px; }
+  .classlist { max-height: 420px; overflow: auto; border: 1px solid var(--pale-blue); border-radius: 12px; }
+  .classlist label { display: flex; gap: 10px; align-items: center; margin: 0; padding: 9px 12px; border-bottom: 1px solid var(--pale-blue); font-family: 'Lato', sans-serif; font-weight: 400; color: var(--near-black); font-size: 15px; }
+  .classlist label.has { color: var(--mid-grey); background: var(--panel); }
+  .back { margin-bottom: 10px; }
+  .modal { position: fixed; inset: 0; background: rgba(26,39,68,.5); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal .box { background: #fff; border-radius: 18px; width: 100%; max-width: 640px; max-height: 90vh; overflow: auto; padding: 20px 22px; }
+  .modal .box.wide { max-width: 860px; }
+  .modal textarea.out { min-height: 260px; font-size: 13.5px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .modal ul { padding-left: 20px; } .modal li { margin-bottom: 4px; }
+  #previewWrap { position: fixed; inset: 0; z-index: 70; background: #E9EDF4; overflow: auto; }
+  #previewWrap .ptools { position: sticky; top: 0; z-index: 5; background: var(--deep-navy); color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #previewWrap .ptools span { font-family: 'Nunito', sans-serif; font-weight: 800; margin-right: auto; }
+  #previewWrap .sheet { max-width: 1100px; margin: 20px auto 40px; background: #fff; box-shadow: 0 20px 60px rgba(26,39,68,.16); }
+  .empty { text-align: center; padding: 40px 10px; color: var(--mid-grey); }
+  .warnlist { margin: 0; padding-left: 18px; } .warnlist li { margin-bottom: 6px; }
+  .tag { font-size: 12px; color: var(--mid-grey); }
+  @media (max-width: 900px) {
+    .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+    table.cards thead { display: none; }
+    table.cards tr.row { display: grid; grid-template-columns: 28px 1fr auto; gap: 2px 8px; padding: 10px 4px; border-bottom: 1px solid var(--pale-blue); }
+    table.cards td { border: 0; padding: 2px 4px; }
+    table.cards td.c-sel { grid-row: span 3; }
+    table.cards td.c-occ, table.cards td.c-dl { grid-column: 2 / 4; font-size: 13px; color: var(--mid-grey); }
+    table.cards td.c-act { grid-column: 2 / 4; }
+    .rowact { justify-content: flex-start; }
+  }
+  @media print {
+    body > *:not(#previewWrap) { display: none !important; }
+    #previewWrap { position: static; background: #fff; overflow: visible; }
+    #previewWrap .ptools { display: none; }
+    #previewWrap .sheet { box-shadow: none; margin: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><span id="logo"></span><span class="name">Group cards</span><span class="tag" style="color:#BFD3EE" id="ver"></span>
+  <span class="who" id="who"></span><a id="sheetLink" href="#" target="_blank" rel="noopener">Open the Sheet</a></div>
+<nav class="tabs" id="tabs"></nav>
+<main id="app"><p class="muted">Loading…</p></main>
+<div id="selbar" class="selbar" hidden></div>
+<div id="modal" class="modal" hidden><div class="box" id="modalBox"></div></div>
+<div id="previewWrap" hidden></div>
+<div id="busy" hidden><div class="spin"></div><div id="busyText">Loading…</div></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+const BOOT = <?!= boot ?>;
+const S = { b: null, cards: [], classes: [], view: 'cards', sel: new Set(), card: null, msgFilter: 'all', editing: null, classYear: '',
+            f: { year: '', occasion: '', status: 'active', q: '', low: false, demo: false } };
+const SAMPLE = { recipient: 'Mrs Helen Marsh', className: 'Room 12', yearLevel: 'Year 3', occasion: 'End of year', year: '2026', school: 'Wembley Primary School' };
+
+/* ---------- server calls ---------- */
+async function call(text, fn, ...args) {
+  if (text) busy(text);
+  try { return await gs(fn, ...args); }
+  catch (e) { toast((e && e.message) || 'Something went wrong. Please try again.', true); throw e; }
+  finally { if (text) busy(false); }
+}
+async function reloadCards() { S.cards = await call('', 'admListCards'); }
+
+/* ---------- modal ---------- */
+function modal(html, wide) { $('modalBox').className = 'box' + (wide ? ' wide' : ''); $('modalBox').innerHTML = html; $('modal').hidden = false; }
+function closeModal() { $('modal').hidden = true; $('modalBox').innerHTML = ''; }
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('previewWrap').hidden) closePreview(); else closeModal(); } });
+function confirmBox(title, body, ok, danger) {
+  return new Promise(res => {
+    modal(`<h2 style="margin-top:0">${esc(title)}</h2><div>${body}</div><div class="actions" style="margin-top:18px;justify-content:flex-end">
+      <button class="ghost" id="cNo" type="button">Cancel</button><button class="${danger ? 'btn-danger' : ''}" id="cYes" type="button">${esc(ok)}</button></div>`);
+    $('cNo').onclick = () => { closeModal(); res(false); };
+    $('cYes').onclick = () => { closeModal(); res(true); };
+  });
+}
+function download(filename, text, type) {
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: type || 'text/csv' }));
+    a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { modal(`<h2 style="margin-top:0">Copy this</h2><textarea class="out">${esc(text)}</textarea><div class="actions" style="justify-content:flex-end;margin-top:10px"><button type="button" onclick="closeModal()">Close</button></div>`, true); }
+}
+
+/* ---------- helpers ---------- */
+const STATUS_HELP = {
+  Draft: 'Set up but not shared. Families can\'t add messages yet.',
+  Open: 'Families can add messages until the deadline.',
+  Closed: 'No new messages. Review them, then finalise.',
+  Finalised: 'Locked. The recipient link works.',
+  Archived: 'Kept for the record. Messages are deleted under the retention settings.',
+};
+const pill = s => `<span class="pill st-${esc(s)}">${esc(s)}</span>`;
+const msgPill = s => `<span class="pill ms-${esc(String(s).split(' ')[0])}">${esc(s)}</span>`;
+const label = c => (c.className ? c.className + (c.yearLevel ? ' · ' + c.yearLevel : '') : 'No class');
+const natural = (a, b) => String(a).localeCompare(String(b), 'en', { numeric: true, sensitivity: 'base' });
+const isLow = c => ['Draft', 'Open', 'Closed'].indexOf(c.status) >= 0 && c.counts.total < S.b.lowThreshold;
+const occasionNames = () => S.b.occasions.filter(o => o.active).map(o => o.name);
+const designOf = k => S.b.designs.filter(d => d.key === k)[0] || S.b.designs[0];
+function yearOptions(sel, extra) {
+  const ys = Array.from(new Set([String(+S.b.thisYear + 1), S.b.thisYear].concat(S.b.years, extra || []))).filter(Boolean).sort().reverse();
+  return ys.map(y => `<option ${y === sel ? 'selected' : ''}>${esc(y)}</option>`).join('');
+}
+function designPicker(name, current) {
+  return `<div class="designs">${S.b.designs.map(d => `<label class="design${d.key === current ? ' on' : ''}" data-design="${esc(d.key)}">
+    <input type="radio" name="${esc(name)}" value="${esc(d.key)}" ${d.key === current ? 'checked' : ''}>
+    <div class="thumb"><div class="gc gc-${esc(d.key)}">${GC.coverHtml(Object.assign({}, SAMPLE, { design: d.key, title: d.tagline }), { compact: false })}</div></div>
+    <div class="cap">${esc(d.name)}<small>${esc(d.description)}</small></div></label>`).join('')}</div>`;
+}
+function wireDesignPicker(root) {
+  root.querySelectorAll('.design input').forEach(r => r.addEventListener('change', () => {
+    root.querySelectorAll('.design').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+  }));
+}
+const checkedValue = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+
+/* ---------- start ---------- */
+async function init() {
+  busy('Loading…');
+  try {
+    const [b, cards, classes] = await Promise.all([gs('admBootstrap'), gs('admListCards'), gs('admListClasses')]);
+    S.b = b; S.cards = cards; S.classes = classes;
+    S.f.year = cards.some(c => c.year === b.thisYear) ? b.thisYear : '';
+    S.classYear = b.thisYear;
+  } catch (e) {
+    busy(false);
+    $('app').innerHTML = `<div class="panel"><h1>Can't open the dashboard</h1><p>${esc((e && e.message) || e)}</p>
+      <p class="muted">You need to be signed in with a wembleypc.org.au account that is listed under Administrators on the Settings tab.</p></div>`;
+    return;
+  }
+  busy(false);
+  $('who').textContent = S.b.user;
+  $('ver').textContent = 'v' + S.b.version;
+  $('sheetLink').href = S.b.sheetUrl;
+  if (S.b.logo) $('logo').innerHTML = `<img src="${esc(S.b.logo)}" alt="${esc(S.b.pcName)}">`;
+  else $('logo').innerHTML = `<span class="name">${esc(S.b.pcName)}</span>`;
+  go('cards');
+}
+
+const TABS = [['cards', 'Cards'], ['create', 'Create cards'], ['classes', 'Classes'], ['activity', 'Activity']];
+function go(view) {
+  S.view = view; S.editing = null;
+  $('tabs').innerHTML = TABS.map(t => `<button type="button" class="${(view === t[0] || (view === 'card' && t[0] === 'cards')) ? 'on' : ''}" data-tab="${t[0]}">${t[1]}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.tab));
+  window.scrollTo(0, 0);
+  if (view === 'card') renderCard();
+  if (view === 'cards') renderCards();
+  if (view === 'create') renderCreate();
+  if (view === 'classes') renderClasses();
+  if (view === 'activity') renderActivity();
+  renderSelbar();
+}
+
+function warningsHtml() {
+  if (!S.b.warnings.length) return '';
+  return `<div class="callout warn"><b>Setup isn't finished</b><ul class="warnlist">${S.b.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
+}
+
+/* ============================== Cards list ============================== */
+
+function filtered() {
+  const f = S.f, q = f.q.trim().toLowerCase();
+  return S.cards.filter(c => (f.demo || !c.demo)
+    && (!f.year || c.year === f.year) && (!f.occasion || c.occasion === f.occasion)
+    && (f.status === 'all' || (f.status === 'active' ? c.status !== 'Archived' : c.status === f.status))
+    && (!f.low || isLow(c))
+    && (!q || (c.recipient + ' ' + c.className + ' ' + c.yearLevel + ' ' + c.id).toLowerCase().indexOf(q) >= 0))
+    .sort((a, b) => natural(b.year, a.year) || natural(a.yearLevel + a.className, b.yearLevel + b.className) || natural(a.recipient, b.recipient));
+}
+
+function renderCards() {
+  const list = filtered();
+  const scope = S.cards.filter(c => (S.f.demo || !c.demo) && (!S.f.year || c.year === S.f.year) && (!S.f.occasion || c.occasion === S.f.occasion) && c.status !== 'Archived');
+  const m = {
+    open: scope.filter(c => c.status === 'Open').length,
+    msgs: scope.reduce((n, c) => n + c.counts.total, 0),
+    review: scope.filter(c => c.counts.review > 0).length,
+    reviewMsgs: scope.reduce((n, c) => n + c.counts.review, 0),
+    fin: scope.filter(c => c.status === 'Finalised').length,
+    low: scope.filter(isLow).length,
+  };
+  const years = Array.from(new Set(S.cards.filter(c => S.f.demo || !c.demo).map(c => c.year))).sort().reverse();
+  const occs = Array.from(new Set(S.cards.map(c => c.occasion).concat(occasionNames()))).sort(natural);
+  $('app').innerHTML = `${warningsHtml()}
+    <div class="tiles">
+      <button class="tile" type="button" data-tile="Open"><div class="n">${m.open}</div><div class="l">Open for messages</div></button>
+      <button class="tile" type="button" data-tile="all"><div class="n">${m.msgs}</div><div class="l">Messages${S.f.year ? ' in ' + esc(S.f.year) : ''}</div></button>
+      <button class="tile ${m.review ? 'alert' : ''}" type="button" data-tile="review"><div class="n">${m.review}</div><div class="l">Cards awaiting review${m.reviewMsgs ? ` (${m.reviewMsgs} message${m.reviewMsgs === 1 ? '' : 's'})` : ''}</div></button>
+      <button class="tile" type="button" data-tile="Finalised"><div class="n">${m.fin}</div><div class="l">Finalised</div></button>
+      <button class="tile ${m.low ? 'low' : ''}" type="button" data-tile="low"><div class="n">${m.low}</div><div class="l">Fewer than ${S.b.lowThreshold} messages</div></button>
+    </div>
+    <div class="panel">
+      <div class="filters">
+        <div><label for="fy">School year</label><select id="fy"><option value="">All years</option>${years.map(y => `<option ${y === S.f.year ? 'selected' : ''}>${esc(y)}</option>`).join('')}</select></div>
+        <div><label for="fo">Occasion</label><select id="fo"><option value="">All occasions</option>${occs.map(o => `<option ${o === S.f.occasion ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>
+        <div><label for="fs">Status</label><select id="fs">
+          <option value="active" ${S.f.status === 'active' ? 'selected' : ''}>All except archived</option>
+          ${S.b.statuses.map(s => `<option ${s === S.f.status ? 'selected' : ''}>${s}</option>`).join('')}
+          <option value="all" ${S.f.status === 'all' ? 'selected' : ''}>Everything</option></select></div>
+        <div class="grow"><label for="fq">Search</label><input id="fq" placeholder="Teacher, room or card ID" value="${esc(S.f.q)}"></div>
+      </div>
+      <div class="checks" style="margin-top:12px">
+        <label><input type="checkbox" id="flow" ${S.f.low ? 'checked' : ''}> Only cards with few messages</label>
+        <label><input type="checkbox" id="fdemo" ${S.f.demo ? 'checked' : ''}> Show demo cards</label>
+        <span class="muted small" style="margin-left:auto">${list.length} card${list.length === 1 ? '' : 's'}</span>
+      </div>
+      ${list.length ? `<table class="cards"><thead><tr><th style="width:28px"><input type="checkbox" id="selAll" aria-label="Select all" ${list.every(c => S.sel.has(c.id)) ? 'checked' : ''}></th><th>Class</th><th>Recipient</th><th>Occasion</th><th>Deadline</th><th>Messages</th><th>Status</th><th></th></tr></thead><tbody>
+        ${list.map(c => `<tr class="row" data-id="${esc(c.id)}">
+          <td class="c-sel"><input type="checkbox" class="sel" value="${esc(c.id)}" ${S.sel.has(c.id) ? 'checked' : ''} aria-label="Select ${esc(c.recipient)}"></td>
+          <td class="clickable"><b>${esc(label(c))}</b>${c.demo ? ' <span class="tag">DEMO</span>' : ''}</td>
+          <td class="clickable">${esc(c.recipient)}</td>
+          <td class="c-occ clickable">${esc(c.occasion)} · ${esc(c.year)}</td>
+          <td class="c-dl clickable">${esc(c.deadlineText || '—')}${c.pastDeadline && c.status === 'Open' ? ' <span class="badge">passed</span>' : ''}</td>
+          <td class="clickable"><span class="cnt ${isLow(c) ? 'low' : ''}">${c.counts.total}</span>${c.counts.review ? `<span class="badge">${c.counts.review} to review</span>` : ''}</td>
+          <td class="clickable">${pill(c.status)}</td>
+          <td class="c-act"><div class="rowact">
+            ${(c.status === 'Open' || c.status === 'Draft') && c.contributeLink ? `<button class="ghost" type="button" data-copy="${esc(c.contributeLink)}" data-what="Family link">Family link</button>` : ''}
+            ${c.recipientLink ? `<button class="ghost" type="button" data-copy="${esc(c.recipientLink)}" data-what="Teacher link">Teacher link</button>` : ''}
+            <button type="button" data-open="${esc(c.id)}">Manage</button></div></td></tr>`).join('')}
+        </tbody></table>` : `<div class="empty">${S.cards.length ? 'No cards match these filters.' : 'No cards yet. Start with <b>Classes</b> (add this year\'s class list), then <b>Create cards</b>.'}</div>`}
+    </div>`;
+  $('fy').onchange = e => { S.f.year = e.target.value; renderCards(); };
+  $('fo').onchange = e => { S.f.occasion = e.target.value; renderCards(); };
+  $('fs').onchange = e => { S.f.status = e.target.value; renderCards(); };
+  $('fq').oninput = e => { S.f.q = e.target.value; const pos = e.target.selectionStart; renderCards(); $('fq').focus(); $('fq').setSelectionRange(pos, pos); };
+  $('flow').onchange = e => { S.f.low = e.target.checked; renderCards(); };
+  $('fdemo').onchange = e => { S.f.demo = e.target.checked; renderCards(); };
+  document.querySelectorAll('[data-tile]').forEach(t => t.onclick = () => {
+    const k = t.dataset.tile;
+    S.f.low = k === 'low'; S.f.status = k === 'Open' || k === 'Finalised' ? k : 'active';
+    if (k === 'review') { S.f.status = 'active'; S.f.q = ''; }
+    renderCards();
+    if (k === 'review') { const ids = filtered().filter(c => c.counts.review).map(c => c.id); if (ids.length === 1) openCard(ids[0]); else toast(ids.length ? 'Cards with messages to review show an orange badge.' : 'Nothing is waiting for review.'); }
+  });
+  document.querySelectorAll('.sel').forEach(cb => cb.onchange = () => { cb.checked ? S.sel.add(cb.value) : S.sel.delete(cb.value); renderSelbar(); });
+  if ($('selAll')) $('selAll').onchange = e => { list.forEach(c => e.target.checked ? S.sel.add(c.id) : S.sel.delete(c.id)); renderCards(); renderSelbar(); };
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = ev => { ev.stopPropagation(); copyText(b.dataset.copy, b.dataset.what); });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openCard(b.dataset.open));
+  document.querySelectorAll('tr.row td.clickable').forEach(td => td.onclick = () => openCard(td.parentElement.dataset.id));
+  renderSelbar();
+}
+
+function renderSelbar() {
+  const n = S.sel.size;
+  if (!n || (S.view !== 'cards')) { $('selbar').hidden = true; return; }
+  $('selbar').hidden = false;
+  $('selbar').innerHTML = `<b>${n} selected</b>
+    <button type="button" data-bulk="open">Open</button><button type="button" data-bulk="close">Close</button>
+    <button type="button" data-bulk="finalise">Finalise</button><button type="button" data-bulk="archive">Archive</button>
+    <button type="button" data-bulk="restore">Restore</button>
+    <button type="button" data-links="contribute">Family links</button><button type="button" data-links="recipient">Teacher links</button>
+    <button type="button" id="bApply">Deadline / design</button><button type="button" id="bPrint">Preview &amp; print</button>
+    <button type="button" id="bClear">Clear</button>`;
+  $('selbar').querySelectorAll('[data-bulk]').forEach(b => b.onclick = () => bulkStatus(b.dataset.bulk));
+  $('selbar').querySelectorAll('[data-links]').forEach(b => b.onclick = () => showLinks(Array.from(S.sel), b.dataset.links));
+  $('bApply').onclick = bulkApply;
+  $('bPrint').onclick = () => showPreview(Array.from(S.sel));
+  $('bClear').onclick = () => { S.sel.clear(); renderCards(); };
+}
+
+const ACTION_WORDS = {
+  open: ['Open for messages', 'Families can add messages until each card\'s deadline.'],
+  close: ['Close', 'No new messages will be accepted. You can reopen later.'],
+  finalise: ['Finalise', 'Cards are locked and their teacher links start working. Cards with messages still to review, or no messages, are skipped.'],
+  revise: ['Reopen for changes', 'The card is unlocked so you can edit or moderate. Its teacher link stops working until you finalise again.'],
+  archive: ['Archive', 'Archived cards are kept for the record and leave the main list. Teacher links for finalised cards keep working until the retention period ends.'],
+  restore: ['Restore', 'Archived cards go back to Finalised (or Closed if they were never finalised).'],
+};
+
+async function bulkStatus(action, ids) {
+  ids = ids || Array.from(S.sel);
+  const w = ACTION_WORDS[action];
+  const ok = await confirmBox(`${w[0]} ${ids.length} card${ids.length === 1 ? '' : 's'}?`, `<p>${esc(w[1])}</p>`, w[0], action === 'archive');
+  if (!ok) return null;
+  const res = await call(w[0] + '…', 'admCardStatus', ids, action, {});
+  await reloadCards();
+  const good = res.filter(r => r.ok), bad = res.filter(r => !r.ok);
+  if (bad.length) {
+    modal(`<h2 style="margin-top:0">${good.length} done, ${bad.length} skipped</h2><ul>${bad.map(r => `<li><b>${esc(r.name)}</b>: ${esc(r.message)}</li>`).join('')}</ul>
+      <div class="actions" style="justify-content:flex-end"><button type="button" onclick="closeModal()">OK</button></div>`);
+  } else toast(`${good.length} card${good.length === 1 ? '' : 's'}: ${w[0].toLowerCase()} done.`);
+  if (S.view === 'card' && S.card) await openCard(S.card.id); else renderCards();
+  return res;
+}
+
+async function bulkApply() {
+  const ids = Array.from(S.sel);
+  modal(`<h2 style="margin-top:0">Apply to ${ids.length} card${ids.length === 1 ? '' : 's'}</h2>
+    <p class="muted">Leave a field as it is to keep each card's own setting. Finalised and archived cards are skipped.</p>
+    <label for="aDl">Deadline</label><input type="date" id="aDl" min="${esc(S.b.today)}">
+    <label>Design</label><label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="aDOn"> Change the design</label>
+    <div id="aDs">${designPicker('aDesign', S.b.designs[0].key)}</div>
+    <div class="actions" style="margin-top:16px;justify-content:flex-end"><button class="ghost" type="button" onclick="closeModal()">Cancel</button><button type="button" id="aGo">Apply</button></div>`, true);
+  wireDesignPicker($('aDs'));
+  $('aGo').onclick = async () => {
+    const patch = {};
+    if ($('aDl').value) patch.deadline = $('aDl').value;
+    if ($('aDOn').checked) patch.design = checkedValue('aDesign');
+    if (!Object.keys(patch).length) { toast('Choose a deadline or tick "Change the design".', true); return; }
+    closeModal();
+    const r = await call('Applying…', 'admBulkUpdate', ids, patch);
+    await reloadCards(); renderCards();
+    toast(`${r.changed} card${r.changed === 1 ? '' : 's'} updated${r.skipped.length ? `, ${r.skipped.length} skipped (locked or deadline passed)` : ''}.`);
+  };
+}
+
+async function showLinks(ids, which) {
+  const r = await call('Preparing links…', 'admLinks', ids, which);
+  const what = which === 'recipient' ? 'Teacher links' : 'Family links';
+  if (!r.rows.length) {
+    modal(`<h2 style="margin-top:0">${what}</h2><p>None of the selected cards ${which === 'recipient' ? 'are finalised yet' : 'are open or in draft'}.</p>${r.skipped.length ? `<p class="muted small">Skipped: ${r.skipped.map(esc).join(', ')}</p>` : ''}
+      <div class="actions" style="justify-content:flex-end"><button type="button" onclick="closeModal()">OK</button></div>`);
+    return;
+  }
+  const show = mode => {
+    $('lOut').value = mode === 'share' ? r.share : r.list;
+    document.querySelectorAll('#lSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  };
+  modal(`<h2 style="margin-top:0">${what} (${r.rows.length})</h2>
+    <p class="muted small">${which === 'recipient' ? 'Each link opens one finished card. Send each teacher only their own link.' : 'Send each link to that class only, e.g. through the class rep\'s WhatsApp group.'}
+    These links work for anyone who has them, so don't post them publicly.</p>
+    <div class="seg" id="lSeg"><button type="button" data-mode="list" class="on">Class and link</button><button type="button" data-mode="share">Ready-to-send messages</button></div>
+    <textarea class="out" id="lOut" readonly style="margin-top:10px"></textarea>
+    ${r.skipped.length ? `<p class="muted small">Not included: ${r.skipped.map(esc).join(', ')}</p>` : ''}
+    <div class="actions" style="justify-content:flex-end;margin-top:10px"><button class="ghost" type="button" id="lCsv">Download CSV</button>
+    <button class="ghost" type="button" onclick="closeModal()">Close</button><button type="button" id="lCopy">Copy all</button></div>`, true);
+  show('list');
+  document.querySelectorAll('#lSeg button').forEach(b => b.onclick = () => show(b.dataset.mode));
+  $('lCopy').onclick = () => copyText($('lOut').value, what);
+  $('lCsv').onclick = () => download(what.toLowerCase().replace(/ /g, '-') + '.csv', r.csv);
+}
+
+/* ============================== Preview & print ============================== */
+
+async function showPreview(ids) {
+  const data = await call('Preparing preview…', 'admPrintData', ids);
+  if (!data.length) return;
+  $('previewWrap').innerHTML = `<div class="ptools"><span>Preview${data.length > 1 ? ` · ${data.length} cards (each starts on a new page)` : ''} · only visible messages are shown</span>
+    <button class="ghost" type="button" id="pPrint">Print / Save as PDF</button><button type="button" id="pClose">Close</button></div>
+    ${data.map(d => `<div class="sheet">${GC.cardHtml(d.card, d.messages, { logo: S.b.logo })}</div>`).join('')}`;
+  $('previewWrap').hidden = false; $('previewWrap').scrollTop = 0;
+  $('pPrint').onclick = () => window.print();
+  $('pClose').onclick = closePreview;
+}
+function closePreview() { $('previewWrap').hidden = true; $('previewWrap').innerHTML = ''; }
+
+/* ============================== One card ============================== */
+
+async function openCard(id) {
+  const c = await call('Opening…', 'admGetCard', id);
+  S.card = c; S.view = 'card'; S.editing = null;
+  go('card');
+}
+
+function renderCard() {
+  const c = S.card;
+  const lifecycle = {
+    Draft: [['open', 'Open for messages', '']], Open: [['close', 'Close messages', 'ghost'], ['finalise', 'Finalise', '']],
+    Closed: [['finalise', 'Finalise', ''], ['open', 'Reopen for messages', 'ghost']], Finalised: [['revise', 'Reopen for changes', 'ghost']],
+    Archived: [['restore', 'Restore', '']],
+  }[c.status] || [];
+  if (c.status !== 'Archived') lifecycle.push(['archive', 'Archive', 'ghost danger']);
+  const counts = c.counts;
+  const locked = !c.editable;
+  const famLink = (c.status === 'Draft' || c.status === 'Open') && c.contributeLink;
+  $('app').innerHTML = `
+    <button class="link back" type="button" id="back">← All cards</button>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h1>${esc(c.recipient)}</h1>${pill(c.status)}${c.demo ? '<span class="tag">DEMO</span>' : ''}</div>
+    <p class="muted" style="margin:0 0 12px">${esc(label(c))} · ${esc(c.occasion)} · ${esc(c.year)} · ${esc(c.id)}${c.deadlineText ? ' · deadline ' + esc(c.deadlineText) : ''}</p>
+    ${warningsHtml()}
+    <div class="panel">
+      <p style="margin:0 0 10px">${esc(STATUS_HELP[c.status])}${c.status === 'Open' && c.pastDeadline ? ' <b>Its deadline has passed</b>, so it is no longer taking messages; it will show as Closed after the daily tidy-up.' : ''}</p>
+      <div class="actions">${lifecycle.map(a => `<button type="button" class="${a[2]}" data-act="${a[0]}">${esc(a[1])}</button>`).join('')}
+        <button type="button" class="ghost" id="prev">Preview</button>
+        ${S.b.adminUrl ? `<a class="btn ghost" href="${esc(S.b.adminUrl)}?preview=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Preview in new tab</a>` : ''}
+        <button type="button" class="ghost" id="csv">Download messages</button></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="panel"><h3>Family link</h3>
+          ${famLink ? `<p class="muted small" style="margin:0">Share with this class's families only. ${c.status === 'Draft' ? 'It starts working when you open the card.' : ''}</p>
+            <div class="linkbox"><input readonly value="${esc(c.contributeLink)}" aria-label="Family link"><button type="button" data-copy="${esc(c.contributeLink)}" data-what="Family link">Copy</button></div>
+            <div class="actions" style="margin-top:8px"><button class="link" type="button" id="shareMsg">Copy a ready-to-send message</button><button class="link danger" type="button" data-regen="contribute">Replace link…</button></div>`
+            : `<p class="muted small" style="margin:0">${S.b.publicUrl ? 'Families can only use the link while the card is Draft or Open.' : 'Set the family &amp; teacher page address in Settings first.'}</p>
+            ${c.status !== 'Archived' && S.b.publicUrl ? '<button class="link danger" type="button" data-regen="contribute">Replace link…</button>' : ''}`}
+        </div>
+        <div class="panel"><h3>Teacher link</h3>
+          ${c.recipientLink ? `<p class="muted small" style="margin:0">Send this to ${esc(c.recipient)} only. It opens the finished card, no log-in.</p>
+            <div class="linkbox"><input readonly value="${esc(c.recipientLink)}" aria-label="Teacher link"><button type="button" data-copy="${esc(c.recipientLink)}" data-what="Teacher link">Copy</button><a class="btn ghost" style="padding:8px 12px;font-size:13px" href="${esc(c.recipientLink)}" target="_blank" rel="noopener">Open</a></div>
+            <div class="actions" style="margin-top:8px"><button class="link danger" type="button" data-regen="recipient">Replace link…</button></div>`
+            : `<p class="muted small" style="margin:0">The teacher link works once the card is finalised.</p>${c.status !== 'Archived' ? '<button class="link danger" type="button" data-regen="recipient">Replace link…</button>' : ''}`}
+        </div>
+        <div class="panel"><h3>Card details</h3>
+          ${locked ? `<div class="callout">This card is ${esc(c.status.toLowerCase())}, so its details are locked.${c.status === 'Finalised' ? ' Use <b>Reopen for changes</b> to edit.' : ''}</div>` : ''}
+          <form id="cf" autocomplete="off">
+          <fieldset ${locked ? 'disabled' : ''} style="border:0;padding:0;margin:0">
+            <label for="fRec">Recipient</label><input id="fRec" value="${esc(c.recipient)}" maxlength="120">
+            <div class="grid3"><div><label for="fCls">Class</label><input id="fCls" value="${esc(c.className)}" maxlength="120"></div>
+              <div><label for="fYl">Year level</label><input id="fYl" value="${esc(c.yearLevel)}" maxlength="40"></div>
+              <div><label for="fDl">Deadline</label><input id="fDl" type="date" value="${esc(c.deadline)}"></div></div>
+            <div class="grid3"><div><label for="fOcc">Occasion</label><select id="fOcc">${Array.from(new Set(occasionNames().concat([c.occasion]))).map(o => `<option ${o === c.occasion ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>
+              <div><label for="fYr">School year</label><select id="fYr">${yearOptions(c.year, [c.year])}</select></div><div></div></div>
+            <label>Design</label><div id="fDs">${designPicker('fDesign', c.design)}</div>
+            <p class="hint" style="margin-top:14px">The wording below is optional. Leave a box empty to use the occasion's standard words (shown in grey).</p>
+            <label for="fTitle">Cover title</label><input id="fTitle" value="${esc(c.fields.title)}" placeholder="${esc(c.defaults.title)}" maxlength="120">
+            <label for="fInv">Invitation (shown to families)</label><textarea id="fInv" placeholder="${esc(c.defaults.invitation)}">${esc(c.fields.invitation)}</textarea>
+            <label for="fIntro">Introduction (inside the card)</label><textarea id="fIntro" placeholder="${esc(c.defaults.intro)}">${esc(c.fields.intro)}</textarea>
+            <label for="fClose">Closing message</label><textarea id="fClose" placeholder="${esc(c.defaults.closing)}">${esc(c.fields.closing)}</textarea>
+            <label for="fSign">Signed by</label><input id="fSign" value="${esc(c.fields.signedBy)}" placeholder="${esc(c.defaults.signedBy)}" maxlength="120">
+            <label for="fNotes">Notes (admins only)</label><input id="fNotes" value="${esc(c.fields.notes)}" maxlength="500">
+            <div class="actions" style="margin-top:14px"><button type="submit">Save changes</button></div>
+          </fieldset></form>
+          <p class="hint">Last changed ${c.modified ? esc(new Date(c.modified).toLocaleString('en-AU')) : '—'}${c.modifiedBy ? ' by ' + esc(c.modifiedBy) : ''}.</p>
+        </div>
+      </div>
+      <div>
+        <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">Messages <span class="muted" style="font-weight:700">${counts.visible} visible${counts.review ? ` · ${counts.review} to review` : ''}${counts.hidden ? ` · ${counts.hidden} hidden` : ''}${counts.removed ? ` · ${counts.removed} removed` : ''}</span></h3>
+          ${counts.review && !locked ? `<button type="button" id="apAll">Approve all ${counts.review}</button>` : ''}</div>
+          <div class="seg" id="mSeg" style="margin:12px 0">${[['all', 'All'], ['Needs review', 'To review'], ['Visible', 'Visible'], ['Hidden', 'Hidden'], ['Removed', 'Removed']].map(x => `<button type="button" data-mf="${x[0]}" class="${S.msgFilter === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>
+          <div id="mlist"></div>
+        </div>
+      </div>
+    </div>`;
+  $('back').onclick = async () => { await reloadCards(); go('cards'); };
+  document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => bulkStatus(b.dataset.act, [c.id]));
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy, b.dataset.what));
+  document.querySelectorAll('[data-regen]').forEach(b => b.onclick = () => regen(b.dataset.regen));
+  if ($('shareMsg')) $('shareMsg').onclick = async () => { const r = await call('', 'admLinks', [c.id], 'contribute'); copyText(r.share, 'Message'); };
+  $('prev').onclick = () => showPreview([c.id]);
+  $('csv').onclick = async () => { const r = await call('Preparing…', 'admExportMessages', c.id); download(r.filename, r.csv); };
+  if ($('apAll')) $('apAll').onclick = async () => {
+    if (!await confirmBox('Approve all?', `<p>All ${counts.review} message(s) waiting for review will appear on the card. Only do this once you've read them.</p>`, 'Approve all')) return;
+    await call('Approving…', 'admApproveAll', c.id); await openCard(c.id);
+  };
+  wireDesignPicker($('fDs'));
+  $('cf').onsubmit = saveCard;
+  document.querySelectorAll('#mSeg button').forEach(b => b.onclick = () => { S.msgFilter = b.dataset.mf; renderCard(); });
+  renderMessages();
+}
+
+function renderMessages() {
+  const c = S.card, locked = !c.editable;
+  const list = c.messages.filter(m => S.msgFilter === 'all' ? true : m.status === S.msgFilter);
+  const order = { 'Needs review': 0, 'Visible': 1, 'Hidden': 2, 'Removed': 3 };
+  list.sort((a, b) => (order[a.status] - order[b.status]) || natural(a.submitted, b.submitted));
+  if (!list.length) { $('mlist').innerHTML = `<div class="empty">${c.messages.length ? 'No messages in this view.' : 'No messages yet.'}</div>`; return; }
+  $('mlist').innerHTML = list.map(m => {
+    const cls = m.status === 'Needs review' ? 'st-review' : m.status === 'Hidden' ? 'st-hidden' : m.status === 'Removed' ? 'st-removed' : '';
+    if (S.editing === m.id) {
+      return `<div class="msg ${cls}"><form data-edit="${esc(m.id)}">
+        <label style="margin-top:0">From</label><input name="name" value="${esc(m.name)}" maxlength="${S.b.maxName}">
+        <label>Message</label><textarea name="text" maxlength="${S.b.maxText}">${esc(m.text)}</textarea>
+        <label>Note colour</label><select name="style">${S.b.styles.map(s => `<option value="${esc(s.key)}" ${s.key === m.style ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+        <div class="actions" style="margin-top:10px"><button type="submit">Save</button><button class="ghost" type="button" data-cancel>Cancel</button></div></form></div>`;
+    }
+    const acts = locked ? [] : [
+      m.status === 'Needs review' ? ['approve', 'Approve'] : null,
+      m.status === 'Hidden' || m.status === 'Removed' ? ['restore', 'Show on card'] : null,
+      m.status === 'Visible' || m.status === 'Needs review' ? ['hide', 'Hide'] : null,
+      m.status !== 'Removed' ? ['edit', 'Edit'] : null,
+      m.status !== 'Removed' ? ['remove', 'Remove'] : ['delete', 'Delete permanently'],
+    ].filter(Boolean);
+    return `<div class="msg ${cls} gc-s-${esc(m.style)}">
+      <div class="head"><b>${esc(m.name)}</b>${msgPill(m.status)}<span class="muted">${esc(m.submittedText)}</span>${m.modifiedBy ? `<span class="tag">edited by ${esc(m.modifiedBy)}</span>` : ''}</div>
+      ${m.flags ? `<div class="flags">Held because: ${esc(m.flags)}</div>` : ''}
+      <div class="text">${esc(m.text)}</div>
+      ${m.original ? `<details class="small muted"><summary>Original wording</summary>${esc(m.original)}</details>` : ''}
+      <div class="mact">${acts.map(a => `<button class="link ${a[0] === 'remove' || a[0] === 'delete' ? 'danger' : ''}" type="button" data-mod="${a[0]}" data-mid="${esc(m.id)}">${a[1]}</button>`).join('')}</div></div>`;
+  }).join('');
+  document.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => moderate(b.dataset.mid, b.dataset.mod));
+  document.querySelectorAll('form[data-edit]').forEach(f => {
+    f.onsubmit = async e => {
+      e.preventDefault();
+      await call('Saving…', 'admModerate', c.id, f.dataset.edit, 'edit', { name: f.name.value, text: f.text.value, style: f.style.value });
+      S.editing = null; await openCard(c.id);
+    };
+    f.querySelector('[data-cancel]').onclick = () => { S.editing = null; renderMessages(); };
+  });
+}
+
+async function moderate(mid, action) {
+  const c = S.card;
+  if (action === 'edit') { S.editing = mid; renderMessages(); return; }
+  if (action === 'delete' && !await confirmBox('Delete permanently?', '<p>This message will be erased from the Sheet. This can\'t be undone.</p>', 'Delete', true)) return;
+  if (action === 'remove' && !await confirmBox('Remove this message?', '<p>It won\'t appear on the card. Removed messages are deleted for good after the retention period (see Settings). You can put it back until then.</p>', 'Remove', true)) return;
+  await call('Saving…', 'admModerate', c.id, mid, action, {});
+  await openCard(c.id);
+}
+
+async function saveCard(e) {
+  e.preventDefault();
+  const c = S.card;
+  const data = { recipient: $('fRec').value, className: $('fCls').value, yearLevel: $('fYl').value, deadline: $('fDl').value,
+    occasion: $('fOcc').value, year: $('fYr').value, design: checkedValue('fDesign'), title: $('fTitle').value,
+    invitation: $('fInv').value, intro: $('fIntro').value, closing: $('fClose').value, signedBy: $('fSign').value, notes: $('fNotes').value };
+  await call('Saving…', 'admSaveCard', c.id, data, c.modified);
+  toast('Saved.');
+  await openCard(c.id);
+}
+
+async function regen(which) {
+  const w = which === 'recipient' ? 'teacher' : 'family';
+  const ok = await confirmBox(`Replace the ${w} link?`, `<p>The current ${w} link stops working straight away. Use this if a link was shared with the wrong people. You'll need to send the new link${which === 'recipient' ? ' to the teacher' : ' to the class'}.</p>`, 'Replace link', true);
+  if (!ok) return;
+  await call('Replacing…', 'admRegenerate', S.card.id, which);
+  toast('New link made. The old one no longer works.');
+  await openCard(S.card.id);
+}
+
+/* ============================== Create cards ============================== */
+
+function renderCreate() {
+  const occs = occasionNames();
+  const year = S.classYear || S.b.thisYear;
+  $('app').innerHTML = `${warningsHtml()}
+    <h1>Create cards</h1>
+    <div class="panel"><h2 style="margin-top:4px">A card for every class</h2>
+      <p class="muted" style="margin-top:0">Makes one card per class for the year and occasion. Safe to run again: classes that already have a card are skipped.</p>
+      <div class="grid3"><div><label for="bYear">School year</label><select id="bYear">${yearOptions(year)}</select></div>
+        <div><label for="bOcc">Occasion</label><select id="bOcc">${occs.map(o => `<option>${esc(o)}</option>`).join('')}</select></div>
+        <div><label for="bDl">Deadline</label><input type="date" id="bDl" value="${esc(S.b.defaultDeadline)}" min="${esc(S.b.today)}"></div></div>
+      <label>Design</label><div id="bDs"></div>
+      <div class="checks" style="margin-top:12px"><label><input type="checkbox" id="bExtra"> Add each class's additional recipients (e.g. education assistants) to the card</label>
+        <label><input type="checkbox" id="bOpen" checked> Open for messages straight away</label></div>
+      <label>Classes</label><div id="bClasses"></div>
+      <div class="actions" style="margin-top:14px"><button type="button" id="bGo">Create cards</button></div>
+    </div>
+    <div class="panel"><h2 style="margin-top:4px">One card</h2>
+      <p class="muted" style="margin-top:0">For a farewell, a volunteer or anyone else. The class is optional.</p>
+      <div class="grid3"><div><label for="sOcc">Occasion</label><select id="sOcc">${occs.map(o => `<option>${esc(o)}</option>`).join('')}</select></div>
+        <div><label for="sYear">School year</label><select id="sYear">${yearOptions(S.b.thisYear)}</select></div>
+        <div><label for="sDl">Deadline</label><input type="date" id="sDl" value="${esc(S.b.defaultDeadline)}" min="${esc(S.b.today)}"></div></div>
+      <div class="grid3"><div><label for="sRec">Who is it for?</label><input id="sRec" placeholder="e.g. Mrs Jane Doe" maxlength="120"></div>
+        <div><label for="sCls">From (class or group)</label><input id="sCls" placeholder="e.g. Room 12, or leave blank" maxlength="120"></div>
+        <div><label for="sYl">Year level (optional)</label><input id="sYl" maxlength="40"></div></div>
+      <label>Design</label><div id="sDs"></div>
+      <div class="checks" style="margin-top:12px"><label><input type="checkbox" id="sOpen" checked> Open for messages straight away</label></div>
+      <div class="actions" style="margin-top:8px"><button type="button" id="sGo">Create card</button></div>
+    </div>`;
+  const occDesign = name => (S.b.occasions.filter(o => o.name === name)[0] || {}).design || S.b.designs[0].key;
+  const drawDesigns = (box, name, occ) => { $(box).innerHTML = designPicker(name, occDesign(occ)); wireDesignPicker($(box)); };
+  drawDesigns('bDs', 'bDesign', $('bOcc').value);
+  drawDesigns('sDs', 'sDesign', $('sOcc').value);
+  $('bOcc').onchange = () => { drawDesigns('bDs', 'bDesign', $('bOcc').value); drawClassPicker(); };
+  $('sOcc').onchange = () => drawDesigns('sDs', 'sDesign', $('sOcc').value);
+  $('bYear').onchange = () => { S.classYear = $('bYear').value; drawClassPicker(); };
+  drawClassPicker();
+  $('bGo').onclick = bulkCreate;
+  $('sGo').onclick = singleCreate;
+}
+
+function drawClassPicker() {
+  const year = $('bYear').value, occ = $('bOcc').value;
+  const classes = S.classes.filter(c => c.year === year && c.active).sort((a, b) => natural(a.yearLevel + a.name, b.yearLevel + b.name));
+  if (!classes.length) {
+    $('bClasses').innerHTML = `<div class="callout">No classes for ${esc(year)} yet. Add them on the <a href="#" id="toClasses">Classes</a> tab (paste the list, or copy last year's).</div>`;
+    $('toClasses').onclick = e => { e.preventDefault(); S.classYear = year; go('classes'); };
+    return;
+  }
+  const has = id => S.cards.some(c => c.classId === id && c.year === year && c.occasion === occ);
+  $('bClasses').innerHTML = `<div class="actions" style="margin-bottom:8px"><button class="link" type="button" id="bAll">Select all</button><button class="link" type="button" id="bNone">Select none</button></div>
+    <div class="classlist">${classes.map(c => `<label class="${has(c.id) ? 'has' : ''}"><input type="checkbox" class="bc" value="${esc(c.id)}" ${has(c.id) ? 'disabled' : 'checked'}>
+      <span><b>${esc(c.name)}</b>${c.yearLevel ? ' · ' + esc(c.yearLevel) : ''} · ${c.teacher ? esc(c.teacher) : '<span class="danger">no teacher name</span>'}${c.extra ? ` <span class="muted">(+ ${esc(c.extra)})</span>` : ''}${has(c.id) ? ' · <i>already has a card</i>' : ''}</span></label>`).join('')}</div>`;
+  $('bAll').onclick = () => document.querySelectorAll('.bc:not(:disabled)').forEach(x => { x.checked = true; });
+  $('bNone').onclick = () => document.querySelectorAll('.bc').forEach(x => { x.checked = false; });
+}
+
+async function bulkCreate() {
+  const ids = Array.from(document.querySelectorAll('.bc:checked')).map(x => x.value);
+  if (!ids.length) { toast('Tick at least one class.', true); return; }
+  const opts = { year: $('bYear').value, occasion: $('bOcc').value, design: checkedValue('bDesign'), deadline: $('bDl').value,
+    classIds: ids, includeExtra: $('bExtra').checked, openNow: $('bOpen').checked };
+  if (!await confirmBox(`Create ${ids.length} card${ids.length === 1 ? '' : 's'}?`, `<p>${esc(opts.occasion)} · ${esc(opts.year)} · ${esc(designOf(opts.design).name)} design${opts.deadline ? ' · deadline ' + esc(opts.deadline) : ''}.
+      ${opts.openNow ? 'They will open for messages straight away.' : 'They will be drafts until you open them.'}</p>`, 'Create cards')) return;
+  const r = await call('Creating cards…', 'admBulkCreate', opts);
+  await reloadCards();
+  modal(`<h2 style="margin-top:0">${r.created} card${r.created === 1 ? '' : 's'} created</h2>
+    ${r.skipped.length ? `<p>Already had a card (skipped): ${r.skipped.map(esc).join(', ')}</p>` : ''}
+    ${r.noTeacher.length ? `<p class="danger">No teacher name, so no card made: ${r.noTeacher.map(esc).join(', ')}. Add the teacher on the Classes tab and run this again.</p>` : ''}
+    <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="ghost" type="button" id="rShow">Show these cards</button>${r.ids.length ? '<button type="button" id="rLinks">Copy family links</button>' : ''}</div>`);
+  $('rShow').onclick = () => { closeModal(); S.f = Object.assign(S.f, { year: opts.year, occasion: opts.occasion, status: 'active', low: false, q: '' }); go('cards'); };
+  if ($('rLinks')) $('rLinks').onclick = () => { closeModal(); showLinks(r.ids, 'contribute'); };
+}
+
+async function singleCreate() {
+  const data = { occasion: $('sOcc').value, year: $('sYear').value, deadline: $('sDl').value, recipient: $('sRec').value,
+    className: $('sCls').value, yearLevel: $('sYl').value, design: checkedValue('sDesign') };
+  if (!data.recipient.trim()) { toast('Enter who the card is for.', true); $('sRec').focus(); return; }
+  const r = await call('Creating…', 'admSaveCard', '', data, '');
+  if ($('sOpen').checked) await call('Opening…', 'admCardStatus', [r.id], 'open', {});
+  await reloadCards();
+  toast('Card created.');
+  await openCard(r.id);
+}
+
+/* ============================== Classes ============================== */
+
+function renderClasses() {
+  const year = S.classYear || S.b.thisYear;
+  const years = Array.from(new Set(S.classes.map(c => c.year))).sort().reverse();
+  const list = S.classes.filter(c => c.year === year).sort((a, b) => natural(a.yearLevel + a.name, b.yearLevel + b.name));
+  const prev = years.filter(y => y !== year && y !== 'DEMO')[0] || String(+year - 1);
+  $('app').innerHTML = `
+    <h1>Classes</h1><p class="muted" style="margin-top:0">The class register. Cards are made from it, one per class.</p>
+    <div class="panel">
+      <div class="filters"><div><label for="cYear">School year</label><select id="cYear">${yearOptions(year, years)}</select></div>
+        <div style="margin-left:auto" class="actions"><button type="button" class="ghost" id="cAdd">+ Add a class</button></div></div>
+      ${list.length ? `<table style="margin-top:12px"><thead><tr><th>Class</th><th>Year level</th><th>Teacher</th><th>Additional recipients</th><th>Class rep</th><th>Active</th><th></th></tr></thead><tbody>
+        ${list.map(c => `<tr class="row"><td><b>${esc(c.name)}</b></td><td>${esc(c.yearLevel)}</td><td>${c.teacher ? esc(c.teacher) : '<span class="danger">missing</span>'}</td><td>${esc(c.extra)}</td>
+          <td>${esc(c.rep)}</td><td>${c.active ? 'Yes' : '<span class="muted">No</span>'}</td><td><button class="link" type="button" data-cls="${esc(c.id)}">Edit</button></td></tr>`).join('')}</tbody></table>`
+        : `<div class="empty">No classes for ${esc(year)} yet. Paste a list below, or copy last year's.</div>`}
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>Paste a class list</h3>
+        <p class="muted small" style="margin-top:0">Copy rows from a spreadsheet and paste them here, or type one class per line, separated by commas:<br>
+        <b>Class, Year level, Teacher, Additional recipients, Class rep, Class rep contact</b>. A heading row is fine. Classes already on the list for ${esc(year)} are updated, not duplicated.</p>
+        <textarea id="cPaste" placeholder="Room 1, Pre-primary, Mrs Ana Kowalski, Ms Priya Nair&#10;Room 4, Year 1, Mr Tom Brennan"></textarea>
+        <div class="actions" style="margin-top:10px"><button type="button" id="cImport">Import into ${esc(year)}</button></div></div>
+      <div class="panel"><h3>Start a new school year</h3>
+        <p class="muted small" style="margin-top:0">Copies the active classes and teacher names from one year to the next. Then check each teacher and edit any that changed.</p>
+        <div class="grid3"><div><label for="cFrom">From</label><select id="cFrom">${yearOptions(prev, years)}</select></div>
+          <div><label for="cTo">To</label><select id="cTo">${yearOptions(year, years)}</select></div><div></div></div>
+        <div class="actions" style="margin-top:10px"><button type="button" class="ghost" id="cCopy">Copy classes</button></div>
+        <p class="muted small">Class rep details are optional and are never shown to families or teachers.</p></div>
+    </div>`;
+  $('cYear').onchange = e => { S.classYear = e.target.value; renderClasses(); };
+  $('cAdd').onclick = () => editClass(null);
+  document.querySelectorAll('[data-cls]').forEach(b => b.onclick = () => editClass(S.classes.filter(c => c.id === b.dataset.cls)[0]));
+  $('cImport').onclick = async () => {
+    const text = $('cPaste').value;
+    if (!text.trim()) { toast('Paste the class list first.', true); return; }
+    const r = await call('Importing…', 'admImportClasses', year, text);
+    S.classes = await call('', 'admListClasses');
+    toast(`${r.added} added, ${r.updated} updated.`); renderClasses();
+  };
+  $('cCopy').onclick = async () => {
+    const from = $('cFrom').value, to = $('cTo').value;
+    if (!await confirmBox(`Copy classes from ${from} to ${to}?`, '<p>Only classes not already in the new year are added.</p>', 'Copy classes')) return;
+    const n = await call('Copying…', 'admCopyClasses', from, to);
+    S.classes = await call('', 'admListClasses'); S.classYear = to;
+    toast(`${n} class${n === 1 ? '' : 'es'} copied to ${to}.`); renderClasses();
+  };
+}
+
+function editClass(c) {
+  const year = S.classYear || S.b.thisYear;
+  c = c || { id: '', year, name: '', yearLevel: '', teacher: '', extra: '', rep: '', repContact: '', active: true, notes: '' };
+  modal(`<h2 style="margin-top:0">${c.id ? 'Edit class' : 'Add a class'} · ${esc(c.year)}</h2>
+    <form id="clf"><div class="grid2"><div><label for="kName">Class</label><input id="kName" value="${esc(c.name)}" placeholder="Room 12" maxlength="60"></div>
+      <div><label for="kYl">Year level</label><input id="kYl" value="${esc(c.yearLevel)}" placeholder="Year 3" maxlength="40"></div></div>
+    <label for="kT">Teacher</label><input id="kT" value="${esc(c.teacher)}" placeholder="Mrs Helen Marsh" maxlength="120">
+    <label for="kX">Additional recipients</label><input id="kX" value="${esc(c.extra)}" placeholder="e.g. education assistant, separated by commas" maxlength="120">
+    <div class="grid2"><div><label for="kR">Class rep (optional)</label><input id="kR" value="${esc(c.rep)}" maxlength="80"></div>
+      <div><label for="kRc">Class rep contact (optional)</label><input id="kRc" value="${esc(c.repContact)}" maxlength="120"></div></div>
+    <label for="kN">Notes</label><input id="kN" value="${esc(c.notes)}" maxlength="300">
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="kA" ${c.active ? 'checked' : ''}> Active (gets a card in bulk creation)</label>
+    <div class="actions" style="margin-top:16px;justify-content:flex-end"><button class="ghost" type="button" onclick="closeModal()">Cancel</button><button type="submit">Save</button></div></form>`);
+  $('clf').onsubmit = async e => {
+    e.preventDefault();
+    await call('Saving…', 'admSaveClass', { id: c.id, year: c.year, name: $('kName').value, yearLevel: $('kYl').value, teacher: $('kT').value,
+      extra: $('kX').value, rep: $('kR').value, repContact: $('kRc').value, notes: $('kN').value, active: $('kA').checked });
+    closeModal(); S.classes = await call('', 'admListClasses'); renderClasses(); toast('Saved.');
+  };
+}
+
+/* ============================== Activity ============================== */
+
+async function renderActivity() {
+  $('app').innerHTML = '<h1>Activity</h1><p class="muted">Loading…</p>';
+  const rows = await call('', 'admActivity', 200);
+  $('app').innerHTML = `<h1>Activity</h1><p class="muted" style="margin-top:0">The latest 200 actions, newest first. The full log is on the Sheet's Activity log tab.</p>
+    <div class="panel">${rows.length ? `<table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Card</th><th>Details</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td class="small" style="white-space:nowrap">${esc(r.when)}</td><td class="small">${esc(r.user)}</td><td><b>${esc(r.action)}</b>${r.level && r.level !== 'Info' ? ` <span class="badge">${esc(r.level)}</span>` : ''}</td>
+        <td class="small">${esc(r.cardId)}</td><td class="small">${esc(r.details)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nothing yet.</div>'}</div>`;
+}
+
+init();
+</script>
+</body>
+</html>
