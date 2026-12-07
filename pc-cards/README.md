@@ -1,5 +1,7 @@
 # P&C Group Cards (Google Sheet + Apps Script)
 
+**Live version:** code from commit 8dfa08b (29 Nov 2026). Apps Script version for the Public and Admin deployments: not yet recorded (see Deploy › Manage deployments). The code on `main` is the live code. When you deploy a new version, update this line in the same change.
+
 Digital group cards for Wembley PS P&C. Families add a message to a card from a link (no log-in, no email address). The P&C reviews the messages and finalises the card, and the teacher gets their own link to a finished card they can keep, print or save as a PDF.
 
 The first use is the end-of-year teacher thank-you: one card per class. The same app also handles farewells, World Teachers' Day, volunteer and sponsor thank-yous, and anything else added on the **Occasions** tab. A new school year needs no code changes.

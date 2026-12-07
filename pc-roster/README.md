@@ -1,5 +1,7 @@
 # P&C Volunteer Roster (Google Sheet + Google Forms)
 
+**Live version:** Apps Script Version 10, from commit e9ab15e (23 Nov 2026). The code on `main` is the live code. When you deploy a new version, update this line in the same change.
+
 A volunteer roster that runs from one Google Sheet. Event coordinators use a simple page on their phone (no spreadsheet, no log-in): set up an event or copy last year's, share the link, and see who's coming. Families sign up on a Google Form and can cancel their own spot. Confirmations and reminders send themselves, thank-you notes are drafted for review, and the hours go into the P&C's stats.
 
 ## What it does
