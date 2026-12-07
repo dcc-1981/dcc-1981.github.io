@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Wembley PS P&C Brand Identity Guide v1.1 */
+  :root { --deep-navy:#1E3D7A; --navy:#2E5AAC; --cyan:#3CADD4; --near-black:#1A2744; --mid-grey:#5A6A8A;
+          --pale-blue:#DDE6F5; --off-white:#F7F9FC; --panel:#F1F6FC; --cyan-tint:#EAF6FB; --coral:#C2412E; --sage:#3F7A5A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--off-white); color: var(--near-black); font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; font-size: 16px; line-height: 1.5; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px 16px 96px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 12px; border-bottom: 3px solid var(--cyan); margin-bottom: 18px; }
+  header img { height: 52px; width: auto; display: block; }
+  header .pc { font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--navy); font-size: 18px; }
+  .kicker { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); }
+  h1 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 28px; line-height: 1.15; color: var(--deep-navy); margin: 2px 0 6px; }
+  h2 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 19px; color: var(--deep-navy); margin: 26px 0 10px; }
+  h3 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 17px; color: var(--deep-navy); margin: 0; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--mid-grey); } .small { font-size: 14px; }
+  a { color: var(--navy); font-weight: 700; }
+  button, .btn { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; border-radius: 10px; padding: 11px 16px; border: 2px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  button:hover, .btn:hover { background: var(--deep-navy); border-color: var(--deep-navy); }
+  .ghost { background: #fff; color: var(--navy); border-color: var(--pale-blue); }
+  .ghost:hover { background: var(--panel); border-color: var(--pale-blue); }
+  .link { background: none; border: 0; color: var(--navy); padding: 4px 0; font-size: 15px; }
+  .link:hover { background: none; text-decoration: underline; }
+  .danger { color: var(--coral); }
+  .big { width: 100%; padding: 14px; font-size: 17px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 auto; }
+  .card { background: #fff; border: 1px solid var(--pale-blue); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+  .card.click { cursor: pointer; } .card.click:hover { border-color: var(--cyan); }
+  .panel { background: var(--panel); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+  .callout { background: var(--cyan-tint); border-left: 4px solid var(--navy); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+  .pill { display: inline-block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+  .pill.open { background: var(--cyan-tint); color: var(--deep-navy); }
+  .pill.closed { background: var(--pale-blue); color: var(--deep-navy); }
+  .pill.full { background: var(--navy); color: #fff; }
+  .pill.done { background: #E7F1EB; color: var(--sage); }
+  .pill.warn { background: #FBE9E6; color: var(--coral); }
+  .bar { height: 8px; background: var(--pale-blue); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar span { display: block; height: 100%; background: var(--navy); border-radius: 99px; }
+  .spread { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  label { display: block; font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--deep-navy); font-size: 14px; margin: 12px 0 4px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--near-black); border: 1px solid var(--pale-blue); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--cyan); border-color: var(--cyan); }
+  textarea { min-height: 70px; resize: vertical; }
+  .hint { font-size: 13px; color: var(--mid-grey); margin-top: 3px; }
+  .person { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--pale-blue); }
+  .person:first-of-type { border-top: 0; }
+  .person .who b { font-family: 'Nunito', sans-serif; }
+  .openspot { padding: 8px 12px; margin-top: 6px; border: 2px dashed var(--pale-blue); border-radius: 10px; color: var(--mid-grey); font-size: 14px; }
+  .slotedit { background: #fff; border: 1px solid var(--pale-blue); border-radius: 14px; padding: 10px 12px 12px; margin-bottom: 10px; }
+  .slotedit .grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 72px; gap: 8px; }
+  .slotedit .grid input { min-width: 0; padding-left: 8px; padding-right: 6px; }
+  .slotedit .grid label { margin-top: 6px; }
+  .slotedit .tools { display: flex; justify-content: flex-end; gap: 14px; margin-top: 6px; }
+  details summary { cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--navy); padding: 8px 0; }
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(247,249,252,.96); border-top: 1px solid var(--pale-blue); padding: 10px 16px; }
+  .sticky .inner { max-width: 640px; margin: 0 auto; }
+  #busy { position: fixed; inset: 0; background: rgba(247,249,252,.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 50; font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--deep-navy); }
+  .spin { width: 34px; height: 34px; border: 4px solid var(--pale-blue); border-top-color: var(--navy); border-radius: 50%; animation: s 0.8s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  #toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; max-width: 92%; background: var(--deep-navy); color: #fff; padding: 11px 16px; border-radius: 12px; z-index: 60; font-size: 15px; box-shadow: 0 6px 18px rgba(26,39,68,.2); }
+  #toast.err { background: #fff; color: var(--coral); border: 2px solid var(--coral); }
+  #confirm { position: fixed; inset: 0; background: rgba(26,39,68,.45); z-index: 55; display: flex; align-items: flex-end; justify-content: center; }
+  #confirm .sheet { background: #fff; width: 100%; max-width: 640px; max-height: 85vh; overflow: auto; border-radius: 18px 18px 0 0; padding: 18px 16px 20px; }
+  #confirm ul { margin: 6px 0 12px; padding-left: 20px; } #confirm li { margin-bottom: 6px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-family: 'Lato', sans-serif; font-weight: 400; margin: 6px 0 14px; color: var(--near-black); }
+  .check input { width: auto; margin-top: 4px; }
+  .choose { display: grid; gap: 10px; margin-top: 10px; }
+  .choose button { text-align: left; display: block; background: #fff; color: var(--near-black); border: 2px solid var(--pale-blue); border-radius: 16px; padding: 14px 16px; font-family: 'Lato', sans-serif; font-weight: 400; }
+  .choose button:hover { border-color: var(--cyan); background: #fff; }
+  .choose b { display: block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 18px; color: var(--deep-navy); margin-bottom: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .chip { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 5px 12px; background: var(--cyan-tint); color: var(--deep-navy); }
+  .chip.zero { background: #FBE9E6; color: var(--coral); }
+  .tag { display: inline-block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11px; border-radius: 999px; padding: 1px 7px; margin-left: 4px; background: #E7F1EB; color: var(--sage); vertical-align: 1px; }
+  .ticks { display: flex; gap: 18px; margin-top: 10px; }
+  .ticks label { display: flex; align-items: center; gap: 8px; font-family: 'Lato', sans-serif; font-weight: 400; color: var(--near-black); margin: 0; }
+  .ticks input { width: auto; }
+  #print { display: none; }
+  @media print {
+    body { background: #fff; }
+    .wrap, #busy, #toast, #confirm { display: none !important; }
+    #print { display: block; font-family: 'Lato', sans-serif; color: #000; padding: 0 8mm; }
+    #print h1 { font-family: 'Nunito', sans-serif; font-size: 22px; color: #1E3D7A; margin: 0 0 2px; }
+    #print h2 { font-family: 'Nunito', sans-serif; font-size: 16px; color: #1E3D7A; margin: 14px 0 4px; }
+    #print table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    #print th, #print td { border-bottom: 1px solid #ccc; padding: 4px 6px; text-align: left; vertical-align: top; }
+    #print td.tick { width: 24px; } #print td.tick span { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #555; border-radius: 3px; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span id="logo"><span class="pc">Wembley PS P&amp;C</span></span><span class="kicker">Volunteer roster</span></header>
+  <div id="app"><p class="muted">Loading…</p></div>
+</div>
+<div id="busy" hidden><div class="spin"></div><div id="busyText">Loading…</div></div>
+<div id="toast" hidden></div>
+<div id="confirm" hidden><div class="sheet" id="confirmBody"></div></div>
+<div id="print"></div>
+
+<script>
+const BOOT = <?!= boot ?>;
+const S = { home: null, ev: null, draft: null, adding: null, removing: null };
+
+/* ---------- helpers ---------- */
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function $(id) { return document.getElementById(id); }
+function call(fn, ...args) {
+  return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](BOOT.key, ...args));
+}
+async function run(text, fn, ...args) {
+  $('busyText').textContent = text; $('busy').hidden = false;
+  try { return await call(fn, ...args); }
+  catch (e) { toast((e && e.message) || 'Something went wrong. Please try again.', true); throw e; }
+  finally { $('busy').hidden = true; }
+}
+let toastTimer;
+function toast(msg, err) {
+  const t = $('toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, err ? 6000 : 2600);
+}
+function copy(text, what) {
+  const ok = () => toast(what + ' copied – paste it wherever you like.');
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); ok(); } catch (e) { prompt('Copy this:', text); }
+    ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+}
+function fmtTime(hhmm) {
+  if (!hhmm) return '';
+  let [h, m] = hhmm.split(':').map(Number); const ap = h < 12 ? 'am' : 'pm'; h = h % 12 || 12;
+  return m ? `${h}:${String(m).padStart(2, '0')}${ap}` : `${h}${ap}`;
+}
+function statusPill(ev) {
+  if (ev.past || ev.status === 'Done') return '<span class="pill done">Finished</span>';
+  if (ev.spots != null && ev.filled >= ev.spots) return '<span class="pill full">All filled</span>';
+  if (ev.status === 'Closed') return '<span class="pill closed">Sign-ups closed</span>';
+  if (ev.status === 'Draft') return '<span class="pill closed">Not published</span>';
+  return '<span class="pill open">Sign-ups open</span>';
+}
+function progress(ev) {
+  if (ev.spots == null) return `<div class="small muted" style="margin-top:6px">${ev.filled} signed up</div>`;
+  const pct = ev.spots ? Math.round(100 * ev.filled / ev.spots) : 0;
+  return `<div class="bar"><span style="width:${Math.min(pct, 100)}%"></span></div><div class="small muted" style="margin-top:4px">${ev.filled} of ${ev.spots} spots filled</div>`;
+}
+
+/* ---------- home ---------- */
+async function loadHome() {
+  S.home = await run('Loading…', 'cpLoad');
+  if (S.home.logo) $('logo').innerHTML = `<img src="${S.home.logo}" alt="${esc(S.home.pcName)}">`;
+  renderHome();
+}
+function renderHome() {
+  S.ev = null; S.draft = null;
+  const h = S.home;
+  const upcoming = h.events.filter(e => !e.past), past = h.events.filter(e => e.past).reverse();
+  const card = e => `<div class="card click" onclick="openEvent('${esc(e.id)}')">
+      <div class="spread"><div><h3>${esc(e.name)}</h3><div class="small muted">${esc(e.dateText)}${e.plate ? ' · Bring a plate' : ''}</div></div>${statusPill(e)}</div>
+      ${e.plate ? plateSummary(e) : progress(e)}</div>`;
+  $('app').innerHTML = `
+    <h1>Hi ${esc(h.name.split(' ')[0])}</h1>
+    <p class="muted">Set up an event, share the link, and see who's coming. Confirmations, reminders and thank-yous are handled for you.</p>
+    <button class="big" onclick="newEvent()">+ New event</button>
+    <h2>Your events</h2>
+    ${upcoming.length ? upcoming.map(card).join('') : '<div class="panel">No upcoming events yet. Tap <b>New event</b> – you can copy last year\'s and just change the date.</div>'}
+    ${past.length ? `<details><summary>Past events (${past.length})</summary>${past.map(card).join('')}</details>` : ''}`;
+  window.scrollTo(0, 0);
+}
+
+function plateChips(counts) {
+  return '<div class="chips">' + Object.keys(counts).map(k => `<span class="chip ${counts[k] ? '' : 'zero'}">${esc(k)}: ${counts[k]}</span>`).join('') + '</div>';
+}
+function plateSummary(e) {
+  return `<div class="small muted" style="margin-top:6px">${e.plates} plate${e.plates === 1 ? '' : 's'} so far</div>${plateChips(e.counts)}`;
+}
+
+/* ---------- one event ---------- */
+async function openEvent(id) {
+  S.ev = await run('Loading…', 'cpEvent', id);
+  S.adding = null; S.removing = null;
+  renderEvent();
+  window.scrollTo(0, 0);
+}
+function renderEvent() {
+  if (S.ev.plate) return renderPlateEvent();
+  const e = S.ev;
+  const byDate = {};
+  e.slots.forEach(s => { (byDate[s.date] = byDate[s.date] || []).push(s); });
+  const slotsHtml = Object.keys(byDate).sort().map(d => (e.multiDay ? `<h2>${esc(byDate[d][0].dateText)}</h2>` : '') + byDate[d].map(slotCard).join('')).join('');
+  const sharing = e.past || e.status === 'Done' ? '' : `
+    <div class="panel">
+      <div class="row">
+        <button onclick="copy(S.ev.formUrl, 'Sign-up link')">Copy sign-up link</button>
+        <button class="ghost" onclick="copy(S.ev.share, 'Message')">Copy message to share</button>
+      </div>
+      <div class="spread small" style="margin-top:10px;align-items:center">
+        <span>${e.status === 'Closed' ? 'Sign-ups are <b>closed</b>.' : 'Sign-ups are <b>open</b>.'} <a href="${esc(e.formUrl)}" target="_blank">See the form</a></span>
+        <button class="link" onclick="setOpen(${e.status === 'Closed'})">${e.status === 'Closed' ? 'Reopen sign-ups' : 'Close sign-ups'}</button>
+      </div>
+    </div>`;
+  $('app').innerHTML = `
+    <button class="link" onclick="backHome()">← Your events</button>
+    <div class="kicker" style="margin-top:8px">${esc(e.dateText)}</div>
+    <h1>${esc(e.name)}</h1>
+    <div class="muted">${esc(e.location || '')}</div>
+    ${progress(e)}
+    <div style="height:14px"></div>
+    ${sharing}
+    ${e.contactsHidden ? '<div class="callout">Contact details are no longer shown for this event. The Secretary can help if you need to reach someone.</div>' : ''}
+    ${e.past ? '<div class="callout">This event has finished. Thank-you notes are prepared for you – just tap <b>Didn\'t come</b> for anyone who couldn\'t make it.</div>' : ''}
+    ${slotsHtml}
+    ${e.past ? '' : '<button class="ghost big" style="margin-top:12px" onclick="editEvent()">Edit event &amp; slots</button>'}`;
+}
+function slotCard(s) {
+  const e = S.ev;
+  const count = s.spots == null ? `<span class="pill open">${s.people.length} signed up</span>`
+    : s.open === 0 ? '<span class="pill full">Full</span>' : `<span class="pill open">${s.people.length} of ${s.spots}</span>`;
+  const people = s.people.map(p => {
+    const contact = [p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : '', p.email ? `<span class="muted">${esc(p.email)}</span>` : ''].filter(Boolean).join(' · ');
+    let action;
+    if (e.past) {
+      action = p.attended === 'No'
+        ? `<button class="link danger" onclick="attended('${p.ref}', true)">Didn't come · undo</button>`
+        : `<button class="link" onclick="attended('${p.ref}', false)">Didn't come?</button>`;
+    } else if (S.removing === p.ref) {
+      action = `<span class="row" style="flex:0 0 auto"><button class="link danger" onclick="removePerson('${p.ref}')">Yes, remove</button><button class="link" onclick="S.removing=null;renderEvent()">Keep</button></span>`;
+    } else {
+      action = `<button class="link" onclick="S.removing='${p.ref}';renderEvent()">Remove</button>`;
+    }
+    return `<div class="person"><div class="who"><b>${esc(p.name)}</b>${p.status === 'Pending WWC' ? ' <span class="pill warn">Needs WWC check</span>' : ''}${p.attended === 'No' ? ' <span class="pill warn">Didn\'t come</span>' : ''}<div class="small">${contact}</div></div>${action}</div>`;
+  }).join('');
+  const openSpots = s.spots == null || e.past ? '' : Array.from({ length: Math.min(s.open, 3) }, () => '<div class="openspot">Open spot</div>').join('') + (s.open > 3 ? `<div class="small muted" style="margin-top:4px">+ ${s.open - 3} more open</div>` : '');
+  const wait = s.waitlist.length ? `<div class="small" style="margin-top:8px"><b>Waitlist:</b> ${s.waitlist.map(w => `${esc(w.name)}${s.open ? ` <button class="link" onclick="promote('${w.ref}')">Add to slot</button>` : ''}`).join(', ')}</div>` : '';
+  const add = e.past ? '' : S.adding === s.n ? `
+      <div class="panel" style="margin:10px 0 0">
+        <label>Name</label><input id="addName" autocomplete="off">
+        <label>Mobile</label><input id="addPhone" inputmode="tel" autocomplete="off">
+        <label>Email <span class="muted small">(optional – they'll get a confirmation)</span></label><input id="addEmail" inputmode="email" autocomplete="off">
+        <div class="row" style="margin-top:12px"><button onclick="addPerson(${s.n})">Add</button><button class="ghost" onclick="S.adding=null;renderEvent()">Cancel</button></div>
+      </div>`
+    : (s.open !== 0 ? `<button class="link" style="margin-top:6px" onclick="S.adding=${s.n};renderEvent();setTimeout(()=>$('addName').focus(),0)">+ Add someone</button>` : '');
+  return `<div class="card">
+      <div class="spread"><div><h3>${esc(s.role)}</h3><div class="small muted">${esc(s.timeText)}${s.desc ? ' · ' + esc(s.desc) : ''}</div></div>${count}</div>
+      <div style="margin-top:6px">${people}</div>${openSpots}${wait}${add}</div>`;
+}
+async function setOpen(open) { S.ev = await run(open ? 'Reopening…' : 'Closing…', 'cpSetOpen', S.ev.id, open); renderEvent(); toast(open ? 'Sign-ups reopened.' : 'Sign-ups closed.'); }
+async function removePerson(ref) { S.ev = await run('Removing…', 'cpRemove', S.ev.id, ref); S.removing = null; renderEvent(); toast('Removed. The spot is open again on the form.'); }
+async function promote(ref) { S.ev = await run('Adding…', 'cpPromote', S.ev.id, ref); renderEvent(); toast('Added to the slot. Let them know they\'re in.'); }
+async function attended(ref, came) { S.ev = await run('Saving…', 'cpAttended', S.ev.id, ref, came); renderEvent(); }
+async function addPerson(n) {
+  const p = { name: $('addName').value, phone: $('addPhone').value, email: $('addEmail').value };
+  S.ev = await run('Adding…', 'cpAddPerson', S.ev.id, n, p);
+  S.adding = null; renderEvent(); toast(p.email ? 'Added – they\'ll get a confirmation email.' : 'Added.');
+}
+async function backHome() { await loadHome(); }
+
+/* ---------- new / edit ---------- */
+function blankSlot(date) { return { n: '', date: date || (S.draft && S.draft.date) || '', start: '', end: '', role: '', spots: 2, desc: '' }; }
+function newEvent() {
+  $('app').innerHTML = `
+    <button class="link" onclick="renderHome()">← Your events</button>
+    <div class="kicker" style="margin-top:8px">New event</div>
+    <h1>What kind of sign-up?</h1>
+    <div class="choose">
+      <button onclick="newSlotsEvent()"><b>Timeslots</b>People sign up for jobs at set times, like the BBQ or the door.</button>
+      <button onclick="newPlateEvent()"><b>Bring a plate</b>Families say what food or drink they'll bring. No times or shifts.</button>
+    </div>`;
+  window.scrollTo(0, 0);
+}
+function newSlotsEvent() {
+  S.draft = { id: '', name: '', date: '', location: '', type: S.home.types[0] || 'Event', extra: '', group: false, groupTouched: false, multiDay: false, source: '', slots: [] };
+  renderEditor();
+}
+function newPlateEvent() {
+  const pd = S.home.plateDefaults || { categories: 'Sweet, Savoury, Drinks, Other', diets: 'Gluten free, Nut free' };
+  S.draft = { plate: true, id: '', name: '', date: '', startTime: '', location: '', type: S.home.types[0] || 'Event',
+    plateCategories: pd.categories, dietOptions: pd.diets, plateNotes: '', extra: '' };
+  renderPlateEditor();
+}
+function editEvent() {
+  const e = S.ev;
+  if (e.plate) {
+    S.draft = { plate: true, id: e.id, name: e.name, date: e.date, startTime: e.startTime, location: e.location, type: e.type,
+      plateCategories: e.plateCategories, dietOptions: e.dietOptions, plateNotes: e.plateNotes, extra: e.extra };
+    return renderPlateEditor();
+  }
+  S.draft = { id: e.id, name: e.name, date: e.date, location: e.location, type: e.type, extra: e.extra, group: e.group, groupTouched: true, multiDay: e.multiDay,
+    slots: e.slots.map(s => ({ n: s.n, date: s.date, start: s.start, end: s.end, role: s.role, spots: s.spots == null ? '' : s.spots, desc: s.desc, booked: s.people.length })),
+    orig: Object.fromEntries(e.slots.map(s => [s.n, { start: s.start, end: s.end, date: s.date }])) };
+  renderEditor();
+}
+function totalSpots() { return S.draft.slots.reduce((a, s) => a + (Number(s.spots) || 0), 0); }
+function renderEditor() {
+  const d = S.draft, h = S.home, isNew = !d.id;
+  if (!d.groupTouched) d.group = totalSpots() >= 30;
+  const sources = `<option value="">Start from scratch</option>
+      ${h.templates.length ? `<optgroup label="Templates">${h.templates.map(t => `<option value="T:${esc(t)}" ${d.source === 'T:' + t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</optgroup>` : ''}
+      ${h.pastEvents.length ? `<optgroup label="Copy an earlier event">${h.pastEvents.map(e => `<option value="E:${esc(e.id)}" ${d.source === 'E:' + e.id ? 'selected' : ''}>${esc(e.label)}</option>`).join('')}</optgroup>` : ''}`;
+  const slotRows = d.slots.map((s, i) => `
+    <div class="slotedit">
+      <label style="margin-top:2px">Job</label><input data-i="${i}" data-f="role" value="${esc(s.role)}" placeholder="e.g. BBQ, Door, Canteen">
+      <div class="grid">
+        <div><label>Start</label><input type="time" data-i="${i}" data-f="start" data-prev="${esc(s.start)}" value="${esc(s.start)}"></div>
+        <div><label>Finish</label><input type="time" data-i="${i}" data-f="end" value="${esc(s.end)}"></div>
+        <div><label>People</label><input type="number" min="1" inputmode="numeric" data-i="${i}" data-f="spots" value="${esc(s.spots)}"></div>
+      </div>
+      ${d.multiDay ? `<label>Day</label><input type="date" data-i="${i}" data-f="date" value="${esc(s.date)}">` : ''}
+      <div class="tools">${s.booked ? `<span class="small muted">${s.booked} booked</span>` : ''}<button class="link" onclick="dupSlot(${i})">Copy</button><button class="link danger" onclick="delSlot(${i})">Remove</button></div>
+    </div>`).join('');
+  $('app').innerHTML = `
+    <button class="link" onclick="${isNew ? 'renderHome()' : 'renderEvent()'}">← ${isNew ? 'Your events' : 'Back'}</button>
+    <div class="kicker" style="margin-top:8px">${isNew ? 'New event' : 'Edit event'}</div>
+    <h1>${isNew ? 'Set up your event' : esc(d.name)}</h1>
+
+    <h2>1. The basics</h2>
+    <label>Event name</label><input id="f_name" value="${esc(d.name)}" placeholder="e.g. Disco Fever">
+    <div class="row"><div><label>Date</label><input type="date" id="f_date" value="${esc(d.date)}"></div></div>
+    <label>Where</label><input id="f_location" value="${esc(d.location)}" placeholder="e.g. School undercover area">
+
+    ${isNew ? `<h2>2. Start from</h2>
+      <select id="f_source" onchange="pickSource(this.value)">${sources}</select>
+      <div class="hint">Pick a template or last year's event and the slots are filled in for you, moved to your new date.</div>` : ''}
+
+    <h2>${isNew ? '3. ' : ''}Slots</h2>
+    <p class="small muted">Each slot is a job at a time, and how many people you need.</p>
+    ${slotRows || '<div class="panel small">No slots yet.</div>'}
+    <div class="row">
+      <button class="ghost" onclick="addSlot()">+ Add a slot</button>
+      <button class="ghost" onclick="S.runOpen=!S.runOpen;renderEditor()">+ Add several shifts</button>
+    </div>
+    ${S.runOpen ? `<div class="panel" style="margin-top:10px">
+      <p class="small">Splits a block of time into shifts – e.g. BBQ 8am–2pm in 2-hour shifts makes 3 slots.</p>
+      <label>Job</label><input id="r_role" placeholder="e.g. BBQ">
+      <div class="slotedit" style="border:0;padding:0;background:none"><div class="grid">
+        <div><label>From</label><input type="time" id="r_from" value="09:00"></div>
+        <div><label>To</label><input type="time" id="r_to" value="12:00"></div>
+        <div><label>People</label><input type="number" id="r_spots" min="1" value="2"></div>
+      </div></div>
+      <label>Each shift</label><select id="r_len"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select>
+      <button style="margin-top:12px" onclick="addRun()">Add shifts</button>
+    </div>` : ''}
+
+    <details ${d.extra || d.multiDay || d.type !== (h.types[0] || 'Event') ? 'open' : ''} style="margin-top:18px">
+      <summary>More options</summary>
+      <label>Type of event</label><select id="f_type">${h.types.map(t => `<option ${t === d.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+      <div class="hint">${h.wwcTypes.length ? esc(h.wwcTypes.join(', ')) + ' sign-ups ask for a Working with Children card.' : ''}</div>
+      <label style="display:flex;gap:8px;align-items:center;font-family:Lato,sans-serif;font-weight:400"><input type="checkbox" style="width:auto" ${d.multiDay ? 'checked' : ''} onchange="S.draft.multiDay=this.checked;renderEditor()"> This event runs over more than one day</label>
+      <label style="display:flex;gap:8px;align-items:center;font-family:Lato,sans-serif;font-weight:400"><input type="checkbox" style="width:auto" id="f_group" ${d.group ? 'checked' : ''} onchange="S.draft.group=this.checked;S.draft.groupTouched=true"> Big event – send reminders and thank-yous as one group email</label>
+      <label>Extra questions for volunteers <span class="muted small">(optional)</span></label>
+      <textarea id="f_extra" placeholder="Can you bring a plate to share? [Yes|No]">${esc(d.extra)}</textarea>
+      <div class="hint">One per line. Add choices in [Yes|No]. Start with * to make it required.</div>
+    </details>
+  <div class="sticky"><div class="inner"><button class="big" onclick="save()">${isNew ? 'Publish sign-up form' : 'Save changes'}</button></div></div>`;
+  // keep the draft in step with typing (without re-rendering, so the keyboard stays put)
+  document.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => {
+    S.draft.slots[Number(el.dataset.i)][el.dataset.f] = el.value;
+    if (el.dataset.f === 'spots' && !S.draft.groupTouched && $('f_group')) { S.draft.group = totalSpots() >= 30; $('f_group').checked = S.draft.group; }
+  }));
+  // Moving the day's first slot moves the whole day with it (on change, not on every keystroke).
+  document.querySelectorAll('[data-f="start"]').forEach(el => el.addEventListener('change', () => {
+    const old = el.dataset.prev;
+    el.dataset.prev = el.value;
+    shiftDay(Number(el.dataset.i), old, el.value);
+  }));
+  ['name', 'date', 'location', 'type', 'extra'].forEach(f => { const el = $('f_' + f); if (el) el.addEventListener('input', () => { S.draft[f] = el.value; }); });
+}
+function readBasics() { ['name', 'date', 'location', 'type', 'extra'].forEach(f => { const el = $('f_' + f); if (el) S.draft[f] = el.value; }); }
+function addSlot() { readBasics(); const last = S.draft.slots[S.draft.slots.length - 1]; const s = blankSlot(S.draft.date); if (last) { s.start = last.end; s.spots = last.spots; s.date = last.date; } S.draft.slots.push(s); renderEditor(); }
+function dupSlot(i) { readBasics(); const c = Object.assign({}, S.draft.slots[i], { n: '', booked: 0 }); S.draft.slots.splice(i + 1, 0, c); renderEditor(); }
+function delSlot(i) {
+  readBasics();
+  const s = S.draft.slots[i];
+  if (s.booked) { toast(`${s.booked} ${s.booked === 1 ? 'person is' : 'people are'} booked on this slot. Remove them from the event page first.`, true); return; }
+  S.draft.slots.splice(i, 1); renderEditor();
+}
+function addRun() {
+  readBasics();
+  const role = $('r_role').value.trim(), from = $('r_from').value, to = $('r_to').value, len = Number($('r_len').value), spots = $('r_spots').value;
+  if (!role || !from || !to) { toast('Fill in the job and the times.', true); return; }
+  const m = t => { const [h, mm] = t.split(':').map(Number); return h * 60 + mm; }, f = x => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
+  let a = m(from); const b = m(to);
+  if (b <= a) { toast('The finish time needs to be after the start.', true); return; }
+  for (; a < b; a += len) S.draft.slots.push({ n: '', date: S.draft.date, start: f(a), end: f(Math.min(a + len, b)), role, spots, desc: '' });
+  S.runOpen = false; renderEditor(); toast('Shifts added.');
+}
+async function pickSource(v) {
+  readBasics();
+  S.draft.source = v;
+  if (!v) return;
+  if (!S.draft.date) { toast('Choose the date first, then pick what to start from.', true); S.draft.source = ''; renderEditor(); return; }
+  const booked = S.draft.slots.some(s => s.role);
+  const r = await run('Copying slots…', 'cpPreviewSlots', v, S.draft.date);
+  S.draft.slots = r.slots.map(s => Object.assign(s, { n: '' }));
+  if (r.extra && !S.draft.extra) S.draft.extra = r.extra;
+  renderEditor();
+  toast(`${r.slots.length} slots copied${booked ? ' (replacing what was there)' : ''} – change anything you like.`);
+}
+/* ---------- slot times ---------- */
+function toMin(t) { if (!t) return null; const [h, m] = String(t).split(':').map(Number); return isNaN(h) ? null : h * 60 + (m || 0); }
+function toHHMM(x) { return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); }
+function clock(x, ampm) { const h24 = Math.floor(x / 60), h = h24 % 12 || 12; return `${h}:${String(x % 60).padStart(2, '0')}${ampm ? (h24 < 12 ? 'am' : 'pm') : ''}`; }
+function duration(x) { const h = Math.floor(x / 60), m = x % 60; return [h ? `${h} hr` : '', m ? `${m} min` : ''].filter(Boolean).join(' ') || '0 min'; }
+function dayOf(s) { return S.draft.multiDay ? s.date : S.draft.date; }
+
+/** If slot i was the earliest on its day, move every other slot that day by the same amount. */
+function shiftDay(i, oldVal, newVal) {
+  const d = S.draft, me = d.slots[i];
+  const a = toMin(oldVal), b = toMin(newVal);
+  if (a == null || b == null || a === b) return;
+  const day = dayOf(me);
+  const sameDay = d.slots.map((x, j) => ({ x, j })).filter(o => dayOf(o.x) === day && toMin(o.j === i ? oldVal : o.x.start) != null);
+  const earliest = Math.min(...sameDay.map(o => toMin(o.j === i ? oldVal : o.x.start)));
+  if (a !== earliest) return; // any other slot: only that slot changes
+  const delta = b - a;
+  const others = sameDay.filter(o => o.j !== i);
+  if (!others.length) { if (me.end) me.end = toHHMM(Math.min(Math.max(toMin(me.end) + delta, 0), 1439)); renderEditor(); return; }
+  const moving = others.map(o => o.x).concat(me.end ? [{ role: me.role, start: newVal, end: me.end, self: true }] : []);
+  for (const x of moving) {
+    const s2 = x.self ? b : toMin(x.start) + delta, e2 = toMin(x.end) == null ? null : toMin(x.end) + delta;
+    if (s2 < 0 || (e2 != null && (e2 < 0 || e2 > 1439))) {
+      me.start = oldVal;
+      renderEditor();
+      toast(`Can't move the day that far: "${x.role || 'a slot'}" would ${delta > 0 ? 'finish after midnight' : 'start before midnight'}.`, true);
+      return;
+    }
+  }
+  if (me.end) me.end = toHHMM(toMin(me.end) + delta);
+  others.forEach(o => { o.x.start = toHHMM(toMin(o.x.start) + delta); if (o.x.end) o.x.end = toHHMM(toMin(o.x.end) + delta); });
+  renderEditor();
+  toast(`${others.length} other slot${others.length === 1 ? '' : 's'} moved ${duration(Math.abs(delta))} ${delta > 0 ? 'later' : 'earlier'}.`);
+}
+
+/** Same rules as slotIssues_ in Code.gs: one hard stop, everything else a warning. */
+function slotIssues(slots) {
+  const errors = [], warnings = [], groups = {};
+  slots.forEach(s => {
+    const role = String(s.role || '').trim();
+    const a = toMin(s.start), b = toMin(s.end);
+    if (!role || a == null || b == null) return;
+    if (b <= a) { errors.push(`"${role}" finishes before it starts (${clock(a, true)}–${clock(b, true)}).`); return; }
+    const k = role.toLowerCase() + '|' + (s.date || '');
+    (groups[k] = groups[k] || []).push({ role, a, b });
+  });
+  Object.keys(groups).forEach(k => {
+    const list = groups[k].sort((x, y) => x.a - y.a || x.b - y.b);
+    const role = list[0].role;
+    let prev = null, dupes = 1;
+    list.forEach((x, i) => {
+      const next = list[i + 1];
+      if (next && next.a === x.a && next.b === x.b) { dupes++; return; }
+      if (dupes > 1) { warnings.push(`'${role}' ${clock(x.a)}–${clock(x.b)} is listed ${dupes === 2 ? 'twice' : dupes + ' times'}. Did you mean one slot with more people?`); dupes = 1; }
+      if (prev) {
+        if (x.a < prev.b) warnings.push(`Two '${role}' shifts overlap: ${clock(prev.a)}–${clock(prev.b)} and ${clock(x.a)}–${clock(x.b)}.`);
+        else if (x.a > prev.b) warnings.push(`There's a ${duration(x.a - prev.b)} gap in '${role}' between ${clock(prev.b)} and ${clock(x.a)}.`);
+      }
+      if (!prev || x.b > prev.b) prev = x;
+    });
+  });
+  return { errors, warnings };
+}
+
+/** Booked slots whose day or times differ from when the editor opened. */
+function movedBooked() {
+  const d = S.draft;
+  if (!d.orig) return [];
+  return d.slots.filter(s => s.n && s.booked && d.orig[s.n]).filter(s => {
+    const o = d.orig[s.n];
+    return o.start !== s.start || o.end !== s.end || o.date !== s.date;
+  }).map(s => {
+    const o = d.orig[s.n];
+    return `${s.role} ${clock(toMin(o.start))}–${clock(toMin(o.end))} (${s.booked} ${s.booked === 1 ? 'person' : 'people'}) will move to ${o.date !== s.date ? s.date + ' ' : ''}${clock(toMin(s.start))}–${clock(toMin(s.end))}`;
+  });
+}
+
+function closeConfirm() { $('confirm').hidden = true; }
+
+function save() {
+  readBasics();
+  const d = S.draft;
+  if (!d.name.trim()) { toast('Give the event a name.', true); return; }
+  if (!d.date) { toast('Choose the date.', true); return; }
+  if (!d.multiDay) d.slots.forEach(s => { s.date = d.date; });
+  const issues = slotIssues(d.slots);
+  if (issues.errors.length) { toast(issues.errors[0], true); return; }
+  const moved = movedBooked();
+  if (!issues.warnings.length && !moved.length) return doSave(false);
+  $('confirmBody').innerHTML = `
+    ${issues.warnings.length ? `<h3>Check these times</h3><ul>${issues.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+      <p class="small muted">These are only warnings. Overlaps and breaks are fine if you planned them.</p>` : ''}
+    ${moved.length ? `<h3>People already booked will move</h3><ul>${moved.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+      ${S.home.timeChangeEmails ? '<label class="check"><input type="checkbox" id="notifyMoved" checked> Email them about the new time</label>' : ''}` : ''}
+    <div class="row"><button onclick="doSave(!!($('notifyMoved') && $('notifyMoved').checked))">${issues.warnings.length ? 'Save anyway' : 'Save'}</button><button class="ghost" onclick="closeConfirm()">Go back</button></div>`;
+  $('toast').hidden = true;
+  $('confirm').hidden = false;
+}
+
+async function doSave(notifyMoved) {
+  closeConfirm();
+  const d = S.draft;
+  const isNew = !d.id;
+  S.ev = await run(isNew ? 'Publishing your sign-up form…' : 'Saving…', 'cpSaveEvent', {
+    id: d.id, name: d.name, date: d.date, location: d.location, type: d.type, extra: d.extra, group: d.group, notifyMoved,
+    slots: d.slots.map(s => ({ n: s.n, date: s.date, start: s.start, end: s.end, role: s.role, spots: s.spots, desc: s.desc })),
+  });
+  S.draft = null; S.runOpen = false;
+  renderEvent(); window.scrollTo(0, 0);
+  const sent = S.ev.emailed || 0, failed = S.ev.emailFailed || 0;
+  let msg = isNew ? 'Your sign-up form is live. Copy the link or the message to share it.' : (sent || failed ? 'Saved.' : 'Saved. The sign-up form is updated too.');
+  if (sent) msg += ` ${sent} volunteer${sent === 1 ? '' : 's'} emailed about their new time.`;
+  if (failed) msg += ` ${failed} email${failed === 1 ? '' : 's'} couldn't be sent, so please let them know.`;
+  toast(msg, failed > 0);
+}
+
+/* ---------- bring a plate ---------- */
+function renderPlateEditor() {
+  const d = S.draft, h = S.home, isNew = !d.id;
+  $('app').innerHTML = `
+    <button class="link" onclick="${isNew ? 'newEvent()' : 'renderEvent()'}">← Back</button>
+    <div class="kicker" style="margin-top:8px">${isNew ? 'New event · Bring a plate' : 'Edit event'}</div>
+    <h1>${isNew ? 'Set up your event' : esc(d.name)}</h1>
+    <label>Event name</label><input id="p_name" value="${esc(d.name)}" placeholder="e.g. End of year picnic">
+    <div class="row">
+      <div><label>Date</label><input type="date" id="p_date" value="${esc(d.date)}"></div>
+      <div><label>Start time</label><input type="time" id="p_start" value="${esc(d.startTime)}"></div>
+    </div>
+    <label>Where</label><input id="p_location" value="${esc(d.location)}" placeholder="e.g. School oval">
+    <label>Food categories <span class="muted small">– separate with commas. Add a note after a colon</span></label>
+    <textarea id="p_categories" rows="2" placeholder="Savoury: Rooms 23 &amp; 24, Sweet or fruit: Rooms 15 &amp; 25">${esc(d.plateCategories)}</textarea>
+    <label>Tick boxes for dietary needs <span class="muted small">– separate with commas, or None</span></label>
+    <input id="p_diets" value="${esc(d.dietOptions)}" placeholder="Gluten free, Nut free, Vegetarian, Vegan">
+    <label>Notes for families <span class="muted small">(optional) shown on the form and in their emails</span></label>
+    <textarea id="p_notes" rows="3" placeholder="e.g. Please bring food ready to serve on a disposable plate, labelled with your child's name.">${esc(d.plateNotes)}</textarea>
+    <label>Extra questions <span class="muted small">(optional) one per line. * = required. Choices in [A|B|C]</span></label>
+    <textarea id="p_extra" rows="2" placeholder="*Which room is your child in? [15|23|24|25]">${esc(d.extra)}</textarea>
+    <details ${d.type !== (h.types[0] || 'Event') ? 'open' : ''} style="margin-top:18px">
+      <summary>More options</summary>
+      <label>Type of event</label><select id="p_type">${h.types.map(t => `<option ${t === d.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+    </details>
+    <p class="small muted" style="margin-top:14px">Families get a Google Form. It shows your name and email so they can ask questions, and a list of what's covered so far. It never shows anyone's name or email.</p>
+    <div class="sticky"><div class="inner"><button class="big" onclick="savePlate()">${isNew ? 'Publish sign-up form' : 'Save changes'}</button></div></div>`;
+  window.scrollTo(0, 0);
+}
+async function savePlate() {
+  const d = S.draft, isNew = !d.id;
+  ['name', 'date', 'location', 'type'].forEach(f => { d[f] = $('p_' + f).value; });
+  d.startTime = $('p_start').value;
+  d.plateCategories = $('p_categories').value; d.dietOptions = $('p_diets').value; d.plateNotes = $('p_notes').value; d.extra = $('p_extra').value;
+  if (!d.name.trim()) { toast('Give the event a name.', true); return; }
+  if (!d.date) { toast('Choose the date.', true); return; }
+  if (!d.startTime) { toast('Add the start time.', true); return; }
+  S.ev = await run(isNew ? 'Publishing your sign-up form…' : 'Saving…', 'cpSaveEvent', { id: d.id, format: 'plate', name: d.name, date: d.date, startTime: d.startTime, location: d.location, type: d.type,
+    plateCategories: d.plateCategories, dietOptions: d.dietOptions, plateNotes: d.plateNotes, extra: d.extra });
+  S.draft = null; S.plateSort = 'category';
+  renderEvent(); window.scrollTo(0, 0);
+  toast(isNew ? 'Your sign-up form is live. Copy the link or the message to share it.' : 'Saved. The form is updated too.');
+}
+
+function sortedEntries() {
+  const e = S.ev, by = S.plateSort || 'category';
+  const list = e.entries.slice();
+  const cat = x => e.categories.indexOf(x.category);
+  if (by === 'category') list.sort((a, b) => cat(a) - cat(b) || a.addedAt - b.addedAt);
+  else if (by === 'name') list.sort((a, b) => (a.last + ' ' + a.first).toLowerCase().localeCompare((b.last + ' ' + b.first).toLowerCase()));
+  else list.sort((a, b) => b.addedAt - a.addedAt);
+  return list;
+}
+function tagHtml(x) {
+  const codes = x.codes || [x.gf ? 'GF' : '', x.nf ? 'NF' : ''].filter(Boolean);
+  return codes.map(c => `<span class="tag">${esc(c)}</span>`).join('');
+}
+function catHead(c) {
+  const i = (S.ev.categoryInfo || []).find(x => x.name === c);
+  return esc(c) + (i && i.hint ? ` <span class="small muted" style="font-weight:400">– ${esc(i.hint)}</span>` : '');
+}
+// Diet options shown as columns / tick boxes: the event's own, plus any an entry still has from before.
+function dietCols() {
+  const e = S.ev, cols = (e.diets || ['Gluten free', 'Nut free']).slice();
+  e.entries.forEach(x => (x.diets || []).forEach(d => { if (!cols.some(c => c.toLowerCase() === d.toLowerCase())) cols.push(d); }));
+  return cols;
+}
+function hasDiet(x, d) { return (x.diets || [x.gf ? 'Gluten free' : '', x.nf ? 'Nut free' : '']).some(y => y.toLowerCase() === d.toLowerCase()); }
+function answer(x, q) { const a = (x.extras || []).find(y => y.q === q); return a ? a.a : ''; }
+function plateEntry(x) {
+  const e = S.ev;
+  if (S.editingPlate === x.ref) {
+    return `<div class="card">
+      <div class="row"><div><label>First name</label><input id="ed_first" value="${esc(x.first)}"></div><div><label>Last name</label><input id="ed_last" value="${esc(x.last)}"></div></div>
+      <label>Category</label><select id="ed_category">${(e.categoryInfo || e.categories.map(c => ({ name: c, label: c }))).map(c => `<option value="${esc(c.name)}" ${c.name === x.category ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select>
+      <label>What they're bringing</label><input id="ed_item" value="${esc(x.item)}">
+      ${(e.diets || []).length ? `<div class="ticks">${(e.diets || []).map((d, k) => `<label><input type="checkbox" id="ed_diet${k}" ${hasDiet(x, d) ? 'checked' : ''}> ${esc(d)}</label>`).join('')}</div>` : ''}
+      ${(e.questions || []).map((q, k) => `<label>${esc(q.title)}</label>${q.options
+        ? `<select id="ed_q${k}"><option value=""></option>${q.options.map(o => `<option ${o === answer(x, q.title) ? 'selected' : ''}>${esc(o)}</option>`).join('')}${answer(x, q.title) && q.options.indexOf(answer(x, q.title)) < 0 ? `<option selected>${esc(answer(x, q.title))}</option>` : ''}</select>`
+        : `<input id="ed_q${k}" value="${esc(answer(x, q.title))}">`}`).join('')}
+      ${e.contactsHidden ? '' : `<label>Email</label><input id="ed_email" inputmode="email" value="${esc(x.email)}">`}
+      <div class="row" style="margin-top:12px"><button onclick="savePlateEntry('${esc(x.ref)}')">Save</button><button class="ghost" onclick="S.editingPlate=null;renderEvent()">Cancel</button></div>
+    </div>`;
+  }
+  const action = S.removingPlate === x.ref
+    ? `<span class="row" style="flex:0 0 auto"><button class="link danger" onclick="removePlate('${esc(x.ref)}')">Yes, remove</button><button class="link" onclick="S.removingPlate=null;renderEvent()">Keep</button></span>`
+    : `<span class="row" style="flex:0 0 auto;gap:14px"><button class="link" onclick="S.editingPlate='${esc(x.ref)}';S.removingPlate=null;renderEvent()">Edit</button><button class="link" onclick="S.removingPlate='${esc(x.ref)}';S.editingPlate=null;renderEvent()">Remove</button></span>`;
+  return `<div class="person"><div class="who"><b>${esc(x.item)}</b>${tagHtml(x)}${x.similarTo ? ` <span class="pill warn" title="Looks like an earlier entry">Similar to ${esc(x.similarTo)}</span>` : ''}${S.plateSort === 'category' ? '' : ` <span class="small muted">· ${esc(x.category)}</span>`}
+      <div class="small">${esc(x.first)} ${esc(x.last)}${x.email ? ` · <span class="muted">${esc(x.email)}</span>` : ''}${x.added ? ` · <span class="muted">${esc(x.added)}</span>` : ''}</div>${(x.extras || []).length ? `<div class="small muted">${x.extras.map(a => `${esc(a.q)}: <b>${esc(a.a)}</b>`).join(' · ')}</div>` : ''}</div>${action}</div>`;
+}
+function renderPlateEvent() {
+  const e = S.ev, by = S.plateSort || 'category';
+  const list = sortedEntries();
+  let body;
+  if (!list.length) body = '<div class="panel">Nothing yet. Share the form link and entries will appear here.</div>';
+  else if (by === 'category') {
+    body = e.categories.map(c => {
+      const here = list.filter(x => x.category === c);
+      return `<div class="card"><div class="spread"><h3>${catHead(c)}</h3><span class="pill ${here.length ? 'open' : 'warn'}">${here.length}</span></div>
+        <div style="margin-top:4px">${here.length ? here.map(plateEntry).join('') : '<div class="small muted">Nothing yet</div>'}</div></div>`;
+    }).join('');
+  } else body = `<div class="card">${list.map(plateEntry).join('')}</div>`;
+  const sharing = e.past || e.status === 'Done' ? '' : `
+    <div class="panel">
+      <div class="row">
+        <button onclick="copy(S.ev.formUrl, 'Sign-up link')">Copy sign-up link</button>
+        <button class="ghost" onclick="copy(S.ev.share, 'Message')">Copy message to share</button>
+      </div>
+      <div class="spread small" style="margin-top:10px;align-items:center">
+        <span>${e.status === 'Closed' ? 'Sign-ups are <b>closed</b>.' : 'Sign-ups are <b>open</b>.'} <a href="${esc(e.formUrl)}" target="_blank">See the form</a></span>
+        <button class="link" onclick="setOpen(${e.status === 'Closed'})">${e.status === 'Closed' ? 'Reopen sign-ups' : 'Close sign-ups'}</button>
+      </div>
+    </div>`;
+  $('app').innerHTML = `
+    <button class="link" onclick="backHome()">← Your events</button>
+    <div class="kicker" style="margin-top:8px">${esc(e.dateText)} · Bring a plate</div>
+    <h1>${esc(e.name)}</h1>
+    <div class="muted">${[e.startText ? 'Starts ' + e.startText : '', e.location].filter(Boolean).map(esc).join(' · ')}</div>
+    <div class="small muted" style="margin-top:6px">${e.plates} plate${e.plates === 1 ? '' : 's'} so far</div>
+    ${plateChips(e.counts)}
+    ${e.dietKey ? `<div class="small muted" style="margin-top:6px">${esc(e.dietKey)}</div>` : ''}
+    <div style="height:10px"></div>
+    ${sharing}
+    ${e.contactsHidden ? '<div class="callout">Email addresses are no longer shown for this event. The Secretary can help if you need to reach someone.</div>' : ''}
+    <div class="spread" style="align-items:center;margin:16px 0 8px;flex-wrap:wrap;row-gap:6px">
+      <label style="margin:0;display:flex;gap:8px;align-items:center;white-space:nowrap">Sort by
+        <select id="plateSort" style="width:auto" onchange="S.plateSort=this.value;renderEvent()">
+          <option value="category" ${by === 'category' ? 'selected' : ''}>Category</option>
+          <option value="name" ${by === 'name' ? 'selected' : ''}>Last name</option>
+          <option value="newest" ${by === 'newest' ? 'selected' : ''}>Newest</option>
+        </select></label>
+      <span class="row" style="flex:0 1 auto;gap:14px;flex-wrap:wrap"><button class="link" onclick="printPlates()">Print</button><button class="link" onclick="copyPlates()">Copy list</button><button class="link" onclick="downloadPlates()">Download CSV</button></span>
+    </div>
+    ${body}
+    ${e.past ? '' : '<button class="ghost big" style="margin-top:12px" onclick="editEvent()">Edit event</button>'}`;
+}
+async function savePlateEntry(ref) {
+  const e = S.ev, extras = {};
+  (e.questions || []).forEach((q, k) => { extras[q.title] = $('ed_q' + k).value; });
+  const d = { first: $('ed_first').value, last: $('ed_last').value, category: $('ed_category').value, item: $('ed_item').value,
+    diets: (e.diets || []).filter((x, k) => $('ed_diet' + k).checked), extras, email: $('ed_email') ? $('ed_email').value : '' };
+  S.ev = await run('Saving…', 'cpPlateSave', S.ev.id, ref, d);
+  S.editingPlate = null; renderEvent(); toast('Saved.');
+}
+async function removePlate(ref) {
+  S.ev = await run('Removing…', 'cpPlateRemove', S.ev.id, ref);
+  S.removingPlate = null; renderEvent(); toast('Removed from the list.');
+}
+function plateTable() {
+  const diets = dietCols(), qs = S.ev.answerTitles || [];
+  return [['Category', 'Item'].concat(diets, qs, ['First name', 'Last name', 'Email', 'Added'])]
+    .concat(sortedEntries().map(x => [x.category, x.item].concat(diets.map(d => (hasDiet(x, d) ? 'Yes' : '')), qs.map(q => answer(x, q)), [x.first, x.last, x.email, x.added])));
+}
+function copyPlates() { copy(plateTable().map(r => r.map(c => String(c).replace(/[\t\n]/g, ' ')).join('\t')).join('\n'), 'List'); }
+function downloadPlates() {
+  const csv = plateTable().map(r => r.map(c => { let v = String(c == null ? '' : c); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\r\n');
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+    a.download = S.ev.name.replace(/[^\w -]+/g, '').trim() + ' - bring a plate.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (err) { copyPlates(); }
+}
+function printPlates() {
+  const e = S.ev;
+  const groups = e.categories.map(c => {
+    const here = e.entries.filter(x => x.category === c).sort((a, b) => (a.last + a.first).localeCompare(b.last + b.first));
+    return `<h2>${catHead(c)} (${here.length})</h2>` + (here.length
+      ? `<table><tr><th></th><th>Item</th><th>Notes</th><th>Brought by</th></tr>${here.map(x => `<tr><td class="tick"><span></span></td><td>${esc(x.item)}</td><td>${esc(dietCols().filter(d => hasDiet(x, d)).join(', '))}${(x.extras || []).map(a => `<div>${esc(a.q)}: ${esc(a.a)}</div>`).join('')}</td><td>${esc(x.first)} ${esc(x.last)}</td></tr>`).join('')}</table>`
+      : '<p>Nothing listed.</p>');
+  }).join('');
+  $('print').innerHTML = `<h1>${esc(e.name)}: bring a plate</h1><p>${[e.dateText, e.startText ? 'starts ' + e.startText : '', e.location].filter(Boolean).map(esc).join(' · ')} · ${e.plates} plate${e.plates === 1 ? '' : 's'}</p>${groups}`;
+  window.print();
+}
+
+loadHome();
+</script>
+</body>
+</html>
