@@ -1,6 +1,6 @@
 # P&C Group Cards (Google Sheet + Apps Script)
 
-**Live version:** code from commit 8dfa08b (29 Nov 2026). Apps Script deployments (checked 7 Dec 2026): Admin is Version 2, Public is Version 1. Public should be moved to Version 2 so both run the same code (Deploy › Manage deployments › Public › pencil › Version 2 › Deploy). The code on `main` is the live code. When you deploy a new version, update this line in the same change.
+**Live version:** code from commit 8dfa08b (29 Nov 2026). Apps Script Version 2 on both the Public and Admin deployments (7 Dec 2026). Always deploy an update to both. The code on `main` is the live code. When you deploy a new version, update this line in the same change.
 
 Digital group cards for Wembley PS P&C. Families add a message to a card from a link (no log-in, no email address). The P&C reviews the messages and finalises the card, and the teacher gets their own link to a finished card they can keep, print or save as a PDF.
 
