@@ -1,0 +1,352 @@
+<!-- Shared card designs: CSS, SVG illustrations and the functions that draw a card.
+     Used by Contribute.html, Card.html and Admin.html, so a card looks the same everywhere,
+     including when printed. Everything is drawn here; no images are loaded. -->
+<style>
+  .gc { --ink:#1A2744; --soft:#5A6A8A; --bg:#F7F9FC; --accent:#2E5AAC; --accent2:#3CADD4; --title-font:'Nunito', sans-serif;
+        --msg-font:'Lato', 'Helvetica Neue', sans-serif; --name-font:'Caveat', 'Nunito', cursive; --cover-ink:var(--ink);
+        color: var(--ink); font-family: var(--msg-font); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gc *, .gc *::before, .gc *::after { box-sizing: border-box; }
+  .gc p { margin: 0; }
+
+  /* ---------- Cover ---------- */
+  .gc-cover { position: relative; overflow: hidden; background: var(--bg); color: var(--cover-ink); min-height: min(92svh, 760px);
+              display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 72px 28px 64px; isolation: isolate; }
+  .gc-cover.compact { min-height: 0; padding: 56px 22px 44px; }
+  .gc-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .gc-art svg { position: absolute; display: block; }
+  .gc-kicker { font-family: 'Nunito', sans-serif; font-weight: 800; letter-spacing: 2px; text-wrap: balance; text-transform: uppercase; font-size: 12px; opacity: .85; margin-bottom: 14px; }
+  .gc-kicker .yr { white-space: nowrap; }
+  .gc .gc-title { color: var(--title-ink, inherit); }
+  .gc-title { font-family: var(--title-font); font-size: clamp(30px, 7vw, 58px); line-height: 1.08; margin: 0 auto 18px; max-width: 13em; font-weight: 800; text-wrap: balance; }
+  .compact .gc-title { font-size: clamp(26px, 6.5vw, 40px); margin-bottom: 12px; }
+  .gc-to { font-family: var(--title-font); font-size: clamp(22px, 5vw, 34px); font-weight: 700; margin-bottom: 6px; text-wrap: balance; }
+  .compact .gc-to { font-size: clamp(20px, 5vw, 26px); }
+  .gc-class { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 16px; opacity: .85; }
+  .gc-emblem { margin: 0 auto 18px; width: 96px; height: 96px; }
+  .compact .gc-emblem { width: 72px; height: 72px; margin-bottom: 12px; }
+  .gc-emblem svg { width: 100%; height: 100%; display: block; }
+  .gc-cover-foot { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 1; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1px; opacity: .7; }
+
+  /* ---------- Inside ---------- */
+  .gc-inside { background: var(--bg); padding: 40px 18px 36px; }
+  .gc-inner { max-width: 1040px; margin: 0 auto; }
+  .gc-intro { font-family: var(--title-font); font-size: clamp(18px, 3.6vw, 22px); line-height: 1.5; text-align: center; max-width: 34em; margin: 0 auto 34px !important; color: var(--ink); }
+  .gc-messages { column-width: 290px; column-gap: 20px; }
+  .gc-msg { break-inside: avoid; page-break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 20px; position: relative;
+            background: var(--p, #fff); border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 1px 2px rgba(26,39,68,.06), 0 6px 18px rgba(26,39,68,.07); }
+  .gc-msg-text { font-size: 16.5px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink); }
+  .gc-msg.len-s .gc-msg-text { font-size: 22px; line-height: 1.35; font-family: var(--short-font, var(--msg-font)); }
+  .gc-msg.len-l .gc-msg-text { font-size: 15.5px; }
+  .gc-msg-from { margin-top: 12px; font-family: var(--name-font); font-size: 24px; line-height: 1.1; color: var(--e, var(--accent)); text-align: right; overflow-wrap: anywhere; }
+  .gc-closing { text-align: center; max-width: 36em; margin: 18px auto 0; padding: 34px 24px 30px; border-radius: 20px; position: relative; }
+  .gc-closing p { font-family: var(--title-font); font-size: clamp(18px, 3.4vw, 22px); line-height: 1.5; }
+  .gc-signed { margin-top: 14px; font-family: var(--name-font); font-size: 30px; line-height: 1.15; color: var(--accent); }
+  .gc-count { margin-top: 10px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px; color: var(--soft); }
+  .gc-footer { text-align: center; margin-top: 30px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 12.5px; color: var(--soft); }
+  .gc-footer img { height: 44px; width: auto; display: block; margin: 0 auto 8px; }
+  .gc-empty { text-align: center; color: var(--soft); padding: 30px 0; font-family: 'Nunito', sans-serif; font-weight: 700; }
+
+  /* Gentle variety on screen: a slight tilt on some notes. Never in print. */
+  @media screen and (min-width: 560px) {
+    .gc-tilt .gc-msg:nth-child(4n+1) { transform: rotate(-0.7deg); }
+    .gc-tilt .gc-msg:nth-child(4n+3) { transform: rotate(0.6deg); }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .gc-reveal .gc-msg { opacity: 0; translate: 0 14px; transition: opacity .6s ease, translate .6s ease; }
+    .gc-reveal .gc-msg.in { opacity: 1; translate: 0 0; }
+  }
+
+  /* ---------- Message paper colours (base) ---------- */
+  .gc-s-sun   { --p:#FFF3C9; --e:#B7791F; }
+  .gc-s-sky   { --p:#E1F1FB; --e:#2E5AAC; }
+  .gc-s-rose  { --p:#FCE5E1; --e:#C2412E; }
+  .gc-s-mint  { --p:#DFF4E7; --e:#3F7A5A; }
+  .gc-s-lilac { --p:#ECE7F8; --e:#6A4FB3; }
+  .gc-s-paper { --p:#FFFFFF; --e:#1E3D7A; }
+
+  /* ---------- Design 0: P&C Bright (pandc) – matches the P&C information flyers ---------- */
+  .gc-pandc { --bg:#FFFFFF; --ink:#1E3D7A; --soft:#4A5F8C; --accent:#1E3D7A; --title-font:'Nunito', sans-serif; --msg-font:'Lato', sans-serif; --name-font:'Nunito', sans-serif; --cover-ink:#1E3D7A; }
+  .gc-pandc .gc-cover { background: #FFFFFF; }
+  .gc-pandc .gc-kicker { display: inline-block; background: #F7955A; color: #1E3D7A; letter-spacing: .2px; text-transform: none; font-size: 15px; border-radius: 999px; padding: 6px 18px; opacity: 1; }
+  .gc-pandc .gc-kicker .yr { font-weight: 800; }
+  .gc-pandc .gc-title { font-weight: 900; letter-spacing: -.5px; }
+  .gc-pandc .gc-to { font-family: 'Lato', sans-serif; font-weight: 400; color: #3CADD4; font-size: clamp(24px, 5.4vw, 38px); }
+  .gc-pandc .gc-class { color: #1E3D7A; font-weight: 800; opacity: 1; }
+  .gc-pandc .gc-cover-foot { display: none; }
+  .gc-pandc .gc-inside { background: #FFFFFF; }
+  .gc-pandc .gc-intro { font-weight: 700; color: #1E3D7A; }
+  .gc-pandc .gc-messages { padding-top: 6px; }
+  .gc-pandc .gc-msg { background: var(--p); border-radius: 22px; box-shadow: none; margin-top: 16px; padding: 28px 20px 18px; }
+  .gc-pandc .gc-msg-text { color: #1E3D7A; font-size: 16px; }
+  .gc-pandc .gc-msg.len-s .gc-msg-text { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 21px; }
+  .gc-pandc .gc-msg-from { position: absolute; top: -15px; left: 18px; right: auto; max-width: calc(100% - 36px); margin: 0; background: var(--e); color: #1E3D7A;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.3; border-radius: 999px; padding: 6px 16px; text-align: left;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gc-pandc .gc-s-sun   { --p:#FFF6D9; --e:#F9CD49; }
+  .gc-pandc .gc-s-sky   { --p:#E7F3FB; --e:#60BAE8; }
+  .gc-pandc .gc-s-rose  { --p:#FDECEE; --e:#F07A84; }
+  .gc-pandc .gc-s-mint  { --p:#E7F6EE; --e:#7CCBA2; }
+  .gc-pandc .gc-s-lilac { --p:#F1EAF6; --e:#A77FBB; }
+  .gc-pandc .gc-s-paper { --p:#EAF0FA; --e:#F7955A; }
+  .gc-pandc .gc-closing { background: #F9CD49; border-radius: 22px; }
+  .gc-pandc .gc-closing p { color: #1E3D7A; font-weight: 700; }
+  .gc-pandc .gc-signed { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 24px; color: #1E3D7A; }
+  .gc-pandc .gc-count { color: #1E3D7A; }
+  .gc-pandc .gc-footer { color: #1E3D7A; }
+
+  /* ---------- Design 1: Botanical (grow) ---------- */
+  .gc-grow { --bg:#F6F1E6; --ink:#2F3B2F; --soft:#6B7A63; --accent:#3F6B4A; --accent2:#8DB07F; --title-font:'Fraunces', Georgia, serif; --cover-ink:#2F4A35; }
+  .gc-grow .gc-cover { background: radial-gradient(ellipse at 50% 38%, #FBF8F0 0%, #F3EBDB 70%, #EEE3CE 100%); }
+  .gc-grow .gc-title { font-weight: 600; font-style: italic; --title-ink: #2F5A3A; }
+  .gc-grow .gc-cover-foot { display: none; }
+  .compact .fl-b { display: none; }
+  .gc-grow .gc-inside { background: #F6F1E6; }
+  .gc-grow .gc-s-sun { --p:#FBF0D4; --e:#9C7A22; } .gc-grow .gc-s-sky { --p:#E6EFEC; --e:#3E6E73; }
+  .gc-grow .gc-s-rose { --p:#F8E6DD; --e:#A65A3A; } .gc-grow .gc-s-mint { --p:#E3EEDC; --e:#3F6B4A; }
+  .gc-grow .gc-s-lilac { --p:#ECE6EF; --e:#6E5682; } .gc-grow .gc-s-paper { --p:#FFFDF8; --e:#3F6B4A; }
+  .gc-grow .gc-msg { border-radius: 6px 22px 6px 22px; }
+  .gc-grow .gc-msg:nth-child(3n+2)::after { content: ''; position: absolute; right: 10px; top: -10px; width: 34px; height: 34px;
+      background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M6 34 C14 26 20 18 34 6' stroke='%233F6B4A' stroke-width='2' fill='none'/%3E%3Cpath d='M18 21 C14 12 20 6 27 8 C28 16 24 20 18 21Z' fill='%238DB07F'/%3E%3Cpath d='M13 27 C6 24 5 17 9 13 C15 16 16 22 13 27Z' fill='%236E9A64'/%3E%3C/svg%3E"); }
+  .gc-grow .gc-closing { background: #EAF0E1; }
+
+  /* ---------- Design 2: Celebration (celebrate) ---------- */
+  .gc-celebrate { --bg:#FFFFFF; --ink:#1A2744; --accent:#2E5AAC; --title-font:'Nunito', sans-serif; --msg-font:'Nunito', sans-serif; --short-font:'Caveat', 'Nunito', cursive; --cover-ink:#1E3D7A; }
+  .gc-celebrate .gc-cover { background: linear-gradient(180deg, #EAF6FB 0%, #FFFFFF 60%, #FFF7E3 100%); }
+  .gc-celebrate .gc-title { font-weight: 900; letter-spacing: -.5px; }
+  .gc-celebrate .gc-inside { background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFD 100%); }
+  .gc-celebrate .gc-msg-text { font-weight: 600; }
+  .gc-celebrate .gc-msg.len-s .gc-msg-text { font-size: 27px; font-weight: 700; }
+  .gc-celebrate .gc-s-sun { --p:#FFE9A8; --e:#A86400; } .gc-celebrate .gc-s-sky { --p:#CDEBFA; --e:#1E5AA8; }
+  .gc-celebrate .gc-s-rose { --p:#FFD9D2; --e:#C2412E; } .gc-celebrate .gc-s-mint { --p:#C9F0DC; --e:#23784F; }
+  .gc-celebrate .gc-s-lilac { --p:#E3DAFA; --e:#5B3FB0; } .gc-celebrate .gc-s-paper { --p:#FFFFFF; --e:#1E3D7A; }
+  .gc-celebrate .gc-msg { padding-top: 26px; border-radius: 10px; }
+  .gc-celebrate .gc-msg::before { content: ''; position: absolute; top: -9px; left: 50%; width: 74px; height: 20px; margin-left: -37px;
+      background: var(--tape, rgba(60,173,212,.55)); transform: rotate(-3deg); border-radius: 2px; }
+  .gc-celebrate .gc-msg:nth-child(3n+1) { --tape: rgba(242,107,91,.5); }
+  .gc-celebrate .gc-msg:nth-child(3n+2) { --tape: rgba(255,200,61,.6); }
+  .gc-celebrate .gc-closing { background: #1E3D7A; color: #fff; }
+  .gc-celebrate .gc-closing p { color: #fff; } .gc-celebrate .gc-closing .gc-signed { color: #FFC83D; } .gc-celebrate .gc-closing .gc-count { color: #BFE6F3; }
+
+  /* ---------- Design 3: Contemporary (difference) ---------- */
+  .gc-difference { --bg:#F7F9FC; --ink:#1A2744; --accent:#2E5AAC; --title-font:'Nunito', sans-serif; --name-font:'Nunito', sans-serif; --cover-ink:#1E3D7A; }
+  .gc-difference .gc-cover { background: #F7F9FC; }
+  .gc-difference .gc-title { font-weight: 300; letter-spacing: -1px; }
+  .gc-difference .gc-title b { font-weight: 900; }
+  @media (max-width: 600px) { .gc-difference .gc-art .ring { right: -230px !important; top: -230px !important; } .gc-difference .gc-art .disc { left: -150px !important; bottom: -170px !important; } }
+  .gc-difference .gc-kicker { color: #2E5AAC; }
+  .gc-difference .gc-msg { border-radius: 4px; box-shadow: none; border: 1px solid #DDE6F5; border-left: 5px solid var(--e); background: #FFFFFF; }
+  .gc-difference .gc-s-paper { --e:#1E3D7A; } .gc-difference .gc-s-sky { --e:#3CADD4; } .gc-difference .gc-s-sun { --e:#E0A21B; }
+  .gc-difference .gc-s-rose { --e:#D9604E; } .gc-difference .gc-s-mint { --e:#3F9A6B; } .gc-difference .gc-s-lilac { --e:#7A63C4; }
+  .gc-difference .gc-msg-from { font-size: 13px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; text-align: left; color: var(--soft); }
+  .gc-difference .gc-msg-from::before { content: ''; display: inline-block; width: 18px; height: 2px; background: var(--e); vertical-align: middle; margin-right: 8px; }
+  .gc-difference .gc-closing { border-top: 3px solid #3CADD4; border-radius: 0; }
+  .gc-difference .gc-signed { font-size: 18px; font-weight: 800; color: #1E3D7A; }
+
+  /* ---------- Design 4: Classic (classic) ---------- */
+  .gc-classic { --bg:#FBF8F1; --ink:#26304A; --soft:#7A7466; --accent:#1E3D7A; --gold:#B8955A; --title-font:'Playfair Display', Georgia, serif;
+                --msg-font:'Lora', Georgia, serif; --name-font:'Playfair Display', Georgia, serif; --cover-ink:#F6EBD3; }
+  .gc-classic .gc-cover { background: radial-gradient(ellipse at 50% 40%, #27498C 0%, #1E3D7A 45%, #142B57 100%); }
+  .gc-classic .gc-cover::before, .gc-classic .gc-cover::after { content: ''; position: absolute; pointer-events: none; border: 1.5px solid var(--gold); z-index: -1; }
+  .gc-classic .gc-cover::before { inset: 16px; } .gc-classic .gc-cover::after { inset: 23px; border-width: .75px; opacity: .8; }
+  .gc-classic .gc-title { font-weight: 600; color: #F6EBD3; }
+  .gc-classic .gc-to { font-style: italic; font-weight: 500; color: #E9CF97; }
+  .gc-classic .gc-kicker, .gc-classic .gc-class, .gc-classic .gc-cover-foot { color: #E9DDBF; }
+  .gc-classic .gc-msg { border-radius: 2px; box-shadow: 0 1px 2px rgba(38,48,74,.08); background: #FFFDF8; outline: 1px solid rgba(184,149,90,.55); outline-offset: -7px; padding: 26px 26px 20px; text-align: center; }
+  .gc-classic .gc-msg-text { font-size: 16px; font-style: italic; }
+  .gc-classic .gc-msg.len-s .gc-msg-text { font-size: 20px; }
+  .gc-classic .gc-msg-from { text-align: center; font-size: 17px; font-style: normal; font-weight: 600; color: #1E3D7A; }
+  .gc-classic .gc-msg-from::before { content: '— '; color: var(--gold); }
+  .gc-classic [class*='gc-s-'] { --p:#FFFDF8; }
+  .gc-classic .gc-s-sun { --p:#FFF8E6; } .gc-classic .gc-s-sky { --p:#F3F6FB; } .gc-classic .gc-s-rose { --p:#FBF1EE; } .gc-classic .gc-s-mint { --p:#F1F7F2; } .gc-classic .gc-s-lilac { --p:#F5F2FA; }
+  .gc-classic .gc-closing { border: 1.5px solid var(--gold); border-radius: 2px; background: #FFFDF8; }
+  .gc-classic .gc-signed { font-style: italic; font-size: 26px; }
+
+  /* ---------- Print: A4, cover on its own page, notes never split ---------- */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    .gc { font-size: 11pt; }
+    .gc-cover { min-height: 268mm !important; height: 268mm; break-after: page; page-break-after: always; border-radius: 0; }
+    .gc-cover.compact { min-height: 0 !important; height: auto; }
+    .gc-inside { padding: 0 !important; background: none !important; }
+    .gc-intro { margin: 4mm auto 8mm !important; }
+    .gc-messages { column-count: 2; column-width: auto; column-gap: 7mm; }
+    .gc-msg { box-shadow: none !important; transform: none !important; opacity: 1 !important; translate: none !important; margin-bottom: 6mm; border: .4pt solid rgba(26,39,68,.12); }
+    .gc-difference .gc-msg { border: .6pt solid #DDE6F5; border-left: 4pt solid var(--e); }
+    /* Decorations that stick out above a note would be left behind at the foot of the previous page. */
+    .gc-celebrate .gc-msg::before { top: 5px; }
+    .gc-grow .gc-msg:nth-child(3n+2)::after { top: 4px; right: 6px; width: 26px; height: 26px; }
+    .gc-pandc .gc-msg { margin-top: 0; padding-top: 50px; border: 0; }
+    .gc-pandc .gc-msg-from { top: 12px; }
+    .gc-closing { break-inside: avoid; page-break-inside: avoid; margin-top: 6mm; }
+    .gc-footer { break-inside: avoid; }
+    .gc-card + .gc-card { break-before: page; page-break-before: always; }
+  }
+</style>
+<script>
+/* GC: draws cards. All text passes through GC.esc, so nothing typed by anyone can run as code. */
+const GC = (() => {
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Small seeded random numbers, so each card's confetti is its own but never changes.
+  function rng(seed) {
+    let h = 2166136261;
+    for (const ch of String(seed)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+    return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  const leaf = (x, y, rot, s, fill) =>
+    `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" d="M0 0 C9 -11 27 -12 38 0 C27 12 9 11 0 0Z" fill="${fill}"/>` +
+    `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" d="M2 0 L34 0" stroke="rgba(255,255,255,.45)" stroke-width="1.2" fill="none"/>`;
+
+  function vine(flip) {
+    const greens = ['#7FA37A', '#5E8A5E', '#9DBB8C', '#3F6B4A', '#86A97C'];
+    let leaves = '';
+    const pts = [[18, 52, -40], [46, 44, -70], [70, 50, 20], [96, 40, -50], [122, 44, 25], [150, 30, -40], [176, 28, 30], [24, 86, 200], [34, 120, 150], [26, 156, 210], [40, 190, 160]];
+    pts.forEach((p, i) => { leaves += leaf(p[0], p[1], p[2], 0.75 + (i % 3) * 0.12, greens[i % greens.length]); });
+    const berries = [[60, 64], [140, 48], [30, 140]].map(b => `<circle cx="${b[0]}" cy="${b[1]}" r="4.5" fill="#D98B5F"/>`).join('');
+    return `<svg viewBox="0 0 220 230" width="230" height="240" style="${flip ? 'right:-14px;bottom:-14px;transform:rotate(180deg)' : 'left:-14px;top:-14px'}" aria-hidden="true">` +
+      `<path d="M-5 58 C50 36 110 70 215 18" stroke="#5E7F55" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
+      `<path d="M28 -5 C44 60 14 110 46 225" stroke="#5E7F55" stroke-width="2.2" fill="none" stroke-linecap="round"/>${leaves}${berries}</svg>`;
+  }
+
+  const seedling = `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="114" rx="34" ry="4" fill="rgba(63,107,74,.15)"/>` +
+    `<path d="M33 78 H87 L81 112 H39 Z" fill="#C97B4A"/><rect x="29" y="72" width="62" height="11" rx="3" fill="#B8693B"/>` +
+    `<path d="M60 74 C60 60 58 50 61 34" stroke="#3F6B4A" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+    `<path d="M60 50 C46 52 34 44 32 30 C46 28 58 36 60 50Z" fill="#7FA37A"/><path d="M61 40 C70 26 86 22 96 28 C90 40 76 46 61 40Z" fill="#5E8A5E"/>` +
+    `<path d="M61 34 C58 24 62 16 68 12 C71 20 68 28 61 34Z" fill="#9DBB8C"/></svg>`;
+
+  function bunting(seed) {
+    const r = rng(seed + 'b');
+    const colours = ['#60BAE8', '#F07A84', '#F9CD49', '#7CCBA2', '#2E5AAC', '#A77FBB', '#F7955A'];
+    let flags = '';
+    const n = 13;
+    for (let i = 0; i < n; i++) {
+      const x = 10 + i * (580 / n);
+      const y = 8 + Math.sin((i / (n - 1)) * Math.PI) * 30;
+      const w = 580 / n - 6;
+      flags += `<path d="M${x} ${y} L${x + w} ${y + 1} L${x + w / 2} ${y + 34 + r() * 6} Z" fill="${colours[i % colours.length]}"/>`;
+    }
+    return `<svg viewBox="0 0 600 90" preserveAspectRatio="xMidYMin meet" style="left:0;top:0;width:100%;height:auto;max-height:120px" aria-hidden="true">` +
+      `<path d="M0 6 Q300 66 600 6" stroke="#1E3D7A" stroke-width="1.6" fill="none"/>${flags}</svg>`;
+  }
+
+  function confetti(seed) {
+    const r = rng(seed);
+    const colours = ['#60BAE8', '#F07A84', '#F9CD49', '#7CCBA2', '#2E5AAC', '#A77FBB', '#F7955A'];
+    let s = '';
+    for (let i = 0; i < 46; i++) {
+      const x = r() * 400, y = 60 + r() * 440, c = colours[i % colours.length], rot = Math.round(r() * 180), k = r();
+      if (x > 90 && x < 310 && y > 150 && y < 390) continue; // keep the words clear
+      if (k < 0.4) s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="9" height="4" rx="1.5" fill="${c}" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+      else if (k < 0.75) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2 + r() * 3).toFixed(1)}" fill="${c}"/>`;
+      else s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} q4 -6 8 0 t8 0" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    }
+    const star = (x, y, sc, c) => `<path transform="translate(${x} ${y}) scale(${sc})" d="M0 -10 L2.6 -3.2 L10 -3 L4.2 1.6 L6.2 9 L0 4.8 L-6.2 9 L-4.2 1.6 L-10 -3 L-2.6 -3.2Z" fill="${c}"/>`;
+    s += star(52, 120, 1.3, '#FFC83D') + star(350, 140, 1, '#F26B5B') + star(340, 440, 1.4, '#3CADD4') + star(60, 430, 1, '#5CC9A7');
+    return `<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" style="inset:0;width:100%;height:100%" aria-hidden="true">${s}</svg>`;
+  }
+
+  const balloon = `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 92 C58 100 64 106 60 118" stroke="#5A6A8A" stroke-width="1.5" fill="none"/>` +
+    `<ellipse cx="60" cy="50" rx="30" ry="36" fill="#F26B5B"/><path d="M56 86 L64 86 L60 92Z" fill="#D9503F"/><ellipse cx="49" cy="36" rx="7" ry="11" fill="rgba(255,255,255,.35)" transform="rotate(-20 49 36)"/>` +
+    `<ellipse cx="30" cy="62" rx="16" ry="19" fill="#3CADD4" opacity=".9"/><ellipse cx="92" cy="64" rx="15" ry="18" fill="#FFC83D" opacity=".95"/></svg>`;
+
+  const rings = `<svg class="ring" viewBox="0 0 400 400" style="right:-120px;top:-120px;width:420px;height:420px" aria-hidden="true">` +
+    `<circle cx="200" cy="200" r="150" fill="none" stroke="#3CADD4" stroke-width="2"/><circle cx="200" cy="200" r="118" fill="none" stroke="#DDE6F5" stroke-width="1.5"/>` +
+    `<circle cx="78" cy="300" r="9" fill="#2E5AAC"/></svg>` +
+    `<svg class="disc" viewBox="0 0 300 300" style="left:-90px;bottom:-110px;width:300px;height:300px" aria-hidden="true"><circle cx="150" cy="150" r="96" fill="#EAF6FB"/><path d="M40 260 L260 40" stroke="#3CADD4" stroke-width="1.5"/></svg>`;
+
+  const spark = `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="none" stroke="#3CADD4" stroke-width="3"/><circle cx="60" cy="60" r="9" fill="#1E3D7A"/>` +
+    `<path d="M60 8 V20 M60 100 V112 M8 60 H20 M100 60 H112" stroke="#2E5AAC" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+  const flourish = (flip) => `<svg class="${flip ? 'fl-b' : 'fl-t'}" viewBox="0 0 240 40" style="left:50%;${flip ? 'bottom:44px' : 'top:44px'};width:220px;margin-left:-110px;${flip ? 'transform:rotate(180deg)' : ''}" aria-hidden="true">` +
+    `<g fill="none" stroke="#C9A866" stroke-width="1.4" stroke-linecap="round"><path d="M10 20 H92"/><path d="M148 20 H230"/>` +
+    `<path d="M92 20 C100 6 112 6 112 16 C112 24 102 24 102 18"/><path d="M148 20 C140 6 128 6 128 16 C128 24 138 24 138 18"/>` +
+    `<path d="M120 8 L128 20 L120 32 L112 20 Z" fill="#C9A866"/></g><circle cx="10" cy="20" r="2.5" fill="#C9A866"/><circle cx="230" cy="20" r="2.5" fill="#C9A866"/></svg>`;
+
+  const wreath = `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#C9A866" stroke-width="1.6">` +
+    `<path d="M60 104 C26 100 14 70 22 42"/><path d="M60 104 C94 100 106 70 98 42"/></g>` +
+    [[24, 50, -60], [22, 66, -90], [30, 82, -120], [42, 94, -150], [96, 50, 240], [98, 66, 270], [90, 82, 300], [78, 94, 330]]
+      .map(p => `<path transform="translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(.42)" d="M0 0 C9 -11 27 -12 38 0 C27 12 9 11 0 0Z" fill="#C9A866"/>`).join('') +
+    `<path d="M60 44 C52 32 38 36 42 48 C46 58 60 66 60 66 C60 66 74 58 78 48 C82 36 68 32 60 44Z" fill="#E9CF97"/></svg>`;
+
+  // P&C Bright: the flyer's corner circles, and three overlapping message bubbles with a heart.
+  const flyerCircles = `<svg viewBox="0 0 200 200" style="right:-96px;top:-96px;width:230px;height:230px" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#F8DF47" stroke-width="34"/></svg>` +
+    `<svg viewBox="0 0 100 100" style="right:-62px;top:56%;width:128px;height:128px" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#60BAE8"/></svg>` +
+    `<svg viewBox="0 0 100 100" style="left:-120px;bottom:-120px;width:240px;height:240px" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#F8DF47"/></svg>`;
+  const bubbles = `<svg viewBox="0 0 120 120" aria-hidden="true">` +
+    `<path d="M14 22 h46 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-30 l-12 10 v-10 h-4 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10z" fill="#F7955A"/>` +
+    `<path d="M58 34 h46 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-4 v10 l-12 -10 h-30 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10z" fill="#A77FBB"/>` +
+    `<path d="M32 66 h50 a10 10 0 0 1 10 10 v20 a10 10 0 0 1 -10 10 h-28 l-12 10 v-10 h-10 a10 10 0 0 1 -10 -10 v-20 a10 10 0 0 1 10 -10z" fill="#F07A84"/>` +
+    `<path d="M57 101 C47 93 43 88 43 83 C43 79 46 76 50 76 C53 76 55 78 57 80 C59 78 61 76 64 76 C68 76 71 79 71 83 C71 88 67 93 57 101Z" fill="#fff"/></svg>`;
+
+  const DESIGN_ART = {
+    pandc: c => ({ art: flyerCircles, emblem: bubbles }),
+    grow: c => ({ art: vine(false) + vine(true), emblem: seedling }),
+    celebrate: c => ({ art: confetti(c.recipient + c.className) + bunting(c.recipient), emblem: balloon }),
+    difference: c => ({ art: rings, emblem: spark }),
+    classic: c => ({ art: flourish(false) + flourish(true), emblem: wreath }),
+  };
+
+  function titleHtml(design, title) {
+    // Contemporary design: the last word of the title is set in bold.
+    if (design === 'difference') {
+      const words = String(title || '').trim().split(/\s+/);
+      if (words.length > 1) { const last = words.pop(); return esc(words.join(' ')) + ' <b>' + esc(last) + '</b>'; }
+    }
+    return esc(title);
+  }
+
+  /** The cover. opts.compact = shorter, for the family page. */
+  function coverHtml(c, opts) {
+    opts = opts || {};
+    const d = (DESIGN_ART[c.design] || DESIGN_ART.pandc)(c);
+    const yr = c.year && c.year !== 'DEMO' ? c.year : '';
+    const cls = [c.className, c.yearLevel].filter(Boolean).join(' · ');
+    return `<section class="gc-cover${opts.compact ? ' compact' : ''}"><div class="gc-art">${d.art}</div>` +
+      `<div class="gc-emblem">${d.emblem}</div>` +
+      (c.occasion || yr ? `<div class="gc-kicker">${esc(c.occasion || '')}${yr ? `<span class="yr">${c.occasion ? ' · ' : ''}${esc(yr)}</span>` : ''}</div>` : '') +
+      `<h1 class="gc-title">${titleHtml(c.design, c.title)}</h1>` +
+      `<div class="gc-to">${esc(c.recipient)}</div>` +
+      (cls ? `<div class="gc-class">${esc(cls)}</div>` : '') +
+      (opts.compact ? '' : `<div class="gc-cover-foot">${esc(c.school || '')}</div>`) + `</section>`;
+  }
+
+  function lengthClass(text) {
+    const n = Array.from(String(text || '')).length;
+    return n <= 70 ? 'len-s' : n >= 380 ? 'len-l' : 'len-m';
+  }
+
+  function messageHtml(m) {
+    const style = /^[a-z]+$/.test(m.style || '') ? m.style : 'sun';
+    return `<article class="gc-msg gc-s-${style} ${lengthClass(m.text)}"><p class="gc-msg-text">${esc(m.text)}</p>` +
+      `<div class="gc-msg-from">${esc(m.name)}</div></article>`;
+  }
+
+  /** The whole card: cover, introduction, messages, closing and footer. */
+  function cardHtml(c, messages, opts) {
+    opts = opts || {};
+    const n = messages.length;
+    const countLine = n ? `${n} message${n === 1 ? '' : 's'}${c.className ? ' from ' + c.className : ''}` : '';
+    return `<div class="gc gc-card gc-${esc(c.design)}${opts.tilt === false ? '' : ' gc-tilt'}${opts.reveal ? ' gc-reveal' : ''}">` +
+      coverHtml(c) +
+      `<section class="gc-inside" id="gc-inside"><div class="gc-inner">` +
+      (c.intro ? `<p class="gc-intro">${esc(c.intro)}</p>` : '') +
+      (n ? `<div class="gc-messages">${messages.map(messageHtml).join('')}</div>` : `<div class="gc-empty">No messages yet.</div>`) +
+      `<section class="gc-closing">${c.closing ? `<p>${esc(c.closing)}</p>` : ''}<div class="gc-signed">${esc(c.signedBy || '')}</div>` +
+      (countLine ? `<div class="gc-count">${esc(countLine)}</div>` : '') + `</section>` +
+      `<footer class="gc-footer">${opts.logo ? `<img src="${esc(opts.logo)}" alt="">` : ''}${esc(c.footer || c.pcName || '')}</footer>` +
+      `</div></section></div>`;
+  }
+
+  /** Fades notes in as they scroll into view (skipped if the reader prefers less motion). */
+  function reveal(root) {
+    const notes = root.querySelectorAll('.gc-msg');
+    if (!('IntersectionObserver' in window)) { notes.forEach(n => n.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
+    notes.forEach(n => io.observe(n));
+    window.addEventListener('beforeprint', () => notes.forEach(n => n.classList.add('in')));
+  }
+
+  return { esc, coverHtml, messageHtml, cardHtml, reveal };
+})();
+</script>

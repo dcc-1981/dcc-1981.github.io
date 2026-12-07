@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>PC Group Cards - Setup Guide</title><link rel="stylesheet" href="guide.css"></head>
+<body>
+
+<h1>Setting up the group cards</h1>
+<p class="sub">A one-off job. About 10 minutes with Claude, or 30 by hand.</p>
+<p class="lead">Group cards are digital thank-you cards, one per class. Families add a message from a link, the P&amp;C checks and finishes the card, and each teacher gets their own link to keep, print or save as a PDF. It all lives in one Google Sheet. Switching it on means copying eleven small files into the Sheet and publishing two pages. The quickest way is to ask Claude to do it for you.</p>
+
+<h2 style="margin-top:6px">The quick way: ask Claude</h2>
+<p class="how">Paste this into <b>Cowork</b> in the Claude desktop app, with <b>Claude in Chrome</b> on and Chrome signed in as <b>secretary@wembleypc.org.au</b>. Fill in anything highlighted first. Claude does the copying and clicking; you click the Google permission screens when it asks.</p>
+
+<div class="job"><h3>Set up the group cards <span class="badge-claude">Claude</span></h3>
+<p class="when">Once. Takes Claude about ten minutes.</p>
+<div class="prompt">Set up the P&amp;C Group Cards app using Chrome, signed in as secretary@wembleypc.org.au. The code and full instructions are at RAW/ (start with README.md).
+1. Create a Google Sheet called "WPS-PC Group Cards". Set File › Settings › Time zone to (GMT+08:00) Perth. Leave sharing as Restricted.
+2. Open Extensions › Apps Script and name the project "P&amp;C Group Cards". Rename Code.gs to Config and paste in Config.gs. Add script files Data, Cards, Web and Setup, and HTML files Contribute, Card, Admin, Designs and Common, pasting in each file of the same name. In Project Settings tick Show "appsscript.json", then paste over it. Save.
+3. Reload the Sheet and run P&amp;C Cards › Setup / repair. Stop and let me click the Google permission screens.
+4. Deploy › New deployment › Web app: description "Public", Execute as Me, Who has access Anyone. Paste its URL into the Settings tab next to "Family &amp; teacher page address".
+5. New deployment again: description "Admin", Execute as Me, Who has access Anyone within wembleypc.org.au. Paste its URL next to "Admin dashboard address".
+6. Add these administrators to Settings › Administrators: <span class="fill">[committee emails, separated by commas]</span>
+7. Run P&amp;C Cards › Check setup and tell me exactly what it says, and give me both web app addresses.
+Copy and paste the code exactly; never retype or change it. Don't share the Sheet with anyone or send any emails.</div></div>
+
+<div class="job"><h3>Try it with demo cards <span class="badge-claude">Claude</span></h3>
+<p class="when">Straight after setup. Then have a look around the dashboard yourself.</p>
+<div class="prompt">In the Sheet "WPS-PC Group Cards", run P&amp;C Cards › Load demonstration data. Open the admin dashboard (Settings › Admin dashboard address), tick "Show demo cards", open the Room 12 card and copy its family link. Open that link in a private (incognito) window, check it opens without a sign-in, and add a message from "Test family". Check the card now shows one more message on the dashboard. Tell me what you saw at each step. Leave the demo data in place for me.</div></div>
+
+<div class="box" style="margin-bottom:12px"><span class="tag mint">You do</span><ul>
+    <li>Click the Google permission screens when Claude asks (<b>Advanced › Go to P&amp;C Group Cards › Allow</b>). Only the account owner can.</li>
+    <li>If <b>Anyone</b> isn't offered when publishing, ask the Workspace admin to allow it (the roster needed the same).</li>
+    <li>When you've finished trying it: <b>P&amp;C Cards › Remove demonstration data</b>.</li></ul></div>
+
+<h2 class="manual">Doing it by hand</h2>
+<p class="how">The same steps, if Claude reports a problem it can't fix or you'd rather do it yourself.</p>
+<div class="need">
+  <div><b>A computer</b>Laptop or desktop with Chrome, not a phone.</div>
+  <div><b>The right account</b>Signed in as secretary@. The cards belong to the role, not a person.</div>
+  <div><b>The eleven files</b>Linked below. Click them in this PDF.</div>
+</div>
+<div class="files">
+  <a href="RAW/Config.gs"><span>Config.gs</span><small>settings and wording</small></a>
+  <a href="RAW/Data.gs"><span>Data.gs</span><small>reads and writes the Sheet</small></a>
+  <a href="RAW/Cards.gs"><span>Cards.gs</span><small>the rules</small></a>
+  <a href="RAW/Web.gs"><span>Web.gs</span><small>the web pages</small></a>
+  <a href="RAW/Setup.gs"><span>Setup.gs</span><small>the P&amp;C Cards menu</small></a>
+  <a href="RAW/Contribute.html"><span>Contribute.html</span><small>families' page</small></a>
+  <a href="RAW/Card.html"><span>Card.html</span><small>the finished card</small></a>
+  <a href="RAW/Admin.html"><span>Admin.html</span><small>admin dashboard</small></a>
+  <a href="RAW/Designs.html"><span>Designs.html</span><small>the card designs</small></a>
+  <a href="RAW/Common.html"><span>Common.html</span><small>P&amp;C styles</small></a>
+  <a href="RAW/appsscript.json"><span>appsscript.json</span><small>Perth time zone</small></a>
+</div>
+<p class="note">Each link opens a page of plain text. That's what you copy.</p>
+
+<div class="step"><span class="n">1</span><h3>Create the spreadsheet</h3>
+  <ol><li>Go to <b>sheets.new</b>. A blank Google Sheet opens.</li>
+  <li>Click <span class="ui">Untitled spreadsheet</span> (top left) and rename it <b>WPS-PC Group Cards</b>.</li>
+  <li>Open <span class="ui">File › Settings</span>, set <span class="ui">Time zone</span> to <b>(GMT+08:00) Perth</b>, then <span class="ui">Save settings</span>.</li>
+  <li>Leave sharing as it is (<b>Restricted</b>). The Sheet will hold every family's message.</li></ol>
+</div>
+
+<div class="step"><span class="n">2</span><h3>Open the script editor</h3>
+  <ol><li>In the Sheet, click <span class="ui">Extensions › Apps Script</span>. A new tab opens with a little code in it.</li>
+  <li>Click <span class="ui">Untitled project</span> at the top and rename it <b>P&amp;C Group Cards</b>.</li></ol>
+  <div class="draw"><div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Tools</span><span class="hl">Extensions <span class="b">1</span></span><span>Help</span></div>
+    <div style="padding:6px 12px 8px 330px"><span class="hl">Apps Script <span class="b">2</span></span></div></div>
+  <p class="cap">Simplified drawing of the Google Sheets menu. Your screen may look slightly different.</p>
+</div>
+
+<div class="callout"><b>The copy-and-paste move.</b> You'll do this eleven times. On the link page press <kbd>Ctrl</kbd> + <kbd>A</kbd> (select all) then <kbd>Ctrl</kbd> + <kbd>C</kbd> (copy). In Apps Script, click in the code area, press <kbd>Ctrl</kbd> + <kbd>A</kbd> then <kbd>Ctrl</kbd> + <kbd>V</kbd> (paste over what's there). Then <kbd>Ctrl</kbd> + <kbd>S</kbd> to save. On a Mac use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.</div>
+
+<div class="step"><span class="n">3</span><h3>Paste in the first file <span class="tag">Config.gs</span></h3>
+  <ol><li>The editor already has one file, <b>Code.gs</b>. Click the three dots next to it, choose <span class="ui">Rename</span>, and type <b>Config</b>.</li>
+  <li>Open the <b>Config.gs</b> link (page 1), copy it all, and paste over the code in <b>Config.gs</b>. The old <i>function myFunction</i> lines disappear. That's right.</li>
+  <li>Save.</li></ol>
+</div>
+
+<div class="step"><span class="n">4</span><h3>Add the other four script files <span class="tag purple">4 files</span></h3>
+  <ol><li>In the left panel, click the <b>+</b> next to <span class="ui">Files</span> and choose <span class="ui">Script</span>.</li>
+  <li>Type the name <b>Data</b> (exactly that, with no ".gs") and press Enter.</li>
+  <li>Open the <b>Data.gs</b> link, copy it all, paste over the contents of the new file, and save.</li>
+  <li>Do the same for <b>Cards</b>, <b>Web</b> and <b>Setup</b>.</li></ol>
+  <div class="draw"><div class="editor"><div class="side"><span class="hl" style="padding:0 6px">Files + <span class="b">1</span></span><br>Config.gs<br><span class="ui">Data.gs</span></div>
+    <div class="code">function …<div class="drop" style="position:absolute;left:16px;top:6px;font-family:Lato,sans-serif;color:#333"><span class="hl">Script <span class="b">2</span></span><span>HTML</span></div></div></div></div>
+  <p class="cap">Simplified drawing of the Apps Script editor.</p>
+</div>
+
+<div class="step"><span class="n">5</span><h3>Add the five page files <span class="tag pink">5 files</span></h3>
+  <p>Same as step 4, but choose <span class="ui">HTML</span> instead of Script. Name each file exactly as shown, with no ".html", and paste in its link: <b>Contribute</b>, <b>Card</b>, <b>Admin</b>, <b>Designs</b> and <b>Common</b>. Save after each.</p>
+  <p class="muted small" style="margin:0">The pages find each other by name, so a typo (say "Admin " with a space) stops them working.</p>
+</div>
+
+<div class="step"><span class="n">6</span><h3>Set the time zone file <span class="tag yellow">appsscript.json</span></h3>
+  <ol><li>Click the <b>cog</b> icon (<span class="ui">Project Settings</span>) on the far left.</li>
+  <li>Tick <span class="ui">Show "appsscript.json" manifest file in editor</span>.</li>
+  <li>Click the <b>&lt; &gt;</b> icon (<span class="ui">Editor</span>). Click the new <b>appsscript.json</b> file, paste over it with the <b>appsscript.json</b> link, and save.</li></ol>
+  <p class="muted small" style="margin:0">You should now have eleven files: five ending .gs, five ending .html and appsscript.json.</p>
+</div>
+
+<div class="step"><span class="n">7</span><h3>Switch it on</h3>
+  <ol><li>Go back to the spreadsheet tab and reload the page (<kbd>F5</kbd>, or <kbd>Cmd</kbd> + <kbd>R</kbd> on a Mac).</li>
+  <li>After a few seconds a <span class="ui">P&amp;C Cards</span> menu appears at the top, next to Help.</li>
+  <li>Click <span class="ui">P&amp;C Cards › Setup / repair</span>.</li>
+  <li>Google asks for permission. Click <span class="ui">Continue</span> and choose your account.</li>
+  <li>You'll see "Google hasn't verified this app". Click <span class="ui">Advanced</span>, then <span class="ui">Go to P&amp;C Group Cards (unsafe)</span>. Tick <span class="ui">Select all</span> if offered, then <span class="ui">Allow</span>.</li>
+  <li>If nothing seems to happen, run Setup / repair once more. When it works you'll see "Setup / repair finished" and six new tabs: Cards, Messages, Classes, Occasions, Settings and Activity log.</li></ol>
+  <div class="row2">
+    <div><div class="draw" style="padding:8px 12px"><div class="menubar" style="padding:0 0 6px;border:0"><span>Tools</span><span>Extensions</span><span>Help</span><span class="hl">P&amp;C Cards</span></div>
+      <div class="drop" style="margin:0"><span>Open admin dashboard</span><span>Check setup</span><span>Load demonstration data</span><span class="hl">Setup / repair <span class="b">3</span></span></div></div>
+      <p class="cap">Your new menu (simplified).</p></div>
+    <div><div class="draw dialog"><b>Google hasn't verified this app</b><p class="small muted" style="margin:4px 0">The app is requesting access to sensitive info…</p>
+      <span class="hl">Advanced <span class="b">1</span></span><br><span class="hl" style="margin-top:6px">Go to P&amp;C Group Cards (unsafe) <span class="b">2</span></span></div>
+      <p class="cap">The permission screen (simplified).</p></div>
+  </div>
+  <div class="callout" style="margin-top:8px"><b>Is "unsafe" a problem?</b> No. Google shows it for any script it hasn't reviewed, including your own. You're the only one who sees this screen. Families, teachers and other admins never do.</div>
+</div>
+
+<div class="step"><span class="n">8</span><h3>Check the Settings tab</h3>
+  <ol><li>Open the <b>Settings</b> tab at the bottom of the Sheet.</li>
+  <li>Next to <b>Administrators</b>, your address is already there. Add the other committee members who will run cards, separated by commas. They must be <b>@wembleypc.org.au</b> accounts.</li>
+  <li>Read through the rest. The defaults are sensible: messages up to 600 characters, cards close at their deadline, archived cards' messages deleted after 24 months.</li></ol>
+</div>
+
+<div class="step"><span class="n">9</span><h3>Publish the family &amp; teacher page <span class="tag sky">Public</span></h3>
+  <p>This is the page families and teachers open from their links. No log-in, no Google account.</p>
+  <ol><li>In Apps Script, click the blue <span class="ui">Deploy</span> button (top right), then <span class="ui">New deployment</span>.</li>
+  <li>Click the cog next to <span class="ui">Select type</span> and choose <span class="ui">Web app</span>.</li>
+  <li>Description: <b>Public</b>. <span class="ui">Execute as</span>: <b>Me</b>. <span class="ui">Who has access</span>: <b>Anyone</b>. Click <span class="ui">Deploy</span> (and <span class="ui">Authorise</span> if asked).</li>
+  <li>Copy the <span class="ui">Web app URL</span> it shows (it ends in <b>/exec</b>). Paste it into the Sheet's Settings tab, next to <b>Family &amp; teacher page address</b>.</li></ol>
+  <div class="draw dialog"><div class="row2"><div><span class="lbl">Description</span><div class="field">Public</div><span class="lbl">Execute as</span><div class="field on">Me (secretary@wembleypc.org.au) <span class="b">1</span></div></div>
+    <div><span class="lbl">Who has access</span><div class="field on">Anyone <span class="b">2</span></div><div style="margin-top:12px;text-align:right"><span class="hl" style="background:#1A73E8;color:#fff;border-color:#1A73E8">Deploy</span></div></div></div></div>
+  <p class="cap">The New deployment window (simplified).</p>
+  <div class="callout" style="margin-top:8px"><b>Why "Anyone"?</b> So families and teachers can open their links without logging in. Every link carries a long secret code and only ever shows its own card, so only people you give a link to can see anything. If <b>Anyone</b> isn't offered, ask whoever manages the wembleypc.org.au Google account to allow it for Apps Script (the volunteer roster needed the same setting).</div>
+</div>
+
+<div class="step"><span class="n">10</span><h3>Publish the admin dashboard <span class="tag purple">Admin</span></h3>
+  <ol><li>Click <span class="ui">Deploy › New deployment</span> again and choose <span class="ui">Web app</span>.</li>
+  <li>Description: <b>Admin</b>. <span class="ui">Execute as</span>: <b>Me</b>. <span class="ui">Who has access</span>: <b>Anyone within wembleypc.org.au</b>. Click <span class="ui">Deploy</span>.</li>
+  <li>Copy this second URL into Settings, next to <b>Admin dashboard address</b>. Bookmark it, and send it to the other administrators.</li></ol>
+  <div class="callout warm"><b>Why two pages?</b> Families must get in without signing in; the dashboard must not. Google makes everyone sign in with a wembleypc.org.au account before the admin page opens, and the app then checks their address against Administrators on every click. A secret address on its own gets nobody in.</div>
+</div>
+
+<div class="step"><span class="n">11</span><h3>Try it</h3>
+  <ol><li>In the Sheet, click <span class="ui">P&amp;C Cards › Check setup</span>. It should say everything looks right.</li>
+  <li>Click <span class="ui">P&amp;C Cards › Load demonstration data</span>, open the admin dashboard and tick <b>Show demo cards</b>.</li>
+  <li>Open the Room 12 card, tap <b>Copy</b> next to the family link and open it on your phone in a private window. Add a message.</li>
+  <li>Back on the dashboard, review the Room 7 card's held messages, finalise it and open its teacher link.</li>
+  <li>When you're done, click <span class="ui">P&amp;C Cards › Remove demonstration data</span>. Real cards are never touched.</li></ol>
+</div>
+
+<h2 class="page-break">What everyone sees</h2>
+<p class="muted" style="margin-bottom:8px">Links open straight to these, on a phone or computer. Actual screenshots with sample data.</p>
+<div class="shots three">
+  <figure><div class="shot"><img src="../screenshots/01-family-phone-top.png" style="height:255px"></div><div class="shotcap"><b>Families.</b> The class's link opens the card's cover and a short form. No log-in, no email address.</div></figure>
+  <figure><div class="shot"><img src="../screenshots/11-card-phone-pandc-inside.png" style="height:255px"></div><div class="shotcap"><b>Teachers.</b> Their own link opens the finished card, with Print / Save PDF.</div></figure>
+  <figure><div class="shot"><img src="../screenshots/20-admin-cards.png" style="height:255px"></div><div class="shotcap"><b>Administrators.</b> The dashboard: every card, how many messages, what's waiting for review.</div></figure>
+</div>
+<div class="boxes">
+  <div class="box"><span class="tag mint">Handled for you</span><ul>
+    <li>Cards stop taking messages at the end of their deadline day.</li>
+    <li>Messages with links, phone numbers, emails or watch words wait for an admin to read them.</li>
+    <li>A double tap or a dropped connection never adds a message twice.</li>
+    <li>Old messages are deleted on schedule (Settings › retention).</li></ul></div>
+  <div class="box"><span class="tag purple">When the code is updated</span>
+    <p>Paste the new files in (steps 3 to 6). Then <span class="ui">Deploy › Manage deployments</span>: for <b>both</b> Public and Admin, click the pencil, set <span class="ui">Version</span> to <b>New version</b> and <span class="ui">Deploy</span>. Links stay the same. Finally run <span class="ui">Setup / repair</span>. Cards and messages are never touched.</p></div>
+</div>
+<div class="box avoid"><span class="tag pink">If something goes wrong</span><ul>
+  <li><b>No P&amp;C Cards menu:</b> reload the Sheet and wait 10 seconds. Check every file saved in Apps Script without a red error.</li>
+  <li><b>Families are asked to sign in:</b> the Public deployment isn't set to Anyone, or Settings has the Admin address in the family page box.</li>
+  <li><b>"You need to be signed in as a P&amp;C administrator":</b> you're in the wrong Google account (try a private window), or your address isn't on Settings › Administrators.</li>
+  <li><b>An error message:</b> in Apps Script click <span class="ui">Executions</span> (list icon, left), open the red entry and screenshot it. The Activity log tab records errors too.</li></ul></div>
+<div class="privacy"><b>Privacy.</b> Keep the Sheet to yourself and the executive. Administrators use the dashboard, not the Sheet. Families only ever see their own class's card, and never anyone else's messages.</div>
+
+</body></html>

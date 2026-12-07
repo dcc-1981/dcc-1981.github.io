@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<?!= include_('Common') ?>
+<?!= include_('Designs') ?>
+<style>
+  body { background: var(--fl-panel); }
+  .sheet { max-width: 1100px; margin: 0 auto; background: #fff; box-shadow: 0 20px 60px rgba(26,39,68,.16); }
+  @media (min-width: 900px) { .sheet { margin: 28px auto 48px; border-radius: 28px; overflow: hidden; } }
+  .tools { position: fixed; top: 12px; right: 12px; z-index: 30; display: flex; gap: 8px; }
+  .tools button { box-shadow: 0 4px 14px rgba(26,39,68,.18); padding: 9px 16px; font-size: 14px; border-radius: 999px; }
+  @media (max-width: 700px) { .tools { top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); right: 14px; } }
+  .open { border-radius: 999px; position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); background: rgba(255,255,255,.92); color: var(--deep-navy); border-color: transparent;
+          box-shadow: 0 6px 20px rgba(26,39,68,.15); animation: bob 2.4s ease-in-out infinite; z-index: 2; }
+  @keyframes bob { 50% { transform: translate(-50%, -5px); } }
+  @media (prefers-reduced-motion: reduce) { .open { animation: none; } }
+  .banner { position: sticky; top: 0; z-index: 40; background: #FFF1D6; color: #6B4700; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px; text-align: center; padding: 9px 12px; }
+  .pdfhelp { max-width: 560px; margin: 0 auto 40px; text-align: center; color: var(--mid-grey); font-size: 14px; padding: 0 16px; }
+  @media print {
+    body { background: #fff; }
+    .tools, .open, .banner, .pdfhelp { display: none !important; }
+    .sheet { box-shadow: none; margin: 0; max-width: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+<div class="tools"><button class="ghost" id="print" type="button" aria-label="Print or save as PDF">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+  Print / Save PDF</button></div>
+<main class="sheet" id="card"></main>
+<p class="pdfhelp">To keep a copy, tap <b>Print / Save PDF</b> and choose <b>Save as PDF</b>. On an iPhone, tap Print, then share the preview.</p>
+
+<script>
+const BOOT = <?!= boot ?>;
+$('card').innerHTML = GC.cardHtml(BOOT.card, BOOT.messages, { logo: BOOT.logo, reveal: true });
+GC.reveal($('card'));
+const cover = document.querySelector('.gc-cover');
+if (cover && BOOT.messages.length) {
+  const b = document.createElement('button');
+  b.className = 'open'; b.type = 'button'; b.textContent = 'Open your card ↓';
+  b.addEventListener('click', () => $('gc-inside').scrollIntoView({ behavior: 'smooth' }));
+  cover.appendChild(b);
+}
+if (BOOT.preview) {
+  $('banner').hidden = false;
+  $('banner').textContent = `Admin preview · status: ${BOOT.status}` + (BOOT.review ? ` · ${BOOT.review} message(s) waiting for review are not shown` : '') +
+    (BOOT.status === 'Finalised' || BOOT.status === 'Archived' ? '' : ' · the recipient can\'t open this card yet');
+}
+$('print').addEventListener('click', () => { document.querySelectorAll('.gc-msg').forEach(n => n.classList.add('in')); window.print(); });
+</script>
+</body>
+</html>

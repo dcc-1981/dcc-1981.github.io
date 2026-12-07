@@ -1,0 +1,142 @@
+{
+  "when": "2026-11-29T06:18:04.387Z",
+  "passed": 27,
+  "total": 27,
+  "results": [
+    {
+      "ok": true,
+      "name": "No sideways scrolling on phone: family page",
+      "detail": "390px content in 390px screen"
+    },
+    {
+      "ok": true,
+      "name": "Sending within 3 seconds of starting is asked again, not saved",
+      "detail": "Please check your message, then tap Send again."
+    },
+    {
+      "ok": true,
+      "name": "Double and triple taps on Send save exactly one message",
+      "detail": "1 saved"
+    },
+    {
+      "ok": true,
+      "name": "A lost connection after saving is retried safely (no duplicate)",
+      "detail": "page reports it was already saved"
+    },
+    {
+      "ok": true,
+      "name": "An unsent message survives a page refresh",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "Closed card shows a friendly closed message and no form",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "Unknown family link shows \"Link not found\"",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "The bare public address shows no directory of cards",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "Calling an admin function from the family page is refused",
+      "detail": "You need to be signed in as a P&C administrator to do this."
+    },
+    {
+      "ok": true,
+      "name": "No sideways scrolling on phone: card pandc",
+      "detail": "390px content in 390px screen"
+    },
+    {
+      "ok": true,
+      "name": "Teacher card (pandc) shows every visible message",
+      "detail": "32 notes"
+    },
+    {
+      "ok": true,
+      "name": "PDF (pandc): A4, cover on its own page",
+      "detail": "5 pages for 32 messages"
+    },
+    {
+      "ok": true,
+      "name": "No sideways scrolling on phone: card grow",
+      "detail": "390px content in 390px screen"
+    },
+    {
+      "ok": true,
+      "name": "Teacher card (grow) shows every visible message",
+      "detail": "32 notes"
+    },
+    {
+      "ok": true,
+      "name": "PDF (grow): A4, cover on its own page",
+      "detail": "5 pages for 32 messages"
+    },
+    {
+      "ok": true,
+      "name": "No sideways scrolling on phone: card celebrate",
+      "detail": "390px content in 390px screen"
+    },
+    {
+      "ok": true,
+      "name": "Teacher card (celebrate) shows every visible message",
+      "detail": "32 notes"
+    },
+    {
+      "ok": true,
+      "name": "PDF (celebrate): A4, cover on its own page",
+      "detail": "5 pages for 32 messages"
+    },
+    {
+      "ok": true,
+      "name": "No sideways scrolling on phone: card difference",
+      "detail": "390px content in 390px screen"
+    },
+    {
+      "ok": true,
+      "name": "Teacher card (difference) shows every visible message",
+      "detail": "32 notes"
+    },
+    {
+      "ok": true,
+      "name": "PDF (difference): A4, cover on its own page",
+      "detail": "5 pages for 32 messages"
+    },
+    {
+      "ok": true,
+      "name": "No sideways scrolling on phone: card classic",
+      "detail": "390px content in 390px screen"
+    },
+    {
+      "ok": true,
+      "name": "Teacher card (classic) shows every visible message",
+      "detail": "32 notes"
+    },
+    {
+      "ok": true,
+      "name": "PDF (classic): A4, cover on its own page",
+      "detail": "5 pages for 32 messages"
+    },
+    {
+      "ok": true,
+      "name": "Dashboard lists the cards, archived ones hidden by default",
+      "detail": "10 rows (5 demo + 5 showcase; 1 archived demo hidden)"
+    },
+    {
+      "ok": true,
+      "name": "Admin reviews held messages and finalises from the dashboard",
+      "detail": "Finalised"
+    },
+    {
+      "ok": true,
+      "name": "Copy all family links gives a distribution-ready list",
+      "detail": "Room 1 – Mrs Ana Kowalski (not open yet)"
+    }
+  ]
+}
